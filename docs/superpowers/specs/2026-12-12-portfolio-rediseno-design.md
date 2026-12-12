@@ -148,6 +148,15 @@ Accesibilidad: se abre y cierra con teclado (Enter, Esc), el foco queda dentro d
 
 **Debajo del grid:** "Ver más trabajo en Instagram @soydandandan" (enlace) y una invitación a escribir por correo o redes. Bajo el bloque de videos también aparece el enlace "ver más en Instagram @soydandandan".
 
+#### Dinámica de las tarjetas de Websites y Apps
+
+- **Sin sitios en vivo en el grid:** en el grid NO se incrustan iframes ni sitios en vivo (pesaría y se atascaría).
+- **Websites:** la tarjeta muestra la captura larga del sitio (WebP) dentro de un marco de navegador de vidrio. Al pasar el cursor, la captura se desplaza hacia arriba simulando scroll (CSS `transform`, sin video) y la tarjeta se inclina levemente. En celular (sin cursor), la animación de scroll corre una sola vez cuando la tarjeta entra en pantalla.
+- **Apps:** marco de celular/pantalla de vidrio con elementos en capas (gráficas, tarjetas, botones) a distintas profundidades que se mueven con el cursor (parallax estilo Igloo). En celular, una sola animación al entrar en pantalla.
+- **Videos:** clip corto en bucle (ya definido en la sección 8).
+- **Detalle al hacer clic:** se carga el demo estático dentro de un marco (iframe con carga diferida, de uno en uno), con interruptor **Escritorio / Celular** y botón **"Abrir en pestaña nueva"**.
+- **Variedad sin perder unidad:** cada tipo conserva el mismo lenguaje de vidrio y la misma paleta, pero con un movimiento distinto para que el grid no se vea uniforme. Solo propiedades baratas (`transform` / `opacity`); se respeta `prefers-reduced-motion` (sin scroll simulado ni parallax; la captura o la pantalla quedan estáticas).
+
 ### 7.4 Inventario de los 12 ítems
 
 | # | Tipo | Ítem | Etiqueta | Fuente / origen | Notas |

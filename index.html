@@ -30,6 +30,10 @@
       setTimeout(cerrar, 8000);
     })(document.documentElement);
   </script>
+  <script>
+    /* Seguridad: si GSAP (CDN) no llega en ~3 s, se muestra todo sin animaciones (.sin-gsap). */
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.add('sin-gsap'); }, 3000);
+  </script>
   <meta name="description" content="Daniel Cantor — Digital Marketing Strategist con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos." />
   <meta property="og:title" content="Daniel Cantor — Digital Marketing Strategist" />
   <meta property="og:description" content="6+ años generando crecimiento medible con Meta Ads, Google Ads, SEO, CRM y automatización con IA. Disponible para roles remotos." />
@@ -77,12 +81,10 @@
   <link rel="stylesheet" href="css/grid.css" />
   <link rel="stylesheet" href="css/detalle.css" />
   <link rel="stylesheet" href="css/movimiento.css" />
+  <noscript><style>.g-up, .g-fade { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script defer src="js/intro.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/i18n.js"></script>
   <script defer src="js/main.js"></script>
-  <script defer src="js/tipografia.js"></script>
   <script defer src="js/trabajos-datos.js"></script>
   <script defer src="js/grid.js"></script>
   <script defer src="js/tilt.js"></script>
@@ -90,8 +92,19 @@
   <script defer src="js/detalle.js"></script>
   <script defer src="js/videos.js"></script>
   <script defer src="js/hero-3d.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script defer src="js/scroll-anim.js"></script>
+  <script defer src="js/tipografia.js"></script>
 </head>
 <body>
+
+  <noscript>
+    <p style="margin:0;padding:12px 16px;text-align:center;background:#f4efe6;color:#222;font:14px/1.4 sans-serif">
+      Este sitio necesita JavaScript para mostrar los trabajos / This site needs JavaScript to show the work.
+      <a href="mailto:emprender2691@gmail.com">emprender2691@gmail.com</a> &middot; <a href="CV_Daniel_Cantor_2026.pdf">CV</a>
+    </p>
+  </noscript>
 
   <!-- Intro (cortina decorativa; oculta salvo con .intro-activo en <html>) -->
   <div class="intro" id="intro" aria-hidden="true">

@@ -12,11 +12,22 @@
         if (sessionStorage.getItem('intro-vista') || location.hash.length > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       } catch (e) { return; }
       d.classList.add('intro-activo');
-      setTimeout(function () {
+      function quitar() { document.removeEventListener('pointerdown', saltar); document.removeEventListener('keydown', saltar); }
+      function cerrar() {
+        quitar();
         if (!d.classList.contains('intro-activo') && !d.classList.contains('intro-saliendo')) return;
         d.classList.remove('intro-activo', 'intro-saliendo', 'intro-animando'); d.classList.add('intro-hecha');
+        try { sessionStorage.setItem('intro-vista', '1'); } catch (e) {}
         document.dispatchEvent(new Event('intro-fin'));
-      }, 5000);
+      }
+      /* Salto de emergencia por si js/intro.js no carga (actúa una sola vez y se retira). Si intro.js ya tomó el
+         control (.intro-animando), el salto es suyo: este listener solo se retira. Su guarda yaCerrada evita doble cierre. */
+      function saltar(e) {
+        if (e.type === 'keydown' && !/^(Escape|Enter|Tab)$/.test(e.key)) return;
+        if (d.classList.contains('intro-animando')) quitar(); else cerrar();
+      }
+      document.addEventListener('pointerdown', saltar); document.addEventListener('keydown', saltar);
+      setTimeout(cerrar, 5000);
     })(document.documentElement);
   </script>
   <meta name="description" content="Daniel Cantor — Digital Marketing Strategist con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos." />

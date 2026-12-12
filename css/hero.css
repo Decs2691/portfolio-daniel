@@ -31,7 +31,6 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
-  will-change: transform;
 }
 .hero-glow--t {
   width: min(62vw, 820px); height: min(62vw, 820px);
@@ -66,6 +65,9 @@
 }
 #hero.hero--3d .hero-3d { opacity: 1; }
 #hero.hero--3d .hero-fondo { opacity: 0.5; }
+/* Hito 6: con la escena 3D en marcha el fondo 2D queda fijo (la escena ya aporta el movimiento);
+   también se pausa cuando el Hero sale de pantalla (js/main.js pone .hero-fuera). */
+#hero.hero--3d .hero-glow, #hero.hero-fuera .hero-glow { animation-play-state: paused; }
 
 .hero-inner {
   flex: 1;

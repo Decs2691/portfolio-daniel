@@ -71,6 +71,29 @@ if (punteroFino) {
   io.observe(hero);
 })();
 
+/* ── Rendimiento (hito 6): sin trabajo gráfico de más fuera de pantalla ──
+   - Los blobs de #gradient-bg y el grano (body::after) solo se ven tras las secciones claras: el Hero y
+     Trabajos son negros y opacos. Mientras ninguna sección clara esté en pantalla, <html> lleva
+     .fondo-pausado y css/base.css pausa esas animaciones (animation-play-state, sin repintado).
+   - Los resplandores del Hero se pausan cuando el Hero sale de pantalla (#hero.hero-fuera) y, vía CSS,
+     mientras corre la escena 3D (#hero.hero--3d). Todo esto solo conmuta clases: ni layout ni JS por cuadro. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  const raiz = document.documentElement;
+  const hero = document.getElementById('hero');
+  if (hero) {
+    new IntersectionObserver(([e]) => hero.classList.toggle('hero-fuera', !e.isIntersecting), { threshold: 0 }).observe(hero);
+  }
+  const claras = document.querySelectorAll('.sec:not(.sec--oscura), .social-bar, footer');
+  if (!claras.length) return;
+  const visibles = new Set();
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); });
+    raiz.classList.toggle('fondo-pausado', visibles.size === 0);
+  }, { threshold: 0 });
+  claras.forEach(el => io.observe(el));
+})();
+
 /* ── Casos de cliente (hito 5): nombre y viñetas visibles en cada tarjeta, desde los data-proj-* del logo ── */
 function pintarCasos() {
   document.querySelectorAll('.caso').forEach(caso => {

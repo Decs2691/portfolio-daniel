@@ -19,6 +19,10 @@
     font-size: clamp(3.5rem, min(calc(100cqi / 3.24), calc((100svh - 21rem) / 1.8)), 44rem);
   }
 }
+/* Hito 6: la nav de dos filas (css/base.css, <= 520 px) es más alta; el Hero baja su relleno superior */
+@media (max-width: 520px) {
+  #hero { padding-top: 5.25rem; }
+}
 @media (max-width: 560px) {
   footer { flex-direction: column; gap: 1rem; text-align: center; }
   .hero-cta { flex-direction: column; }

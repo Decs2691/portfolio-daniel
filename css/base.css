@@ -76,6 +76,9 @@ body.on-link #cur-ring { background: rgba(237,233,227,0.12); }
 .blob.show { opacity: 1; }
 #b4 { width: 650px; height: 650px; background: radial-gradient(circle, rgba(63,208,201,0.22) 0%, transparent 70%); top: -100px; right: -100px; animation: b4 20s ease-in-out infinite; }
 #b5 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,179,138,0.30) 0%, transparent 70%); bottom: 0; left: -100px; animation: b5 15s ease-in-out infinite; }
+/* Hito 6: js/main.js pone .fondo-pausado en <html> cuando ninguna sección clara está en pantalla
+   (Hero, Trabajos oscuros): los blobs y el grano no se ven, así que no se animan. */
+.fondo-pausado .blob, .fondo-pausado body::after { animation-play-state: paused; }
 @keyframes b4 {
   0%,100% { transform: translate(0,0) scale(1); }
   50%      { transform: translate(-80px, 100px) scale(1.1); }
@@ -220,6 +223,16 @@ nav.nav--solida .lang-btn.active { color: var(--c-turquesa-tinta); text-shadow: 
   .nav-links-row a { font-size: 0.62rem; letter-spacing: 0.06em; }
   .nav-cv { padding: 0.4rem 0.7rem; }
   .nav-dot { display: none; }
+}
+/* Hito 6: en pantallas muy angostas (360-520 px) la nav pasa a dos filas para que el botón CV
+   no se recorte ni haya scroll horizontal: arriba logo + idioma + CV, abajo los cuatro enlaces. */
+@media (max-width: 520px) {
+  nav { flex-wrap: wrap; padding: 0.55rem 1rem; row-gap: 0.3rem; }
+  .nav-right { display: contents; }
+  .nav-logo { order: 1; }
+  .lang-toggle { order: 2; margin-left: auto; }
+  .nav-cv { order: 3; margin-left: 0.75rem; }
+  .nav-links-row { order: 4; flex: 0 0 100%; justify-content: space-between; gap: 0.5rem; }
 }
 
 /* ─── Secciones: contenedor y etiqueta (compartidos por Casos, About, Experience, Skills y Contact) ─── */

@@ -35,7 +35,7 @@
   line-height: 1;
 }
 .projects-title em {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--f-display);
   font-weight: 400;
   font-style: italic;
 }
@@ -97,7 +97,7 @@
   margin-bottom: 0.75rem;
 }
 .proj-circle.txt-circle .proj-name {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--f-display);
   font-style: italic;
   font-size: clamp(1.1rem, 2.5vw, 2rem);
   font-weight: 400;
@@ -195,7 +195,7 @@
   margin-bottom: 5rem;
 }
 .about-title em {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--f-display);
   font-weight: 400;
   font-style: italic;
 }
@@ -369,7 +369,7 @@
   line-height: 1;
   margin-bottom: 5rem;
 }
-.skills-title em { font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic; }
+.skills-title em { font-family: var(--f-display); font-weight: 400; font-style: italic; }
 .skills-wrap {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -414,7 +414,7 @@
   line-height: 0.92;
   margin-bottom: 4rem;
 }
-.contact-title em { font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic; }
+.contact-title em { font-family: var(--f-display); font-weight: 400; font-style: italic; }
 .contact-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -460,7 +460,7 @@
   border: 1px solid rgba(20,20,20,0.14);
   border-radius: 10px;
   padding: 0.85rem 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--f-texto);
   font-size: 0.88rem;
   color: var(--c-negro);
   outline: none;
@@ -476,7 +476,7 @@
   border: none;
   border-radius: 10px;
   padding: 0.9rem 1.5rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--f-texto);
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

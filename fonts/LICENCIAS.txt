@@ -1,0 +1,9 @@
+Fuentes autoalojadas del portfolio (subconjunto latino, formato WOFF2 variable).
+
+- Fraunces (normal e itálica): Undercase Type. Licencia SIL Open Font License 1.1.
+  https://github.com/undercasetype/Fraunces
+- DM Sans: Colophon Foundry / Google. Licencia SIL Open Font License 1.1.
+  https://github.com/googlefonts/dm-fonts
+
+Texto de la licencia: https://openfontlicense.org
+Origen de los archivos: Google Fonts (fonts.gstatic.com), descargados el día de la tarea 4 del hito 1.

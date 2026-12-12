@@ -22,12 +22,12 @@
   margin-bottom: 3rem;
 }
 .hero-name .row-1 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--f-texto);
   font-weight: 800;
   display: block;
 }
 .hero-name .row-2 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--f-display);
   font-style: italic;
   font-weight: 400;
   display: block;

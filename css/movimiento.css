@@ -13,3 +13,7 @@
   .hero-glow, body::after, .scroll-bar::after { animation: none !important; }
   .m-trail, #cur-ring, .hero-3d { display: none !important; }
 }
+
+/* ─── Respaldo si GSAP no carga desde el CDN ───
+   js/main.js pone la clase .sin-gsap en <html>; el contenido de los reveals queda visible. */
+.sin-gsap .g-up, .sin-gsap .g-fade { opacity: 1 !important; transform: none !important; }

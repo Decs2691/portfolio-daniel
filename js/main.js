@@ -2,8 +2,6 @@
 if (history.scrollRestoration) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
-gsap.registerPlugin(ScrollTrigger);
-
 const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const punteroFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -73,41 +71,6 @@ if (punteroFino) {
   io.observe(hero);
 })();
 
-/* ── Hero entrance: ahora es CSS puro en css/hero.css (no espera a GSAP) ── */
-
-/* ── Scroll reveals ── */
-if (prefiereMenosMovimiento) {
-  gsap.set('.g-up, .g-fade', { opacity: 1, y: 0 });
-} else {
-  gsap.utils.toArray('.g-up').forEach(el => {
-    gsap.to(el, {
-      opacity: 1, y: 0,
-      duration: 0.55,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 98%', once: true }
-    });
-  });
-}
-
-/* ── Counter animation ── */
-document.querySelectorAll('[data-count]').forEach(el => {
-  const target = parseInt(el.dataset.count, 10);
-  const suffix = el.dataset.suffix || '';
-  if (prefiereMenosMovimiento) { el.textContent = target + suffix; return; }
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 85%',
-    once: true,
-    onEnter: () => {
-      gsap.fromTo({v:0},{v:target},{
-        duration: 1.8,
-        ease: 'power2.out',
-        onUpdate: function() { el.textContent = Math.round(this.targets()[0].v) + suffix; }
-      });
-    }
-  });
-});
-
 /* ── Project tooltip ── */
 const projTooltip = document.getElementById('proj-tooltip');
 const ptName = projTooltip.querySelector('.pt-name');
@@ -165,5 +128,53 @@ function handleForm(e) {
       document.getElementById('cf-success').style.display = 'block';
       form.reset();
     }
+  });
+}
+
+/* ── Hero entrance: ahora es CSS puro en css/hero.css (no espera a GSAP) ── */
+
+/* ── Todo lo que usa GSAP/ScrollTrigger va al final y protegido: si el CDN falla,
+   lo de arriba (reloj, cursor, nav, tooltip, formulario) sigue funcionando ── */
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── Scroll reveals ── */
+  if (prefiereMenosMovimiento) {
+    gsap.set('.g-up, .g-fade', { opacity: 1, y: 0 });
+  } else {
+    gsap.utils.toArray('.g-up').forEach(el => {
+      gsap.to(el, {
+        opacity: 1, y: 0,
+        duration: 0.55,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 98%', once: true }
+      });
+    });
+  }
+
+  /* ── Counter animation ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    if (prefiereMenosMovimiento) { el.textContent = target + suffix; return; }
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.fromTo({v:0},{v:target},{
+          duration: 1.8,
+          ease: 'power2.out',
+          onUpdate: function() { el.textContent = Math.round(this.targets()[0].v) + suffix; }
+        });
+      }
+    });
+  });
+} else {
+  /* Sin GSAP: contenido visible (regla .sin-gsap en css/movimiento.css)
+     y cifras con su valor final, como las deja la animación terminada */
+  document.documentElement.classList.add('sin-gsap');
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = parseInt(el.dataset.count, 10) + (el.dataset.suffix || '');
   });
 }

@@ -10,6 +10,7 @@
     transition-duration: 0.2s !important;
   }
   .g-up, .g-fade { opacity: 1 !important; transform: none !important; }
+  .linea > span { transform: none !important; transition: none !important; }
   .hero-glow, body::after, .scroll-bar::after { animation: none !important; }
   .m-trail, #cur-ring, .hero-3d { display: none !important; }
 }

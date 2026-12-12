@@ -293,9 +293,24 @@ nav.nav--solida .lang-btn.active { color: var(--c-turquesa-tinta); text-shadow: 
 }
 .sec--oscura h2:not(.lineas-hechas)::after, .sec--oscura h2 .linea:last-child > span::after { color: var(--c-turquesa); }
 
-/* Reveals de scroll (los activa GSAP; css/movimiento.css los deja visibles sin GSAP o con movimiento reducido).
-   Paquete A: fundido quieto, sin desplazamiento. Los titulares usan el reveal por línea (js/lineas.js). */
-.g-fade, .g-up { opacity: 0; }
+/* Reveals (js/lineas.js, un IntersectionObserver; sin GSAP). css/movimiento.css los deja visibles con
+   movimiento reducido o si falta GSAP (.sin-gsap); <noscript> los deja visibles sin JS.
+   .g-up: fundido quieto, sin desplazamiento. Titulares y 2 párrafos: cada línea sube desde una máscara;
+   el relleno con margen negativo amplía la máscara para no cortar ascendentes, descendentes ni itálicas. */
+.g-fade, .g-up { opacity: 0; transition: opacity var(--dur-l) var(--ease-out); }
+.g-fade.visto, .g-up.visto { opacity: 1; }
+/* flex en columna: los márgenes negativos de líneas vecinas no colapsan (la altura queda igual que sin envolver) */
+.lineas-hechas { display: flex; flex-direction: column; }
+.linea { display: block; overflow: hidden; padding: .14em .16em .22em; margin: -.14em -.16em -.22em; }
+.linea > span { display: block; }
+.lineas-animables .linea > span {
+  transform: translateY(130%);
+  transition: transform var(--dur-l) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.lineas-animables.visto .linea > span { transform: none; }
+.sin-transicion .linea > span { transition: none; }
+.trab-intro .linea, .contact-desc .linea { padding: .05em .1em .12em; margin: -.05em -.1em -.12em; }
 
 /* Riel lateral de instrumento (solo escritorio >= 1024 px; fuera del Hero, que ya tiene su indicador).
    js/main.js cambia el número con IntersectionObserver y escala la línea de avance (solo transform). */

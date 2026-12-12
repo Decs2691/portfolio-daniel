@@ -1,23 +1,11 @@
-/* Reveals y contadores con GSAP/ScrollTrigger. Se carga DESPUÉS de GSAP (al final de los defer) para que
+/* Contadores con GSAP/ScrollTrigger (los reveals viven en js/lineas.js). Se carga DESPUÉS de GSAP (al final de los defer) para que
    ningún script local espere al CDN. Si GSAP no llegó, queda visible todo (clase .sin-gsap). */
 const menosMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function () {
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ── Scroll reveals ── */
-  if (menosMov) {
-    gsap.set('.g-up, .g-fade', { opacity: 1, y: 0 });
-  } else {
-    gsap.utils.toArray('.g-up').forEach(el => {
-      gsap.to(el, {
-        opacity: 1, y: 0,
-        duration: 0.55,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 98%', once: true }
-      });
-    });
-  }
+  /* Reveals de .g-up y de los titulares: js/lineas.js (IntersectionObserver, no dependen de GSAP). */
 
   /* ── Counter animation ── */
   document.querySelectorAll('[data-count]').forEach(el => {

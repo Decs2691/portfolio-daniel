@@ -32,6 +32,8 @@
   color: var(--c-negro);
   max-width: 24ch;
 }
+.sk-cell--ia .sk-pill { white-space: nowrap;
+}
 
 @media (max-width: 960px) {
   .skills-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }

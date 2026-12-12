@@ -207,3 +207,7 @@ footer {
   font-weight: 500;
   color: var(--c-gris);
 }
+/* Hito 6: ES/EN del pie son botones reales (js/i18n.js los marca con .active y aria-pressed) */
+.ft-lang { background: transparent; font-family: inherit; cursor: pointer; transition: color .3s, border-color .3s; }
+.ft-lang:hover { color: var(--c-negro); }
+.ft-lang.active { color: var(--c-negro); border-color: var(--c-turquesa-tinta); }

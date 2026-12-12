@@ -56,6 +56,11 @@ const i18n = {
     'caso-ver-video1':'See the Persian cat reel &rarr;','caso-ver-video2':'See the groomer and baby reel &rarr;',
     'contact-cv':'Download CV',
     'cf-err':'Something went wrong and your message was not sent. Please try again or email me directly.',
+    /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
+    'meta-title':'Daniel Cantor — Digital Marketing Strategist',
+    'meta-desc':'Daniel Cantor — Digital Marketing Strategist with 6+ years in paid media, SEO and AI automation. Based in Florida, EAD holder. Available for remote roles.',
+    'meta-og-desc':'6+ years driving measurable growth with Meta Ads, Google Ads, SEO, CRM and AI automation. Available for remote roles.',
+    'meta-tw-desc':'6+ years driving measurable growth with Meta Ads, Google Ads, SEO, CRM and AI automation.',
   },
   es: {
     'nav-about':'Sobre m&iacute;','nav-projects':'Proyectos','nav-contact':'Contacto',
@@ -113,6 +118,11 @@ const i18n = {
     'caso-ver-video1':'Ver el reel de la gata persa &rarr;','caso-ver-video2':'Ver el reel del groomer y el beb&eacute; &rarr;',
     'contact-cv':'Descargar CV',
     'cf-err':'Algo sali&oacute; mal y tu mensaje no se envi&oacute;. Int&eacute;ntalo de nuevo o escr&iacute;beme directamente por correo.',
+    /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
+    'meta-title':'Daniel Cantor — Estratega de Marketing Digital',
+    'meta-desc':'Daniel Cantor — Estratega de Marketing Digital con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos.',
+    'meta-og-desc':'6+ años generando crecimiento medible con Meta Ads, Google Ads, SEO, CRM y automatización con IA. Disponible para roles remotos.',
+    'meta-tw-desc':'6+ años generando crecimiento medible con Meta Ads, Google Ads, SEO, CRM y automatización con IA.',
   }
 };
 
@@ -136,6 +146,30 @@ let currentLang = 'en';
   const setLangBase = setLang;
   setLang = function (lang) {
     setLangBase(lang);
+    document.documentElement.lang = lang;
+    aplicarMetas(lang);
+    document.querySelectorAll('.ft-lang').forEach(b => {
+      const activo = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', activo);
+      b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
     document.dispatchEvent(new CustomEvent('idioma-cambio', { detail: lang }));
   };
+
+  /* Hito 6: <html lang>, <title> y metas (descripcion, Open Graph, Twitter) siguen al idioma.
+     Los valores por defecto son los del HTML; aqui solo se cambian al pulsar ES/EN. */
+  function aplicarMetas(lang) {
+    const t = i18n[lang];
+    if (!t) return;
+    const poner = (sel, attr, clave) => {
+      const el = document.querySelector(sel);
+      if (el && t[clave]) el.setAttribute(attr, t[clave]);
+    };
+    if (t['meta-title']) document.title = t['meta-title'];
+    poner('meta[name="description"]', 'content', 'meta-desc');
+    poner('meta[property="og:title"]', 'content', 'meta-title');
+    poner('meta[property="og:description"]', 'content', 'meta-og-desc');
+    poner('meta[name="twitter:title"]', 'content', 'meta-title');
+    poner('meta[name="twitter:description"]', 'content', 'meta-tw-desc');
+  }
 })();

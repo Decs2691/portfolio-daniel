@@ -266,7 +266,16 @@
   background-color: var(--vidrio-fondo-fuerte);
   box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.8);
 }
-.capa-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.capa-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* Capa con captura real (hito 4): sustituye al dibujo de CSS */
+.medio-app .capa-app.capa--con-img {
+  background: var(--c-negro) none;
+  overflow: hidden;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.medio-app .capa--grafica.capa--con-img { left: 5%; top: 14%; width: 38%; }
+.medio-app .capa--tarjeta.capa--con-img { right: 5%; top: auto; bottom: 14%; width: 38%; }
 .capa--grafica {
   left: 7%; top: 16%;
   width: 30%; aspect-ratio: 4 / 3;

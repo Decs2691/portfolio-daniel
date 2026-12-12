@@ -12,8 +12,9 @@
    - herramientas: { ia: [...], otras: [...] }  (las de IA se destacan).
    - enlace: sitio o perfil real (se abre en pestaña nueva) o null.
    - caso: ancla del caso de cliente relacionado (sección Casos de cliente) o null.
+   - capas (solo app): lista de imágenes { src, ancho, alto } para el parallax de la tarjeta (hito 4).
    - demo (solo web/app): { url, listo }. Con listo:false el detalle NO crea el iframe y muestra
-     "Demo en preparación"; en el hito 4 se pone listo:true con la URL de /trabajos/<carpeta>/.
+     "Demo en preparación"; con listo:true (hito 4) apunta a /trabajos/<carpeta>/.
    - video (solo video): { listo, poster, clip: { mp4, webm }, completo }. Con listo:true js/videos.js
      reproduce el clip mudo de 4-5 s en la tarjeta (máximo 2 a la vez, solo visible) y js/detalle.js
      crea el reproductor del video completo (con sonido, controles nativos, sin autoplay) al abrir el
@@ -203,11 +204,11 @@ window.TRABAJOS = [
     id: 'piscinas',
     tipo: 'web',
     etiqueta: 'demo',
-    portada: { src: 'media/ejemplo/web-7.webp', ancho: 480, alto: 1440 },
+    portada: { src: 'media/capturas/piscinas-larga.webp', ancho: 720, alto: 2812 },
     herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
     enlace: null,
     caso: null,
-    demo: { url: 'trabajos/piscinas/', listo: false },
+    demo: { url: 'trabajos/piscinas/', listo: true },
     texto: {
       es: {
         titulo: 'Piscinas',
@@ -229,11 +230,11 @@ window.TRABAJOS = [
     id: 'roofing',
     tipo: 'web',
     etiqueta: 'demo',
-    portada: { src: 'media/ejemplo/web-8.webp', ancho: 480, alto: 1440 },
+    portada: { src: 'media/capturas/roofing-larga.webp', ancho: 720, alto: 2660 },
     herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
     enlace: null,
     caso: null,
-    demo: { url: 'trabajos/roofing/', listo: false },
+    demo: { url: 'trabajos/roofing/', listo: true },
     texto: {
       es: {
         titulo: 'Roofing',
@@ -255,11 +256,11 @@ window.TRABAJOS = [
     id: 'soul-candle',
     tipo: 'web',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/web-9.webp', ancho: 480, alto: 1440 },
+    portada: { src: 'media/capturas/soul-candle-larga.webp', ancho: 720, alto: 2698 },
     herramientas: { ia: ['Claude Code', 'Gemini'], otras: ['Next.js', 'Stripe'] },
     enlace: null,
     caso: null,
-    demo: { url: null, listo: false },
+    demo: { url: 'trabajos/soul-candle/', listo: true },
     texto: {
       es: {
         titulo: 'Soul Candle',
@@ -281,11 +282,12 @@ window.TRABAJOS = [
     id: 'cg-casa',
     tipo: 'app',
     etiqueta: 'demo',
-    portada: { src: 'media/ejemplo/app-10.webp', ancho: 240, alto: 480 },
+    portada: { src: 'media/capas/cg-casa-3.webp', ancho: 300, alto: 600 },
+    capas: [{ src: 'media/capas/cg-casa-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-casa-2.webp', ancho: 480, alto: 360 }],
     herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
     enlace: null,
     caso: null,
-    demo: { url: 'trabajos/cg-casa/', listo: false },
+    demo: { url: 'trabajos/cg-casa/', listo: true },
     texto: {
       es: {
         titulo: 'C&G Casa',
@@ -307,11 +309,12 @@ window.TRABAJOS = [
     id: 'floride',
     tipo: 'app',
     etiqueta: 'demo',
-    portada: { src: 'media/ejemplo/app-11.webp', ancho: 240, alto: 480 },
+    portada: { src: 'media/capas/floride-3.webp', ancho: 300, alto: 600 },
+    capas: [{ src: 'media/capas/floride-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/floride-2.webp', ancho: 480, alto: 360 }],
     herramientas: { ia: ['Claude Code'], otras: ['JavaScript'] },
     enlace: null,
     caso: null,
-    demo: { url: 'trabajos/floride/', listo: false },
+    demo: { url: 'trabajos/floride/', listo: true },
     texto: {
       es: {
         titulo: 'FloRide DSP',
@@ -333,11 +336,12 @@ window.TRABAJOS = [
     id: 'cg-audit',
     tipo: 'app',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/app-12.webp', ancho: 240, alto: 480 },
+    portada: { src: 'media/capas/cg-audit-3.webp', ancho: 300, alto: 600 },
+    capas: [{ src: 'media/capas/cg-audit-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-audit-2.webp', ancho: 480, alto: 360 }],
     herramientas: { ia: ['Claude API'], otras: ['React'] },
     enlace: 'https://cg-audit.onrender.com',
     caso: '#projects',
-    demo: { url: 'trabajos/cg-audit/', listo: false },
+    demo: { url: 'trabajos/cg-audit/', listo: true },
     texto: {
       es: {
         titulo: 'CG Audit',

@@ -95,7 +95,10 @@
     for (let i = 0; i < 3; i++) {
       const capa = crear('span', 'capa-app capa--' + nombres[i]);
       capa.setAttribute('data-prof', profundidades[i]);
-      if (capas && capas[i]) capa.appendChild(imagen(capas[i].src, capas[i].ancho, capas[i].alto, 'capa-img'));
+      if (capas && capas[i]) {
+        capa.classList.add('capa--con-img');
+        capa.appendChild(imagen(capas[i].src, capas[i].ancho, capas[i].alto, 'capa-img'));
+      }
       m.appendChild(capa);
     }
     return m;

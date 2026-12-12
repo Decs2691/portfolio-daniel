@@ -140,6 +140,7 @@
       fr.setAttribute('title', plano(t('det-iframe-titulo')).replace('{t}', texto(item).titulo));
       fr.setAttribute('loading', 'lazy');
       fr.setAttribute('referrerpolicy', 'no-referrer');
+      fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); // demos propias, mismo origen
       marco.appendChild(fr);
       pestana.setAttribute('href', demo.url);
       pestana.removeAttribute('aria-disabled');

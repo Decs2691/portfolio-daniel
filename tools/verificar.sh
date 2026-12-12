@@ -56,5 +56,27 @@ for f in js/*.js; do
   if ! node --check "$f" >/dev/null 2>&1; then echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); fi
 done
 
+echo "== 7. Demos (trabajos/): sin claves, sin datos personales, sin URLs externas =="
+if [ -d trabajos ]; then
+  mal7=0
+  # a) palabras y prefijos de claves o servicios que no deben aparecer
+  if grep -rIniE "supabase|eyJ|sk_live|sk_test|pk_live|service_role|api_key|anthropic" trabajos; then mal7=1; fi
+  # b) correos: solo @example.com
+  if grep -rIhoE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" trabajos --include=*.html --include=*.css --include=*.js --include=*.json --include=*.txt | grep -viE "@example\.com$"; then
+    echo "  (correos distintos de @example.com, arriba)"; mal7=1; fi
+  # c) telefonos: solo (407) 555-01xx
+  if grep -rIhoE "\(?[0-9]{3}\)?[ .-]?[0-9]{3}[ .-][0-9]{4}" trabajos --include=*.html --include=*.css --include=*.js --include=*.json | grep -vE "^\(407\) 555-01[0-9]{2}$"; then
+    echo "  (telefonos distintos de (407) 555-01xx, arriba)"; mal7=1; fi
+  # d) URLs externas en html/css/js (solo se admite www.w3.org en xmlns SVG)
+  if grep -rInoE "https?://[^\"' )>]+" trabajos --include=*.html --include=*.css --include=*.js | grep -vE "https?://www\.w3\.org/"; then
+    echo "  (URLs externas, arriba)"; mal7=1; fi
+  if [ "$mal7" -eq 1 ]; then echo "FALLO: las demos tienen coincidencias prohibidas (arriba)"; fallos=$((fallos+1)); else echo "OK: cero coincidencias en trabajos/"; fi
+  for f in $(find trabajos -name '*.js'); do
+    if ! node --check "$f" >/dev/null 2>&1; then echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); fi
+  done
+else
+  echo "OK: no hay carpeta trabajos/"
+fi
+
 echo "== Resultado: $fallos bloque(s) con fallos =="
 exit "$fallos"

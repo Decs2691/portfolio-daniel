@@ -69,6 +69,15 @@ else {
     }
     if (d.tipo !== 'video' && !d.demo) err(`${n}: falta el bloque demo`);
     if (d.demo && d.demo.listo && !d.demo.url) err(`${n}: demo lista sin url`);
+    if (d.demo && d.demo.listo) {
+      if (typeof d.demo.url !== 'string' || !fs.existsSync(path.join(RAIZ, d.demo.url, 'index.html'))) err(`${n}: la demo no existe (${d.demo.url}index.html)`);
+    } else if (d.tipo !== 'video') err(`${n}: demo.listo debe ser true (hito 4)`);
+    for (const c of (d.capas || [])) {
+      const abs = path.join(RAIZ, c.src);
+      if (!fs.existsSync(abs)) err(`${n}: no existe ${c.src}`);
+      else if (fs.statSync(abs).size > 60 * 1024) err(`${n}: ${c.src} pesa más de 60 KB`);
+    }
+    if (d.tipo === 'web' && fs.existsSync(path.join(RAIZ, p.src || '')) && fs.statSync(path.join(RAIZ, p.src)).size > 150 * 1024) err(`${n}: la captura larga pesa más de 150 KB`);
     if (d.caso && !/^#[a-z]/.test(d.caso)) err(`${n}: caso debe ser un ancla (#...)`);
     const todo = JSON.stringify(d).toLowerCase();
     if (/\brifa\b|cl[ií]nica|clinic|supabase/.test(todo)) err(`${n}: contiene contenido excluido (rifa, clínicas o Supabase)`);

@@ -4,6 +4,8 @@
    - Cada tarjeta es un enlace real <a href="#trabajo-<id>">: funciona con mouse, táctil y teclado
      (Enter). js/detalle.js intercepta el clic y abre la vista de detalle.
    - Imágenes con width/height, loading="lazy" y decoding="async".
+   - Mosaico de tamaños distintos: js/mosaico.js calcula columna y filas de cada tarjeta visible (sin huecos)
+     al cargar, al cambiar el ancho del grid y al filtrar; aquí solo se aplica y se anima el cambio.
    - Con prefers-reduced-motion los filtros cambian al instante.
    - Al cambiar de idioma (evento 'idioma-cambio' de js/i18n.js) solo se cambian los textos.
    Expone window.GridTrabajos y emite 'trabajos-listos' cuando las tarjetas existen. */
@@ -17,7 +19,9 @@
   const grupoFiltros = document.querySelector('.trab-filtros');
   const estado = document.getElementById('trab-estado');
   const FILTRO_TIPO = { todo: null, video: 'video', web: 'web', apps: 'app' };
-  const PANTALLA_WEB = 0.75; // alto/ancho de la pantalla del marco de navegador (aspect-ratio 4/3 en css/grid.css)
+  const PANTALLA_WEB = { 1: 0.75, 2: 0.625 }; // alto/ancho de la pantalla del marco de navegador: 4/3 (tarjeta de 1 columna) y 16/10 (destacada de 2)
+  const itemPorId = {};
+  datos.forEach(function (d) { itemPorId[d.id] = d; });
   let filtroActual = 'todo';
   let temporizador = null;
 
@@ -64,6 +68,16 @@
     m.appendChild(crear('span', 'medio-play'));
     return m;
   }
+  // Cuánto subir la captura para llegar al final: 1 - (alto de la pantalla / alto de la captura).
+  // Depende del ancho de la tarjeta en el mosaico (1 o 2 columnas: la pantalla cambia de 4/3 a 16/10).
+  function ajustarCaptura(captura, item, w) {
+    const pantalla = PANTALLA_WEB[w] || PANTALLA_WEB[1];
+    const proporcion = item.portada.alto / item.portada.ancho;
+    const desplazar = proporcion > pantalla ? (1 - pantalla / proporcion) * 100 : 0;
+    captura.style.setProperty('--desplazar', '-' + desplazar.toFixed(2) + '%');
+    const marco = captura.parentNode;
+    if (marco && marco.style) marco.style.setProperty('--pantalla', w === 2 ? '16 / 10' : '4 / 3');
+  }
   function medioWeb(item) {
     const m = crear('div', 'tarjeta-medio medio-web');
     const marco = crear('div', 'marco-navegador');
@@ -71,10 +85,7 @@
     barra.appendChild(crear('i')); barra.appendChild(crear('i')); barra.appendChild(crear('i'));
     const pantalla = crear('div', 'marco-pantalla');
     const captura = imagen(item.portada.src, item.portada.ancho, item.portada.alto, 'captura-larga');
-    // Cuánto subir la captura para llegar al final: 1 - (alto de la pantalla / alto de la captura)
-    const proporcion = item.portada.alto / item.portada.ancho;
-    const desplazar = proporcion > PANTALLA_WEB ? (1 - PANTALLA_WEB / proporcion) * 100 : 0;
-    captura.style.setProperty('--desplazar', '-' + desplazar.toFixed(2) + '%');
+    ajustarCaptura(captura, item, 1);
     pantalla.appendChild(captura);
     marco.appendChild(barra);
     marco.appendChild(pantalla);
@@ -129,6 +140,7 @@
     (item.herramientas.otras || []).slice(0, 1).forEach(function (h) { herr.appendChild(crear('li', 'herr', h)); });
     info.appendChild(herr);
     vidrio.appendChild(info);
+    vidrio.appendChild(crear('span', 'tarjeta-brillo'));
     vidrio.appendChild(crear('span', 'tarjeta-neon'));
     a.appendChild(vidrio);
     return a;
@@ -157,6 +169,42 @@
   });
 
   function visibles() { return tarjetas.filter(function (a) { return !a.hidden; }); }
+
+  /* ── Mosaico (js/mosaico.js) ── */
+  const mosaico = window.Mosaico || null;
+  let ultimoMosaico = null;
+  function formaDe(a) {
+    const it = itemPorId[a.getAttribute('data-id')] || {};
+    return { forma: it.forma || 'cuadrada', destacada: !!it.destacada };
+  }
+  function acomodar(ancho) {
+    if (!mosaico) return null;
+    ultimoMosaico = mosaico.aplicar(grid, tarjetas, formaDe, { reducido: reducido, ancho: ancho });
+    // Las capturas largas recorren la pantalla del marco: se recalcula si la tarjeta pasó de 1 a 2 columnas.
+    tarjetas.forEach(function (a) {
+      if (a.getAttribute('data-tipo') !== 'web') return;
+      const cap = a.querySelector('.captura-larga');
+      if (cap) ajustarCaptura(cap, itemPorId[a.getAttribute('data-id')], a.getAttribute('data-ancho') === '2' ? 2 : 1);
+    });
+    document.dispatchEvent(new CustomEvent('mosaico-listo', { detail: { cols: ultimoMosaico.cols, simple: !!ultimoMosaico.simple } }));
+    return ultimoMosaico;
+  }
+  // Reacomoda cuando cambia el ancho del grid (una lectura por cambio; el ResizeObserver avisa solo del ancho).
+  (function vigilarAncho() {
+    let anchoPrevio = 0, marco = 0;
+    function reacomodar() {
+      marco = 0;
+      const w = grid.getBoundingClientRect().width;
+      if (Math.abs(w - anchoPrevio) < 1) return;
+      anchoPrevio = w;
+      acomodar(w);
+    }
+    function pedir() { if (!marco) marco = requestAnimationFrame(reacomodar); }
+    if (typeof window.ResizeObserver === 'function') new window.ResizeObserver(pedir).observe(grid);
+    else window.addEventListener('resize', pedir);
+    anchoPrevio = grid.getBoundingClientRect().width;
+  })();
+  acomodar();
   function pintarEstado() {
     if (!estado) return;
     estado.textContent = plano(t('trab-estado')).replace('{n}', String(visibles().length)).replace('{t}', String(tarjetas.length));
@@ -167,20 +215,30 @@
     pintarEstado();
   }
 
-  /* ── Filtros con FLIP ── */
+  /* ── Filtros con FLIP ──
+     Con el mosaico las tarjetas cambian de posición Y de tamaño. Las que solo se mueven: translate (FLIP).
+     Las que cambian de tamaño no se escalan (el contenido se deformaría): translate + fundido corto
+     (la tarjeta aparece ya con su tamaño final mientras viaja desde donde estaba). Las que entran:
+     fundido + escala 0.96, salvo si aún no hicieron su entrada al hacer scroll (la hace js/mosaico-movimiento.js). */
   function aplicar(filtro) {
     const tipo = FILTRO_TIPO[filtro];
     const antes = new Map();
-    visibles().forEach(function (a) { antes.set(a, a.getBoundingClientRect()); });
+    visibles().forEach(function (a) {
+      antes.set(a, a.getBoundingClientRect());
+      // Una entrada a medias no debe pelearse con el FLIP: se termina antes de medir.
+      if (typeof a.getAnimations === 'function') a.getAnimations().forEach(function (an) { if (an.finish) an.finish(); });
+    });
     tarjetas.forEach(function (a) {
       a.classList.remove('tarjeta--saliendo');
       a.hidden = !!tipo && a.getAttribute('data-tipo') !== tipo;
     });
+    acomodar();            // escribe grid-column / grid-row / escalón (y avisa al parallax con 'mosaico-listo')
     pintarEstado();
     document.dispatchEvent(new CustomEvent('trabajos-filtrados')); // js/videos.js pausa y descarga los clips de las ocultas
     if (reducido) return;
     visibles().forEach(function (a) {
       if (typeof a.animate !== 'function') return;
+      if (a.hasAttribute('data-entrada')) return; // todavía no entró en pantalla (invisible): su entrada escalonada la anima
       const r0 = antes.get(a);
       if (!r0) {
         a.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }],
@@ -189,6 +247,12 @@
       }
       const r1 = a.getBoundingClientRect();
       const dx = r0.left - r1.left, dy = r0.top - r1.top;
+      const cambioTamano = Math.abs(r0.width - r1.width) > 2 || Math.abs(r0.height - r1.height) > 2;
+      if (cambioTamano) {
+        a.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)', opacity: 0.2 }, { transform: 'none', opacity: 1 }],
+          { duration: 460, easing: 'cubic-bezier(.43,.195,.02,1)' });
+        return;
+      }
       if (!dx && !dy) return;
       a.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
         { duration: 420, easing: 'cubic-bezier(.43,.195,.02,1)' });
@@ -223,7 +287,8 @@
     filtroActual: function () { return filtroActual; },
     tarjeta: function (id) { return tarjetas.filter(function (a) { return a.getAttribute('data-id') === id; })[0] || null; },
     item: function (id) { return datos.filter(function (d) { return d.id === id; })[0] || null; },
-    tarjetas: function () { return tarjetas.slice(); }
+    tarjetas: function () { return tarjetas.slice(); },
+    mosaico: function () { return ultimoMosaico; }
   };
   document.dispatchEvent(new CustomEvent('trabajos-listos'));
 })();

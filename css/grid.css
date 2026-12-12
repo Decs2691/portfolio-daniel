@@ -1,14 +1,19 @@
-/* ─── TRABAJOS: grid de 12 tarjetas de vidrio (hito 2) ───
+/* ─── TRABAJOS: mosaico de tarjetas de vidrio (hito 2 + rediseño dinámico) ───
    Sección oscura (spec 5.2). Tarjetas de vidrio/hielo estilo Igloo con profundidad.
-   - Columnas: 4 (≥ 1200 px) / 3 (900–1199) / 2 (400–899) / 1 (< 400).
-   - Movimiento solo con transform/translate/opacity. El tilt lo pone js/tilt.js en .tarjeta-vidrio;
-     el FLIP de los filtros (js/grid.js) mueve .tarjeta; el parallax de hover de apps mueve .capa-app
-     (transform) y el bucle autónomo de las apps la anima con la propiedad `translate` (se suman).
+   - MOSAICO: js/mosaico.js reparte las 12 tarjetas en 4 columnas (3 al filtrar, 3 / 2 en tablet, 1 en móvil)
+     con tamaños distintos (video alto/medio, web ancha, app cuadrada) usando filas pequeñas (--fila) y
+     grid-column / grid-row explícitos puestos por JS: sin huecos y sin `grid-auto-flow: dense`.
+     Sin JS (o con 1 columna) las tarjetas fluyen con su altura natural (reglas base de abajo).
+   - Movimiento solo con transform / translate / opacity, repartido para que no se pisen:
+       `translate` en .tarjeta = escalón de columnas pares + parallax al scroll (js/mosaico-movimiento.js);
+       `transform` en .tarjeta = FLIP de los filtros, entrada escalonada y empuje de vecinas (hover);
+       `transform` en .tarjeta-vidrio = elevación del hover; `translate` en .tarjeta-brillo = spotlight.
    - Bucles autónomos (Websites y Apps): CSS animations que arrancan en pausa y solo corren con la
      clase .en-vista que pone js/tarjetas-movimiento.js (IntersectionObserver); sin .en-vista no hay
      animación ni will-change. También se pausan con el detalle abierto (html.detalle-abierto).
-   - backdrop-filter solo desde 768 px (en celular: fondo semitransparente sin desenfoque).
-   - Reduced-motion: css/movimiento.css (último stylesheet). */
+   - SIN backdrop-filter: con parallax, hover y 6 clips a la vez, 12 desenfoques en movimiento son el mayor
+     costo posible de GPU. El vidrio es un degradado semitransparente sobre fondo oscuro, con borde y brillo.
+   - Reduced-motion: css/movimiento.css (último stylesheet): mosaico estático. */
 
 #trabajos.sec--oscura {
   background: var(--c-negro);
@@ -104,7 +109,18 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
+  padding-bottom: 4.5rem; /* el escalón de las columnas pares sobresale por abajo */
 }
+/* Mosaico: js/mosaico.js pone --cols, --fila (ancho de columna / 8) y --hueco, y a cada tarjeta su
+   grid-column y grid-row. La separación vertical es el margen inferior de la tarjeta (cuenta dentro de
+   las filas que ocupa), así las alturas son múltiplos exactos de --fila. */
+.trab-grid.trab-grid--mosaico {
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  grid-auto-rows: var(--fila, 36px);
+  column-gap: var(--hueco, 1.5rem);
+  row-gap: 0;
+}
+.trab-grid--mosaico .tarjeta { margin-bottom: var(--hueco, 1.5rem); min-height: 0; }
 
 /* ── Tarjeta ── */
 .tarjeta {
@@ -112,23 +128,48 @@
   display: block;
   border-radius: 22px;
   color: var(--c-crema);
-  transition: opacity .18s ease;
+  isolation: isolate;
+  /* Solo `transform` transiciona aquí (empuje de las vecinas): una transición de opacity pisaría a la
+     entrada y al FLIP (Web Animations), que animan opacity. El fundido de salida va en --saliendo. */
+  transition: transform .5s var(--ease-suave);
 }
 .tarjeta[hidden] { display: none; }
-.tarjeta--saliendo { opacity: 0; }
+.tarjeta--saliendo { opacity: 0; transition: opacity .18s ease; }
 .tarjeta:focus-visible { outline: 2px solid var(--c-turquesa); outline-offset: 4px; }
+/* Antes de su entrada escalonada (js/mosaico-movimiento.js) la tarjeta no se ve; sin esa clase, siempre visible. */
+.trab-grid.entrada-activa .tarjeta[data-entrada] { opacity: 0; }
+/* Sombra/halo de la elevación: una capa cuya opacity se anima (nunca box-shadow) */
+.tarjeta::after {
+  content: '';
+  position: absolute;
+  inset: 8% 5% -2%;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 34px 60px -22px rgba(0, 0, 0, 0.9), 0 0 46px -12px rgba(63, 208, 201, 0.4);
+  opacity: 0;
+  transition: opacity .45s var(--ease-suave);
+  pointer-events: none;
+}
+.tarjeta--web::after { box-shadow: 0 34px 60px -22px rgba(0, 0, 0, 0.9), 0 0 46px -12px rgba(255, 179, 138, 0.4); }
+.tarjeta--hover { z-index: 3; }
+.tarjeta--hover::after, .tarjeta:focus-visible::after { opacity: 1; }
+.tarjeta--hover .tarjeta-vidrio, .tarjeta:focus-visible .tarjeta-vidrio { transform: scale(1.03); }
+.tarjeta--vecina .tarjeta-vidrio { opacity: 0.62; }
+.tarjeta--vecina { transform: translate(var(--vx, 0px), var(--vy, 0px)); }
 
 .tarjeta-vidrio {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   border-radius: inherit;
   overflow: hidden;
-  background: var(--vidrio-fondo);
+  /* Vidrio sin desenfoque: degradado de crema translúcida sobre fondo oscuro, borde y brillo */
+  background: linear-gradient(160deg, var(--vidrio-brillo) 0%, var(--vidrio-fondo) 42%, transparent 100%), var(--c-negro-2);
   border: 1px solid var(--vidrio-borde);
   box-shadow: var(--vidrio-sombra);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transform: translateZ(0);
+  transition: transform .5s var(--ease-suave), opacity .35s ease;
 }
 /* Brillo de hielo: reflejo diagonal fijo */
 .tarjeta-vidrio::before {
@@ -140,7 +181,22 @@
   pointer-events: none;
   background: linear-gradient(135deg, var(--vidrio-brillo) 0%, transparent 38%, transparent 70%, rgba(63, 208, 201, 0.05) 100%);
 }
-.tilt-volviendo { transition: transform .5s var(--ease-suave); }
+/* Spotlight que sigue al cursor (js/mosaico-movimiento.js pone --mx / --my): un círculo de gradiente que se
+   mueve con `translate` (solo composición, sin repintar). Solo puntero fino. */
+.tarjeta-brillo {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 2;
+  width: 320px; height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  translate: var(--mx, -999px) var(--my, -999px);
+  background: radial-gradient(closest-side, rgba(237, 233, 227, 0.2), rgba(63, 208, 201, 0.1) 55%, transparent);
+  transition: opacity .35s var(--ease-suave);
+}
+.tarjeta--hover .tarjeta-brillo { opacity: 1; }
 
 /* Borde de neón en hover/foco (opacity de una capa, sin animar box-shadow) */
 .tarjeta-neon {
@@ -161,14 +217,23 @@
 .tarjeta-medio {
   position: relative;
   aspect-ratio: 1 / 1;
+  flex: none;
   overflow: hidden;
   contain: layout paint; /* lo que se anima dentro no invalida nada fuera del medio */
   background: var(--c-negro-2);
   border-bottom: 1px solid var(--vidrio-borde);
 }
 
+/* Altura natural del medio cuando no hay mosaico (sin JS o 1 columna); en el mosaico el medio rellena la
+   tarjeta (flex) y las imágenes se recortan con object-fit: cover. */
+.tarjeta--video .tarjeta-medio { aspect-ratio: 4 / 5; }
+.tarjeta--web .tarjeta-medio { aspect-ratio: 4 / 3; }
+.trab-grid--mosaico .tarjeta-medio { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+
 /* Video: portada + botón de reproducir */
 .medio-portada {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -217,12 +282,15 @@
 }
 .marco-navegador {
   width: 80%;
+  max-height: 94%;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--vidrio-borde);
   background: var(--c-negro);
   box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.75);
 }
+/* Web destacada (2 columnas): marco más ancho y pantalla 16/10 (js/grid.js pone --pantalla) */
+.tarjeta[data-ancho="2"] .marco-navegador { width: 66%; }
 .marco-barra {
   display: flex;
   gap: 5px;
@@ -232,7 +300,7 @@
   background: rgba(237, 233, 227, 0.08);
 }
 .marco-barra i { width: 6px; height: 6px; border-radius: 50%; background: var(--c-gris-linea); opacity: 0.6; }
-.marco-pantalla { aspect-ratio: 4 / 3; overflow: hidden; }
+.marco-pantalla { aspect-ratio: var(--pantalla, 4 / 3); overflow: hidden; }
 .captura-larga {
   display: block;
   width: 100%;
@@ -343,7 +411,7 @@
 .detalle-abierto .tarjeta .capa-app { animation-play-state: paused !important; }
 
 /* ── Texto de la tarjeta ── */
-.tarjeta-info { padding: 1.05rem 1.15rem 1.25rem; }
+.tarjeta-info { flex: none; padding: 1.05rem 1.15rem 1.25rem; }
 .tarjeta-meta {
   display: flex;
   flex-wrap: wrap;
@@ -420,7 +488,7 @@
 /* ── Hover solo con puntero fino (los bucles de Websites y Apps corren solos, también en táctil) ── */
 @media (hover: hover) and (pointer: fine) {
   .trab-filtro:not(.activo):hover::after { opacity: 0.55; }
-  .tarjeta:hover .tarjeta-neon { opacity: 1; }
+  .tarjeta:hover .tarjeta-neon, .tarjeta--hover .tarjeta-neon { opacity: 1; }
   .tarjeta--video:hover .medio-portada { transform: scale(1.05); }
   .tarjeta--video:hover .medio-play { transform: scale(1.12); }
 }
@@ -431,15 +499,11 @@
 }
 @media (max-width: 899px) {
   .trab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .trab-grid.trab-grid--mosaico { gap: 0 var(--hueco, 1rem); }
   .trab-header { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 767px) {
-  /* En celular, vidrio sin desenfoque (spec 8.8) */
-  .tarjeta-vidrio {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgba(237, 233, 227, 0.07);
-  }
+  .trab-grid { padding-bottom: 3rem; }
   .tarjeta { border-radius: 16px; }
   .tarjeta-info { padding: 0.8rem 0.85rem 0.95rem; }
   .tarjeta-resumen { display: none; }

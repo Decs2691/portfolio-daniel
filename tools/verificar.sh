@@ -54,6 +54,7 @@ else
 fi
 if command -v node >/dev/null 2>&1; then
   node tools/check_movimiento.js || fallos=$((fallos+1))
+  node tools/check_mosaico.js || fallos=$((fallos+1))
 fi
 for f in js/*.js; do
   if ! node --check "$f" >/dev/null 2>&1; then echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); fi

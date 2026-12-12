@@ -1,5 +1,5 @@
 /* ─── prefers-reduced-motion ───
-   Desactiva tilt, flotación, animación tipográfica, rastro del cursor y 3D.
+   Desactiva flotación, animación tipográfica, rastro del cursor y 3D.
    Deja solo transiciones cortas. Este archivo va SIEMPRE de último en index.html. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -19,8 +19,8 @@
 .sin-gsap .g-up, .sin-gsap .g-fade { opacity: 1 !important; transform: none !important; }
 
 /* ─── Hito 2: grid de trabajos con movimiento reducido ───
-   Sin tilt, sin bucle de capturas (quedan quietas), sin parallax ni bucle de capas, sin zoom de
-   portadas. Las capturas y las pantallas quedan estáticas. js/tilt.js, js/tarjetas-movimiento.js,
+   Sin bucle de capturas (quedan quietas), sin parallax ni bucle de capas, sin zoom de portadas.
+   Las capturas y las pantallas quedan estáticas. js/tarjetas-movimiento.js, js/mosaico-movimiento.js,
    js/grid.js y js/detalle.js tampoco animan nada con reduced-motion (cambios instantáneos). */
 @media (prefers-reduced-motion: reduce) {
   .tarjeta-vidrio, .captura-larga, .capa-app, .medio-portada, .medio-play, .detalle-panel, .detalle-acciones a {
@@ -36,4 +36,14 @@
 /* Hito 3: con movimiento reducido no hay clips en las tarjetas (js/videos.js no los crea; solo póster). */
 @media (prefers-reduced-motion: reduce) {
   .medio-clip { display: none !important; }
+}
+
+/* Mosaico dinámico: con movimiento reducido queda ESTÁTICO. Los tamaños distintos se conservan (es diseño),
+   pero sin escalón ni parallax de columnas, sin entrada escalonada, sin spotlight, sin elevación ni empuje de
+   vecinas. js/mosaico-movimiento.js ni siquiera se registra; esto es la red de seguridad por CSS. */
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { translate: none !important; transform: none !important; transition: none !important; will-change: auto !important; }
+  .tarjeta::after, .tarjeta-brillo { display: none !important; }
+  .tarjeta--vecina .tarjeta-vidrio { opacity: 1 !important; }
+  .trab-grid.entrada-activa .tarjeta[data-entrada] { opacity: 1 !important; }
 }

@@ -1,0 +1,113 @@
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 2.5rem 5rem;
+  position: relative;
+}
+.hero-inner { max-width: 1280px; margin: 0 auto; width: 100%; }
+.hero-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-size: clamp(5rem, 13vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 3rem;
+}
+.hero-name .row-1 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  display: block;
+}
+.hero-name .row-2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+  color: #333;
+}
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.hero-desc {
+  max-width: 360px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #666;
+}
+.hero-actions { display: flex; gap: 0.75rem; align-items: center; }
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all .4s cubic-bezier(.43,.195,.02,1);
+}
+.pill-dark { background: #141414; color: #ede9e3; }
+.pill-dark:hover { background: #333; transform: translateY(-3px); }
+.pill-light { border: 1px solid rgba(20,20,20,0.2); color: #141414; }
+.pill-light:hover { background: rgba(20,20,20,0.06); transform: translateY(-3px); }
+.pill-ghost { border: 1px solid rgba(20,20,20,0.12); color: #888; }
+.pill-ghost:hover { border-color: rgba(20,20,20,0.3); color: #141414; transform: translateY(-3px); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  right: 2.5rem; bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.scroll-word {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #999;
+  writing-mode: vertical-rl;
+}
+.scroll-bar {
+  width: 1px; height: 55px;
+  background: #bbb;
+  overflow: hidden;
+  position: relative;
+}
+.scroll-bar::after {
+  content: '';
+  position: absolute; top: -100%; left: 0;
+  width: 100%; height: 100%;
+  background: #555;
+  animation: scrollBar 2s ease-in-out infinite;
+}
+@keyframes scrollBar {
+  0%   { top: -100%; }
+  100% { top: 200%; }
+}
+
+/* Floating bio snippet */
+.hero-bio-float {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 5rem;
+  font-size: 0.72rem;
+  color: #888;
+  line-height: 1.6;
+  max-width: 220px;
+  letter-spacing: 0.01em;
+}

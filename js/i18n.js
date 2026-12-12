@@ -1,0 +1,79 @@
+/* ── Language toggle ── */
+const i18n = {
+  en: {
+    'nav-about':'About','nav-projects':'Projects','nav-contact':'Contact',
+    'hero-tag':'Portfolio 2026',
+    'hero-desc':"Digital Marketing Strategist &amp; Growth Specialist. 6+ years turning data into measurable growth &mdash; paid media, SEO, and AI automation that actually scales.",
+    'hero-btn1':'View Projects &rarr;','hero-btn2':'Download Resume &darr;','hero-btn3':'Get in Touch',
+    'hero-float':"HI, I'M DANIEL! A DIGITAL MARKETING<br />STRATEGIST &amp; GROWTH SPECIALIST<br />BASED IN KISSIMMEE, FL.",
+    'about-label':'01 / About','about-title':'About<br /><em>Daniel</em>',
+    'bio-p1':"I'm Daniel Cantor, a <strong>results-driven Digital Marketing Strategist</strong> with 6+ years building growth systems that actually move the needle.",
+    'bio-p2':'My work spans <strong>Meta Ads, Google Ads, SEO, email marketing, CRM, and Shopify e-commerce</strong>. I integrate AI and automation tools to build scalable workflows that multiply output without multiplying headcount.',
+    'bio-p3':'Currently based in <strong>Kissimmee, FL</strong> &mdash; EAD Holder, no sponsorship required.',
+    'ms1-lbl':'Started','ms1-sub':'Marketing career','ms2-lbl':'Built','ms2-sub':'C&amp;G Audit SaaS','ms3-lbl':'Today','ms3-sub':'Open to remote',
+    'stat1':'Years of experience in paid media, SEO &amp; e-commerce','stat2':'CPA reduction achieved at Cantor &amp; Gonz&aacute;lez SAS',
+    'stat3':'Conversion rate improvement at Red Arrow Inn','stat4':'Social media engagement growth in 3 months',
+    'projects-label':'02 / Projects','projects-title':'Featured<br /><em>projects</em>','projects-note':'A FEATURED SELECTION.<br />WORK FROM THE LAST 6 YEARS',
+    'exp-label':'03 / Experience',
+    'exp-role1':'Freelance Digital Marketing &amp; E-commerce','exp-co1':'Independent Projects',
+    'exp-pts1':'<li><strong>Soul Candle (Shopify):</strong> End-to-end store development &mdash; UX/UI, SEO, Meta &amp; Google Ads with full pixel and catalog configuration.</li><li><strong>Col Ventures Group (SaaS):</strong> Built a digital auditing tool using React and Claude API that scores websites /100 across key marketing areas.</li><li><strong>The Lord of the Groom (Social &amp; Content):</strong> Full social media management for a luxury mobile pet grooming brand &mdash; content strategy, video production, brand voice and Meta Ads.</li><li><strong>Job Search Agent (n8n):</strong> Automated workflow scraping 5+ remote job boards, scoring via Claude API and delivering a daily email digest.</li>',
+    'exp-role2':'Marketing Lead &amp; Front Desk Operations','exp-co2':'Red Arrow Inn &amp; Suites &middot; Montrose, CO',
+    'exp-pts2':'<li>Local SEO + paid media boosted direct bookings 25% and web traffic 30%.</li><li>Meta &amp; Google Ads with full-funnel tracking: 18% conversion gain, 12% cost reduction.</li><li>Social presence from zero: 40% follower growth, 35% engagement in 3 months.</li>',
+    'exp-role3':'Operations &amp; Marketing Strategy Manager','exp-co3':'Cantor &amp; Gonz&aacute;lez SAS &middot; Colombia',
+    'exp-pts3':'<li>Reduced CPA by 40% while maintaining lead quality across paid media.</li><li>CRM &amp; email workflows achieving 85% participant retention rate.</li><li>Two new service launches generating 35% additional revenue.</li><li>22% productivity improvement through AI tools and automation.</li>',
+    'exp-role4':'Driver / Logistics Associate','exp-co4':'LLM Delivery &ndash; Amazon &middot; Kissimmee, FL',
+    'exp-pts4':'<li>Managing high-volume daily delivery operations (250&ndash;300 packages/day) while actively pursuing remote digital marketing opportunities.</li>',
+    'skills-label':'04 / Skills','skills-title':'What I<br /><em>know</em>',
+    'sk1-lbl':'Paid Media','sk2-lbl':'SEO &amp; Content','sk3-lbl':'E-Commerce','sk4-lbl':'Email &amp; CRM','sk5-lbl':'AI &amp; Automation','sk6-lbl':'Strategy &amp; Ops',
+    'contact-title':"Let's<br /><em>work</em><br />together",
+    'contact-desc':'Open to remote digital marketing, growth, or operations roles. No sponsorship required &mdash; EAD holder based in Florida.',
+    'info-location-lbl':'Location','info-phone-lbl':'Phone','info-status-lbl':'Status','info-langs-lbl':'Languages','info-edu-lbl':'Education','info-certs-lbl':'Certs',
+    'find-me':'Find me on','foot-copy':'&copy; 2026 Daniel Cantor &middot; Digital Marketing Strategist',
+    'cf-name':'Your name','cf-email':'Email','cf-msg':'Message','cf-send':'Send message →','cf-ok':'Message sent! I\'ll get back to you soon.',
+  },
+  es: {
+    'nav-about':'Sobre m&iacute;','nav-projects':'Proyectos','nav-contact':'Contacto',
+    'hero-tag':'Portfolio 2026',
+    'hero-desc':'Estratega de Marketing Digital y Especialista en Crecimiento. +6 a&ntilde;os convirtiendo datos en resultados reales &mdash; pauta digital, SEO y automatizaci&oacute;n con IA que escala de verdad.',
+    'hero-btn1':'Ver Proyectos &rarr;','hero-btn2':'Descargar CV &darr;','hero-btn3':'Cont&aacute;ctame',
+    'hero-float':'&iexcl;HOLA, SOY DANIEL! ESTRATEGA DE MARKETING<br />DIGITAL Y ESPECIALISTA EN CRECIMIENTO<br />BASADO EN KISSIMMEE, FL.',
+    'about-label':'01 / Sobre m&iacute;','about-title':'Sobre<br /><em>Daniel</em>',
+    'bio-p1':'Soy Daniel Cantor, <strong>Estratega de Marketing Digital orientado a resultados</strong>, con +6 a&ntilde;os construyendo sistemas de crecimiento que realmente generan impacto.',
+    'bio-p2':'Mi trabajo abarca <strong>Meta Ads, Google Ads, SEO, email marketing, CRM y e-commerce con Shopify</strong>. Integro herramientas de IA y automatizaci&oacute;n para construir flujos escalables que multiplican el output sin aumentar el headcount.',
+    'bio-p3':'Actualmente en <strong>Kissimmee, FL</strong> &mdash; EAD Holder, no requiero patrocinio.',
+    'ms1-lbl':'Inicio','ms1-sub':'Carrera en marketing','ms2-lbl':'Constru&iacute;','ms2-sub':'C&amp;G Audit SaaS','ms3-lbl':'Hoy','ms3-sub':'Disponible remoto',
+    'stat1':'A&ntilde;os de experiencia en pauta digital, SEO y e-commerce','stat2':'Reducci&oacute;n de CPA en Cantor &amp; Gonz&aacute;lez SAS',
+    'stat3':'Mejora en tasa de conversi&oacute;n en Red Arrow Inn','stat4':'Crecimiento en engagement en redes sociales en 3 meses',
+    'projects-label':'02 / Proyectos','projects-title':'Proyectos<br /><em>destacados</em>','projects-note':'UNA SELECCI&Oacute;N DESTACADA.<br />TRABAJO DE LOS &Uacute;LTIMOS 6 A&Ntilde;OS',
+    'exp-label':'03 / Experiencia',
+    'exp-role1':'Marketing Digital Freelance y E-commerce','exp-co1':'Proyectos Independientes',
+    'exp-pts1':'<li><strong>Soul Candle (Shopify):</strong> Desarrollo completo de tienda &mdash; UX/UI, SEO, Meta Ads y Google Ads con pixel y cat&aacute;logo.</li><li><strong>Col Ventures Group (SaaS):</strong> Herramienta de auditor&iacute;a digital con React y Claude API que eval&uacute;a sitios web /100 en &aacute;reas clave de marketing.</li><li><strong>The Lord of the Groom (Social &amp; Content):</strong> Gesti&oacute;n completa de redes sociales para marca de grooming m&oacute;vil de lujo &mdash; estrategia de contenido, producci&oacute;n de video, voz de marca y Meta Ads.</li><li><strong>Agente de B&uacute;squeda (n8n):</strong> Flujo automatizado que rastrea 5+ bolsas de trabajo, puntu&oacute;a ofertas con Claude API y env&iacute;a un resumen diario por correo.</li>',
+    'exp-role2':'L&iacute;der de Marketing y Operaciones','exp-co2':'Red Arrow Inn &amp; Suites &middot; Montrose, CO',
+    'exp-pts2':'<li>SEO local + pauta digital: +25% reservas directas y +30% tr&aacute;fico web.</li><li>Meta &amp; Google Ads con seguimiento full-funnel: +18% conversi&oacute;n, -12% costos.</li><li>Presencia social de cero: 40% crecimiento de seguidores, 35% engagement en 3 meses.</li>',
+    'exp-role3':'Gerente de Operaciones y Estrategia de Marketing','exp-co3':'Cantor &amp; Gonz&aacute;lez SAS &middot; Colombia',
+    'exp-pts3':'<li>Reducci&oacute;n del CPA en un 40% manteniendo la calidad de leads.</li><li>Flujos de CRM y email con 85% de retenci&oacute;n de participantes.</li><li>Dos nuevos lanzamientos generaron 35% de ingresos adicionales.</li><li>22% de mejora en productividad mediante IA y automatizaci&oacute;n.</li>',
+    'exp-role4':'Conductor / Asociado de Log&iacute;stica','exp-co4':'LLM Delivery &ndash; Amazon &middot; Kissimmee, FL',
+    'exp-pts4':'<li>Gesti&oacute;n de operaciones de entrega de alto volumen (250&ndash;300 paquetes/d&iacute;a) mientras busco activamente oportunidades remotas en marketing digital.</li>',
+    'skills-label':'04 / Habilidades','skills-title':'Lo que<br /><em>s&eacute; hacer</em>',
+    'sk1-lbl':'Pauta Digital','sk2-lbl':'SEO y Contenido','sk3-lbl':'E-Commerce','sk4-lbl':'Email y CRM','sk5-lbl':'IA y Automatizaci&oacute;n','sk6-lbl':'Estrategia y Operaciones',
+    'contact-title':'Trabajemos<br /><em>juntos</em>',
+    'contact-desc':'Disponible para roles remotos en marketing digital, crecimiento u operaciones. Sin necesidad de patrocinio &mdash; EAD Holder en Florida.',
+    'info-location-lbl':'Ubicaci&oacute;n','info-phone-lbl':'Tel&eacute;fono','info-status-lbl':'Estado','info-langs-lbl':'Idiomas','info-edu-lbl':'Educaci&oacute;n','info-certs-lbl':'Certificaciones',
+    'find-me':'Encu&eacute;ntrame en','foot-copy':'&copy; 2026 Daniel Cantor &middot; Estratega de Marketing Digital',
+    'cf-name':'Tu nombre','cf-email':'Email','cf-msg':'Mensaje','cf-send':'Enviar mensaje →','cf-ok':'¡Mensaje enviado! Te responder&eacute; pronto.',
+  }
+};
+
+let currentLang = 'en';
+
+    function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang] && i18n[lang][key]) {
+      el.innerHTML = i18n[lang][key];
+    }
+  });
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+}

@@ -34,7 +34,7 @@ Copiadas del spec aprobado (`docs/superpowers/specs/2026-12-12-portfolio-redisen
 - **Anonimización con grep en cero:** "**Barrido final obligatorio:** búsqueda (`grep -ri`) en todos los archivos de la copia de cada nombre original, de patrones de teléfono, de correos, del nombre de la empresa y del código de bodega. El resultado debe ser cero coincidencias antes de publicar." C&G Casa: "**Solo datos inventados.** Nunca datos reales ni conexión a Supabase."
 - **Stripe de Soul Candle:** "Soul Candle usa Stripe real: confirmar con Daniel si el sitio está listo para recibir pedidos; si no, desactivar el pago hasta el lanzamiento y mostrar el sitio sin checkout activo." Modificar el repo de Soul Candle está fuera de alcance "con una sola excepción posible: desactivar el pago de Stripe hasta el lanzamiento, y solo si Daniel lo confirma".
 - **Sin clínicas:** "Cualquier contenido de clínicas" está fuera de alcance. "Nada de contenido de clínicas ni de la rifa."
-- **Sin Rifa:** "Proyecto Rifa Orlando" está fuera de alcance. "**Excluidos del grid:** Rifa Orlando y cualquier contenido de clínicas."
+- **Sin Rifa:** "Proyecto un proyecto personal ajeno al portafolio" está fuera de alcance. "**Excluidos del grid:** un proyecto personal ajeno al portafolio y cualquier contenido de clínicas."
 - **Verificación solo en la vista previa publicada:** "Se verifica en la URL publicada (visual, funcional, celular y, en el hito 6, Lighthouse)." "Cada hito se publica en la vista previa y Daniel lo revisa antes de pasar al siguiente."
 - **Idioma:** "Español neutro colombiano: tú, nunca vos." Todo texto nuevo lleva versión ES y EN.
 - **Rama:** todo se trabaja en `rediseno`; la copia de seguridad es el tag `v1-original` (commit `34ad0ad`).
@@ -43,7 +43,7 @@ Copiadas del spec aprobado (`docs/superpowers/specs/2026-12-12-portfolio-redisen
 
 - **Un subagente por tarea** (principio del proyecto de Daniel). La sesión principal coordina, revisa el entregable de cada tarea y no ejecuta el trabajo.
 - **Modelos:** Opus 5.5 para edición, refactor y documentación (todas las tareas del Hito 1); Sonnet 5.5 para cualquier tarea de video (Hito 3, de a un agente a la vez); Haiku 4.5 para búsquedas e inventarios.
-- **Antes de cada tarea:** `cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git branch --show-current` debe imprimir `rediseno`. Si no, `git checkout rediseno`.
+- **Antes de cada tarea:** `cd <carpeta-del-repo> && git branch --show-current` debe imprimir `rediseno`. Si no, `git checkout rediseno`.
 - **Nunca** `git push`, nunca `python3 -m http.server`, `npm run dev` ni la herramienta de vista previa local.
 - **Aviso técnico del entorno:** el Mac de Daniel tiene un hook (claude-db) que bloquea cualquier comando de Bash cuyo texto o descripción contenga la palabra inglesa "update" sin "where" (la confunde con SQL). En comandos y descripciones de Bash usa palabras como "cambia", "aplica" o "actualiza" en español.
 - **Cómo se verifica sin servidores ni tests:** no hay framework de pruebas y no se puede abrir el sitio en local, así que cada tarea se verifica con (a) `bash tools/verificar.sh` (HTML bien formado, contenido de `v1-original` presente, sin datos prohibidos, paleta, pesos), (b) comprobaciones puntuales con `grep`/`node` indicadas en la tarea y (c) la revisión visual en la vista previa publicada al cerrar el hito (tarea 9). No se inventan pruebas automáticas que no se puedan correr.
@@ -99,7 +99,7 @@ Orden de carga final en `<head>`: preload de Fraunces → `fonts.css` → `token
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git branch --show-current && git tag --list v1-original
+cd <carpeta-del-repo> && git branch --show-current && git tag --list v1-original
 ```
 Expected: `rediseno` y `v1-original`.
 
@@ -107,7 +107,7 @@ Expected: `rediseno` y `v1-original`.
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && mkdir -p css js fonts tools && touch css/.gitkeep js/.gitkeep fonts/.gitkeep
+cd <carpeta-del-repo> && mkdir -p css js fonts tools && touch css/.gitkeep js/.gitkeep fonts/.gitkeep
 ```
 
 - [ ] **Step 3: Crear `tools/check_html.py`** con este contenido exacto:
@@ -400,7 +400,7 @@ exit "$fallos"
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"
 ```
 Expected (comprobado en una copia del repo):
 - Bloque 1: `OK: index.html bien formado, 23 ids unicos, 6 referencias locales existen`
@@ -412,7 +412,7 @@ Expected (comprobado en una copia del repo):
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add tools css/.gitkeep js/.gitkeep fonts/.gitkeep && git commit -m "chore: estructura de carpetas y herramientas de verificación sin servidor" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add tools css/.gitkeep js/.gitkeep fonts/.gitkeep && git commit -m "chore: estructura de carpetas y herramientas de verificación sin servidor" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** `bash tools/verificar.sh` corre y reporta solo el bloque 4 en fallo.
@@ -437,7 +437,7 @@ cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add tools css/.gitkee
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 import os, re
 html = open('index.html', encoding='utf-8').read()
 
@@ -498,7 +498,7 @@ Expected: `OK: CSS en 4 archivos, JS en 2 archivos, index.html actualizado`
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && rm -f css/.gitkeep js/.gitkeep && wc -l index.html css/*.css js/*.js
+cd <carpeta-del-repo> && rm -f css/.gitkeep js/.gitkeep && wc -l index.html css/*.css js/*.js
 ```
 Expected (aprox.): `index.html` 485, `css/base.css` 180, `css/hero.css` 113, `css/secciones.css` 634, `css/responsive.css` 25, `js/i18n.js` 79, `js/main.js` 168.
 
@@ -506,7 +506,7 @@ Expected (aprox.): `index.html` 485, `css/base.css` 180, `css/hero.css` 113, `cs
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done
+cd <carpeta-del-repo> && for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done
 ```
 Expected: `sintaxis OK js/i18n.js` y `sintaxis OK js/main.js`.
 
@@ -514,20 +514,20 @@ Expected: `sintaxis OK js/i18n.js` y `sintaxis OK js/main.js`.
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"
 ```
 Expected: bloque 1 `OK ... 23 ids unicos, 12 referencias locales existen`; bloque 2 `OK`; bloque 3 `OK`; bloque 4 `FALLO` (ahora las líneas aparecen en `css/*.css`, `js/main.js` e `index.html` — esperado); bloque 5 `index.html` ≈ 25 KB y todo `ok`; `salida=1`.
 
 Además:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && grep -c "<style" index.html; grep -n "<script" index.html
+cd <carpeta-del-repo> && grep -c "<style" index.html; grep -n "<script" index.html
 ```
 Expected: `0` estilos en línea; solo el `<script type="application/ld+json">` y los 4 `<script defer ...>` del `<head>`.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add -A index.html css js && git commit -m "refactor: separar CSS y JS de index.html en archivos propios sin cambio visual" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add -A index.html css js && git commit -m "refactor: separar CSS y JS de index.html en archivos propios sin cambio visual" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** `index.html` sin `<style>` ni JS en línea; `check_contenido.py` en OK.
@@ -611,7 +611,7 @@ Expected: 7 líneas `OK` (15.23, 5.04, 5.66, 7.74, 9.72, 10.59, 5.45) y salida 0
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 p = 'index.html'
 s = open(p, encoding='utf-8').read()
 a = '  <link rel="stylesheet" href="css/base.css" />\n'
@@ -626,7 +626,7 @@ PY
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 import re
 LITERALES = [
     ('border-color: #c0623a', 'border-color: var(--c-turquesa-tinta)'),
@@ -685,14 +685,14 @@ Expected: `OK: paleta aplicada en 4 archivos CSS y en js/main.js`
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; grep -rniE "#c0623a|#1e3a5f|#6b21a8|#d946ef" css js index.html | wc -l
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; grep -rniE "#c0623a|#1e3a5f|#6b21a8|#d946ef" css js index.html | wc -l
 ```
 Expected: bloques 1, 2, 3 y 5 en `OK`; bloque 4 en `FALLO` **solo** con líneas que contienen `Playfair` (se corrige en la tarea 4); el `wc -l` final imprime `0`.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add css js index.html && git commit -m "style: tokens de marca crema/negro/turquesa/durazno y fin del terracota y el morado" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add css js index.html && git commit -m "style: tokens de marca crema/negro/turquesa/durazno y fin del terracota y el morado" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** cero apariciones de terracota y morado; contrastes AA impresos en OK.
@@ -718,7 +718,7 @@ cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add css js index.html
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && rm -f fonts/.gitkeep && python3 - <<'PY'
+cd <carpeta-del-repo> && rm -f fonts/.gitkeep && python3 - <<'PY'
 import os, re, urllib.request
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/124.0 Safari/537.36')
@@ -754,7 +754,7 @@ Expected: 3 líneas, una por archivo, cada una con `unicode-range: U+0000-00FF, 
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && for f in fonts/*.woff2; do printf "%s  %s  %s KB\n" "$f" "$(head -c 4 "$f")" "$(( $(wc -c < "$f") / 1024 ))"; done
+cd <carpeta-del-repo> && for f in fonts/*.woff2; do printf "%s  %s  %s KB\n" "$f" "$(head -c 4 "$f")" "$(( $(wc -c < "$f") / 1024 ))"; done
 ```
 Expected: cada línea muestra la firma `wOF2` y un peso entre 10 y 250 KB.
 
@@ -808,7 +808,7 @@ Origen de los archivos: Google Fonts (fonts.gstatic.com), descargados el día de
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 CSS = ['css/base.css', 'css/hero.css', 'css/secciones.css', 'css/responsive.css']
 n = 0
 for p in CSS:
@@ -837,14 +837,14 @@ Expected: `OK: 10 familias a variables; Google Fonts fuera; preload de Fraunces 
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; grep -rn "googleapis\|gstatic" index.html css js | wc -l; grep -c 'rel="preload"' index.html
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; grep -rn "googleapis\|gstatic" index.html css js | wc -l; grep -c 'rel="preload"' index.html
 ```
 Expected: los 5 bloques en `OK`, `salida=0`, luego `0` (ninguna referencia a Google Fonts) y `1` (un solo preload).
 
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add -A fonts css index.html && git commit -m "feat: Fraunces y DM Sans autoalojadas en WOFF2 latino con preload solo para el Hero" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add -A fonts css index.html && git commit -m "feat: Fraunces y DM Sans autoalojadas en WOFF2 latino con preload solo para el Hero" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** 3 WOFF2 en `fonts/` (firma `wOF2`), cero referencias a Google Fonts, `verificar.sh` con salida 0.
@@ -1279,7 +1279,7 @@ function handleForm(e) {
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 p = 'index.html'
 s = open(p, encoding='utf-8').read()
 
@@ -1362,14 +1362,14 @@ Expected: `OK: nav, fondo, i18n y cursor del formulario actualizados`
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done; grep -n "cursor: none" css/*.css; grep -c "nav-cv" index.html js/i18n.js
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done; grep -n "cursor: none" css/*.css; grep -c "nav-cv" index.html js/i18n.js
 ```
 Expected: 5 bloques en `OK` (bloque 1 con `20 ids unicos`), `salida=0`; `sintaxis OK` para los 2 JS; `cursor: none` aparece solo en `css/base.css` dentro de `@media (hover: hover) and (pointer: fine)`; `index.html:1` y `js/i18n.js:2`.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add css js index.html && git commit -m "feat: nav de vidrio con botón CV, cursor accesible y fondo de marca" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add css js index.html && git commit -m "feat: nav de vidrio con botón CV, cursor accesible y fondo de marca" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** nav con CV y `nav--solida`; cursor oculto solo con puntero fino; `verificar.sh` con salida 0.
@@ -1610,7 +1610,7 @@ Texto nuevo (propuesta para que Daniel la apruebe en la revisión del hito): EN 
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 p = 'index.html'
 s = open(p, encoding='utf-8').read()
 VIEJO = '''  <section id="hero">
@@ -1680,20 +1680,20 @@ Expected: `OK: Hero renovado (HTML, i18n y entrada sin GSAP)`
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done; grep -c "hero-ai" index.html js/i18n.js; grep -n "g-up\|g-fade" index.html | grep -c "hero"
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "sintaxis OK $f"; done; grep -c "hero-ai" index.html js/i18n.js; grep -n "g-up\|g-fade" index.html | grep -c "hero"
 ```
 Expected: 5 bloques en `OK` (bloque 1 con `21 ids unicos`), `salida=0`; `sintaxis OK` para los 2 JS; `index.html:1`, `js/i18n.js:2`; el último número es `0` (el Hero ya no depende de clases que esperan a GSAP).
 
 Comprobación de reglas duras sobre las animaciones del Hero (no se anima nada que no sea `transform` u `opacity`):
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && awk '/@keyframes/,/^}/' css/hero.css | grep -oE "^\s+[0-9%,]+ *\{[^}]*\}|^\s+(from|to) *\{[^}]*\}" | grep -vE "transform|opacity" | wc -l
+cd <carpeta-del-repo> && awk '/@keyframes/,/^}/' css/hero.css | grep -oE "^\s+[0-9%,]+ *\{[^}]*\}|^\s+(from|to) *\{[^}]*\}" | grep -vE "transform|opacity" | wc -l
 ```
 Expected: `0`.
 
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add css js index.html && git commit -m "feat: Hero negro con Fraunces grande animada en CSS y línea de IA y automatización" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add css js index.html && git commit -m "feat: Hero negro con Fraunces grande animada en CSS y línea de IA y automatización" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** Hero con fondo negro, nombre en Fraunces, línea de IA con neón, entrada sin JavaScript; contenido de `v1-original` presente.
@@ -1777,7 +1777,7 @@ Nota sobre la regla 8 ("solo `transform` y `opacity`"): el spec pide expresament
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 p = 'css/secciones.css'
 s = open(p, encoding='utf-8').read()
 assert '--titulo-wght' not in s
@@ -1801,14 +1801,14 @@ Expected: `OK: títulos animados, movimiento.css y tipografia.js enlazados`
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; node -e "new Function(require('fs').readFileSync('js/tipografia.js','utf8'))" && echo "sintaxis OK"; grep -n 'rel="stylesheet"' index.html | tail -1; grep -c "prefers-reduced-motion" js/main.js js/tipografia.js css/movimiento.css
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; node -e "new Function(require('fs').readFileSync('js/tipografia.js','utf8'))" && echo "sintaxis OK"; grep -n 'rel="stylesheet"' index.html | tail -1; grep -c "prefers-reduced-motion" js/main.js js/tipografia.js css/movimiento.css
 ```
 Expected: 5 bloques en `OK`, `salida=0`, `sintaxis OK`; el último stylesheet es `css/movimiento.css`; cada archivo con al menos `1` coincidencia.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add css js index.html && git commit -m "feat: peso tipográfico animado con el scroll y soporte de reduced-motion" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add css js index.html && git commit -m "feat: peso tipográfico animado con el scroll y soporte de reduced-motion" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** `js/tipografia.js` y `css/movimiento.css` enlazados en el orden correcto; reduced-motion cubierto en CSS y JS.
@@ -1969,7 +1969,7 @@ Three.js 0.160.0 se carga desde `https://cdn.jsdelivr.net/npm/three@0.160.0/buil
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && python3 - <<'PY'
+cd <carpeta-del-repo> && python3 - <<'PY'
 p = 'index.html'
 s = open(p, encoding='utf-8').read()
 a = '  <script defer src="js/tipografia.js"></script>\n'
@@ -1984,14 +1984,14 @@ PY
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"; node -e "new Function(require('fs').readFileSync('js/hero-3d.js','utf8'))" && echo "sintaxis OK"; grep -n "three" index.html | wc -l; grep -c "import(THREE_URL)" js/hero-3d.js
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"; node -e "new Function(require('fs').readFileSync('js/hero-3d.js','utf8'))" && echo "sintaxis OK"; grep -n "three" index.html | wc -l; grep -c "import(THREE_URL)" js/hero-3d.js
 ```
 Expected: 5 bloques en `OK`, `salida=0`, `sintaxis OK`; `0` (Three.js no aparece en `index.html`: solo se importa de forma dinámica); `1`.
 
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add js index.html && git commit -m "feat: escena 3D opcional de hielo en el Hero, diferida y con fondo 2D de respaldo" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+cd <carpeta-del-repo> && git add js index.html && git commit -m "feat: escena 3D opcional de hielo en el Hero, diferida y con fondo 2D de respaldo" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 **Entregable verificable:** `js/hero-3d.js` cargado con `defer`, Three.js solo por import dinámico, `verificar.sh` en 0.
@@ -2012,7 +2012,7 @@ cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git add js index.html && 
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && bash tools/verificar.sh; echo "salida=$?"
+cd <carpeta-del-repo> && bash tools/verificar.sh; echo "salida=$?"
 ```
 Expected: 5 bloques en `OK` y `salida=0`.
 
@@ -2020,7 +2020,7 @@ Expected: 5 bloques en `OK` y `salida=0`.
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && \
+cd <carpeta-del-repo> && \
 echo "-- JS sin errores de sintaxis --"; for f in js/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" && echo "OK $f"; done; \
 echo "-- Animaciones con propiedades caras en keyframes (debe ser 0) --"; awk '/@keyframes/,/^}/' css/*.css | grep -E "^\s+([0-9%,]+|from|to) *\{" | grep -vE "transform|opacity" | wc -l; \
 echo "-- Scripts del head (todos con defer) --"; grep -n "<script" index.html; \
@@ -2035,7 +2035,7 @@ Expected: `OK` para los 4 JS; `0`; todas las etiquetas `<script` con `defer` sal
 
 Run:
 ```bash
-cd /Users/danielcantorsoto/Desktop/portfolio-daniel && git status --short && git status -sb | head -1
+cd <carpeta-del-repo> && git status --short && git status -sb | head -1
 ```
 Expected: sin archivos modificados del sitio (puede aparecer `docs/superpowers/.DS_Store` sin seguimiento: no se añade); la primera línea indica `rediseno` por delante del remoto o sin remoto.
 

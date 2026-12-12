@@ -169,14 +169,14 @@ Accesibilidad: se abre y cierra con teclado (Enter, Esc), el foco queda dentro d
 | 6 | Video | Velas de Liviana | Concepto, no publicado | Candidatos en `~/Desktop/Audit code/liviana-velas/final_v2/` | Daniel tiene permiso. La elección del video la hace otro agente (Pendientes). |
 | 7 | Web | Piscinas | Demo | A construir | Negocio ficticio. Sitio estático. |
 | 8 | Web | Roofing | Demo | A construir | Negocio ficticio. Sitio estático. |
-| 9 | Web | Soul Candle | Real | Repo privado `Decs2691/soul-candle` | Proyecto real aún sin lanzar. Fotos de producto temporales generadas con Gemini; Daniel las reemplaza por reales. Stripe real: ver Pendientes. |
+| 9 | Web | Soul Candle | Real | Repo privado repo privado de Soul Candle | Proyecto real aún sin lanzar. Fotos de producto temporales generadas con Gemini; Daniel las reemplaza por reales. Stripe real: ver Pendientes. |
 | 10 | App | C&G Casa (CRM/dashboard del hogar) | Demo | Versión estática nueva | **Solo datos inventados.** Nunca datos reales ni conexión a Supabase. |
-| 11 | App | FloRide / plataforma DSP | Demo | Copia del repo `Decs2691/floride-delivery` | Anonimizada (sección 9). Nunca se toca el original. |
+| 11 | App | FloRide / plataforma DSP | Demo | Copia del repo repo privado original de la plataforma | Anonimizada (sección 9). Nunca se toca el original. |
 | 12 | App | CG Audit (herramienta propia de auditoría web) | Real | Producto propio de Daniel | Usa el nombre consistente que se defina en Pendientes. Enlaza al caso de cliente Col Ventures/CG Audit. |
 
 Los 4 archivos de video entregados por Daniel están en `~/Downloads/` con nombres que empiezan por `AQ...` (descargas de Instagram). Su asignación a los ítems 1, 3, 4 y 5 la está determinando otro agente y queda pendiente de confirmación.
 
-**Excluidos del grid:** Rifa Orlando y cualquier contenido de clínicas.
+**Excluidos del grid:** un proyecto personal ajeno al portafolio y cualquier contenido de clínicas.
 
 ### 7.5 Websites y apps demo: cómo se publican
 - Todas son **versiones estáticas** (HTML/CSS/JS) dentro del mismo repo, en carpetas propias, por ejemplo `/trabajos/piscinas/`, `/trabajos/roofing/`, `/trabajos/cg-casa/`, `/trabajos/floride/`, `/trabajos/cg-audit/`. Motivo: el Static Site de Render no ejecuta servidor, y las apps con backend en el plan gratis se duermen.
@@ -209,8 +209,8 @@ La página no puede atascarse en ningún proceso. Reglas duras:
 - Nunca se copian datos reales, credenciales, claves ni URLs de Supabase. No hay llamadas de red a Supabase.
 
 ### 9.2 FloRide / plataforma DSP
-- Se trabaja sobre una **copia**; el repo original `Decs2691/floride-delivery` y el sitio `floride-delivery.onrender.com` no se tocan.
-- Se reemplazan **todos** los nombres de personas (Logan, Alex y todos los demás) por nombres ficticios.
+- Se trabaja sobre una **copia**; el repo original repo privado original de la plataforma y el sitio sitio original de la plataforma no se tocan.
+- Se reemplazan **todos** los nombres de personas (las del equipo del cliente y todas las demás) por nombres ficticios.
 - Se reemplazan todos los teléfonos, correos y direcciones por datos ficticios.
 - Recomendación (a aplicar salvo que Daniel diga lo contrario): neutralizar el nombre de la empresa cliente real y el código de bodega (por ejemplo, "Demo Delivery Co." y "XYZ1").
 - Se eliminan claves, tokens y variables de entorno de la copia.
@@ -285,7 +285,7 @@ Cada hito termina publicado en la vista previa y revisado por Daniel antes de se
 
 ## 14. Fuera de alcance
 
-- Proyecto Rifa Orlando.
+- Proyecto un proyecto personal ajeno al portafolio.
 - Cualquier contenido de clínicas.
 - Dominio propio nuevo.
 - Backend o servidor (todo es estático).

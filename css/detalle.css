@@ -64,7 +64,7 @@ html.detalle-abierto body { overflow: hidden; }
 }
 .detalle[data-tipo="video"] .detalle-contenido { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
 
-/* ── Video (el reproductor real llega en el hito 3) ── */
+/* ── Video (reproductor del video completo: js/detalle.js, hito 3) ── */
 .detalle-video {
   position: relative;
   aspect-ratio: 9 / 16;
@@ -78,6 +78,8 @@ html.detalle-abierto body { overflow: hidden; }
   border: 1px solid var(--vidrio-borde);
 }
 .detalle-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detalle-reproductor { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--c-negro); }
+.detalle-aviso[hidden] { display: none; }
 .detalle-aviso {
   position: absolute;
   left: 12px; right: 12px; bottom: 12px;

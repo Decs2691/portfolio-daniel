@@ -6,7 +6,9 @@
    - Websites/Apps: contenedor de iframe diferido. El iframe SOLO se crea al abrir el detalle y si
      la demo está lista (demo.listo en js/trabajos-datos.js); se borra al cerrar. Nunca hay más de
      uno. Interruptor Escritorio/Celular y botón "Abrir en pestaña nueva".
-   - Videos: contenedor del reproductor (data-video-id) que llena el hito 3; hoy muestra el póster.
+   - Videos: con video.listo se crea un <video controls preload="metadata" playsinline poster=...> con
+     el video completo (sonido, SIN autoplay). El <video> se crea al abrir y se retira del DOM (pause +
+     quitar src + load) al cerrar o al cambiar de trabajo. Sin video.listo solo se ve el póster.
    - prefers-reduced-motion: abre y cierra sin animación.
    Expone window.DetalleTrabajo = { abrir, cerrar, abierto }. */
 (function () {
@@ -76,7 +78,18 @@
   }
 
   /* ── Medios: se crean al abrir y se retiran al cerrar ── */
+  function quitarVideo() {
+    // Detiene la descarga y el audio y libera el decodificador antes de sacar el <video> del DOM.
+    Array.prototype.slice.call(zonaVideo.querySelectorAll('video')).forEach(function (v) {
+      v.pause();
+      v.removeAttribute('src');
+      Array.prototype.slice.call(v.querySelectorAll('source')).forEach(function (s) { s.remove(); });
+      v.load();
+      v.remove();
+    });
+  }
   function vaciarMedios() {
+    quitarVideo();
     quitarHijos(marco, 'iframe');
     quitarHijos(zonaVideo, '.detalle-poster');
     quitarHijos(espera, '.detalle-espera-img');
@@ -96,6 +109,21 @@
       zonaVideo.setAttribute('data-video-id', item.id);
       const v = item.video || {};
       const poster = v.poster || item.portada.src;
+      const aviso = zonaVideo.querySelector('.detalle-aviso');
+      if (v.listo && v.completo) {
+        if (aviso) aviso.hidden = true;
+        const rep = document.createElement('video');
+        rep.className = 'detalle-reproductor';
+        rep.setAttribute('controls', '');
+        rep.setAttribute('playsinline', '');
+        rep.setAttribute('preload', 'metadata');
+        rep.setAttribute('poster', poster);
+        rep.setAttribute('src', v.completo);
+        rep.setAttribute('aria-label', texto(item).titulo);
+        zonaVideo.insertBefore(rep, zonaVideo.firstChild);
+        return;
+      }
+      if (aviso) aviso.hidden = false;
       zonaVideo.insertBefore(img(poster, item.portada.ancho, item.portada.alto, 'detalle-poster'), zonaVideo.firstChild);
       return;
     }
@@ -191,7 +219,7 @@
 
   /* ── Teclado: Esc cierra, Tab queda dentro del diálogo ── */
   function enfocables() {
-    return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'))
+    return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"])'))
       .filter(function (el) { return !el.closest('[hidden]'); });
   }
   function teclas(e) {
@@ -223,6 +251,7 @@
     dlg.hidden = false;
     html.classList.add('detalle-abierto');
     document.addEventListener('keydown', teclas);
+    document.dispatchEvent(new CustomEvent('detalle-abierto'));
     if (opciones.empujarHash && history.pushState) {
       // Al pasar de un trabajo a otro se reemplaza la entrada: cerrar vuelve a la página, no al anterior.
       if (cambio && empujado) history.replaceState({ trabajo: id }, '', PREFIJO + id);
@@ -243,6 +272,8 @@
     origen = null;
     html.classList.remove('detalle-abierto');
     document.removeEventListener('keydown', teclas);
+    quitarVideo(); // el audio para al instante y el reproductor sale del DOM sin esperar la animación
+    document.dispatchEvent(new CustomEvent('detalle-cerrado'));
     function terminar() {
       if (miTurno !== turno) return;
       dlg.hidden = true;

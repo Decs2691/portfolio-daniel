@@ -14,7 +14,10 @@
    - caso: ancla del caso de cliente relacionado (sección Casos de cliente) o null.
    - demo (solo web/app): { url, listo }. Con listo:false el detalle NO crea el iframe y muestra
      "Demo en preparación"; en el hito 4 se pone listo:true con la URL de /trabajos/<carpeta>/.
-   - video (solo video): { completo, poster }. completo:null hasta el hito 3 (reproductor vacío).
+   - video (solo video): { listo, poster, clip: { mp4, webm }, completo }. Con listo:true js/videos.js
+     reproduce el clip mudo de 4-5 s en la tarjeta (máximo 2 a la vez, solo visible) y js/detalle.js
+     crea el reproductor del video completo (con sonido, controles nativos, sin autoplay) al abrir el
+     detalle. Con listo:false (o sin completo) el detalle muestra solo el póster y el aviso.
    - texto.es / texto.en: { titulo, resumen, que, hizo, etiqueta? }  (resumen = línea corta de la tarjeta).
 
    Contenido de ejemplo del hito 2: las imágenes de media/ejemplo/ son de relleno y las listas de
@@ -24,11 +27,16 @@ window.TRABAJOS = [
     id: 'crispetas',
     tipo: 'video',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/video-1.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/crispetas.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['ChatGPT', 'Gemini', 'Claude', 'Claude Code'], otras: ['ffmpeg'] },
     enlace: 'https://www.instagram.com/soydandandan/',
     caso: null,
-    video: { completo: null, poster: 'media/ejemplo/video-1.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/crispetas.webp',
+      clip: { mp4: 'media/video/crispetas-clip.mp4', webm: 'media/video/crispetas-clip.webm' },
+      completo: 'media/video/crispetas-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'Crispetas vs 5 IAs',
@@ -48,11 +56,16 @@ window.TRABAJOS = [
     id: 'avengers-3',
     tipo: 'video',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/video-2.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/avengers-3.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
     enlace: 'https://www.instagram.com/soydandandan/',
     caso: null,
-    video: { completo: null, poster: 'media/ejemplo/video-2.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/avengers-3.webp',
+      clip: { mp4: 'media/video/avengers-3-clip.mp4', webm: 'media/video/avengers-3-clip.webm' },
+      completo: 'media/video/avengers-3-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'Serie Avengers: Doomsday #3',
@@ -72,11 +85,16 @@ window.TRABAJOS = [
     id: 'gemini-comandos',
     tipo: 'video',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/video-3.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/gemini-comandos.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Gemini', 'Claude Code'], otras: ['ffmpeg'] },
     enlace: 'https://www.instagram.com/soydandandan/',
     caso: null,
-    video: { completo: null, poster: 'media/ejemplo/video-3.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/gemini-comandos.webp',
+      clip: { mp4: 'media/video/gemini-comandos-clip.mp4', webm: 'media/video/gemini-comandos-clip.webm' },
+      completo: 'media/video/gemini-comandos-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'Comandos de Gemini',
@@ -96,11 +114,16 @@ window.TRABAJOS = [
     id: 'lotg-gata-persa',
     tipo: 'video',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/video-4.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/lotg-gata-persa.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
     enlace: 'https://www.instagram.com/thelordofthegroom/',
     caso: '#projects',
-    video: { completo: null, poster: 'media/ejemplo/video-4.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/lotg-gata-persa.webp',
+      clip: { mp4: 'media/video/lotg-gata-persa-clip.mp4', webm: 'media/video/lotg-gata-persa-clip.webm' },
+      completo: 'media/video/lotg-gata-persa-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'The Lord of the Groom: la gata persa',
@@ -120,11 +143,16 @@ window.TRABAJOS = [
     id: 'lotg-groomer-bebe',
     tipo: 'video',
     etiqueta: 'real',
-    portada: { src: 'media/ejemplo/video-5.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/lotg-groomer-bebe.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
     enlace: 'https://www.instagram.com/thelordofthegroom/',
     caso: '#projects',
-    video: { completo: null, poster: 'media/ejemplo/video-5.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/lotg-groomer-bebe.webp',
+      clip: { mp4: 'media/video/lotg-groomer-bebe-clip.mp4', webm: 'media/video/lotg-groomer-bebe-clip.webm' },
+      completo: 'media/video/lotg-groomer-bebe-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'The Lord of the Groom: groomer y bebé',
@@ -144,11 +172,16 @@ window.TRABAJOS = [
     id: 'liviana-velas',
     tipo: 'video',
     etiqueta: 'concepto',
-    portada: { src: 'media/ejemplo/video-6.webp', ancho: 360, alto: 450 },
+    portada: { src: 'media/poster/liviana-velas.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
     enlace: null,
     caso: null,
-    video: { completo: null, poster: 'media/ejemplo/video-6.webp' },
+    video: {
+      listo: true,
+      poster: 'media/poster/liviana-velas.webp',
+      clip: { mp4: 'media/video/liviana-velas-clip.mp4', webm: 'media/video/liviana-velas-clip.webm' },
+      completo: 'media/video/liviana-velas-completo.mp4'
+    },
     texto: {
       es: {
         titulo: 'Liviana Velas: desmolde ASMR',

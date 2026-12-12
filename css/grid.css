@@ -170,6 +170,21 @@
   object-fit: cover;
   transition: transform 1s var(--ease-suave);
 }
+/* Clip de la tarjeta (js/videos.js): sobre la portada, que queda debajo hasta que el clip suena.
+   Nace transparente y aparece al empezar a reproducirse, así no hay saltos ni cambio de tamaño. */
+.medio-clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .35s var(--ease-suave);
+  pointer-events: none;
+}
+.medio-clip.clip-listo { opacity: 1; }
+.medio-clip.clip-listo ~ .medio-play { opacity: 0.55; }
 .medio-play {
   position: absolute;
   left: 50%; top: 50%;

@@ -54,6 +54,19 @@ else {
       else if (/^media\/ejemplo\//.test(p.src) && fs.statSync(ruta).size > 20 * 1024) err(`${n}: ${p.src} pesa más de 20 KB`);
     }
     if (d.tipo === 'video' && !d.video) err(`${n}: falta el bloque video`);
+    if (d.tipo === 'video' && d.video) {
+      // Hito 3: con listo:true deben existir clip mp4+webm (<= 600 KB), completo (<= 8 MB) y póster (<= 30 KB)
+      const v = d.video;
+      if (v.listo !== true) err(`${n}: video.listo debe ser true (hito 3)`);
+      const rutas = [['clip.mp4', v.clip && v.clip.mp4, 600], ['clip.webm', v.clip && v.clip.webm, 600], ['completo', v.completo, 8192], ['poster', v.poster, 30]];
+      for (const [nombre, ruta, maxKb] of rutas) {
+        if (typeof ruta !== 'string' || !ruta) { err(`${n}: falta video.${nombre}`); continue; }
+        const abs = path.join(RAIZ, ruta);
+        if (!fs.existsSync(abs)) { err(`${n}: no existe ${ruta}`); continue; }
+        if (fs.statSync(abs).size > maxKb * 1024) err(`${n}: ${ruta} pesa más de ${maxKb} KB`);
+      }
+      if (v.poster && p.src !== v.poster) err(`${n}: la portada de la tarjeta debe ser el mismo póster (${v.poster})`);
+    }
     if (d.tipo !== 'video' && !d.demo) err(`${n}: falta el bloque demo`);
     if (d.demo && d.demo.listo && !d.demo.url) err(`${n}: demo lista sin url`);
     if (d.caso && !/^#[a-z]/.test(d.caso)) err(`${n}: caso debe ser un ancla (#...)`);

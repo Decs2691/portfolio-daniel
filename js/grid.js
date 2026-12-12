@@ -168,6 +168,7 @@
       a.hidden = !!tipo && a.getAttribute('data-tipo') !== tipo;
     });
     pintarEstado();
+    document.dispatchEvent(new CustomEvent('trabajos-filtrados')); // js/videos.js pausa y descarga los clips de las ocultas
     if (reducido) return;
     visibles().forEach(function (a) {
       if (typeof a.animate !== 'function') return;

@@ -30,3 +30,8 @@
   }
   .tarjeta--saliendo { transition: none !important; }
 }
+
+/* Hito 3: con movimiento reducido no hay clips en las tarjetas (js/videos.js no los crea; solo póster). */
+@media (prefers-reduced-motion: reduce) {
+  .medio-clip { display: none !important; }
+}

@@ -69,6 +69,8 @@
   <link rel="stylesheet" href="css/secciones.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/grid.css" />
+  <link rel="stylesheet" href="css/detalle.css" />
   <link rel="stylesheet" href="css/movimiento.css" />
   <script defer src="js/intro.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -76,6 +78,11 @@
   <script defer src="js/i18n.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/tipografia.js"></script>
+  <script defer src="js/trabajos-datos.js"></script>
+  <script defer src="js/grid.js"></script>
+  <script defer src="js/tilt.js"></script>
+  <script defer src="js/tarjetas-movimiento.js"></script>
+  <script defer src="js/detalle.js"></script>
   <script defer src="js/hero-3d.js"></script>
 </head>
 <body>
@@ -108,6 +115,7 @@
         <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
       </div>
       <ul class="nav-links-row">
+        <li class="nav-trabajos"><a href="#trabajos" data-i18n="nav-trabajos">Work</a></li>
         <li><a href="#about" data-i18n="nav-about">About</a></li>
         <li><a href="#projects" data-i18n="nav-projects">Projects</a></li>
         <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
@@ -146,6 +154,77 @@
       <div class="scroll-bar"></div>
     </div>
   </section>
+
+  <!-- ───────── TRABAJOS (hito 2) ─────────
+       Las 12 tarjetas las pinta js/grid.js con los datos de js/trabajos-datos.js. -->
+  <section class="sec sec--oscura" id="trabajos" aria-labelledby="trab-titulo">
+    <div class="trab-luces" aria-hidden="true"></div>
+    <div class="sec-inner">
+      <div class="trab-header">
+        <div>
+          <div class="sec-label g-up" data-i18n="trab-label">Selected work</div>
+          <h2 class="trab-title g-up" id="trab-titulo" data-i18n="trab-title">Things I<br /><em>make</em></h2>
+        </div>
+        <p class="trab-intro g-up" data-i18n="trab-intro">Videos, websites and apps I have made: real projects, demos and concepts, each one clearly labeled.</p>
+      </div>
+      <div class="trab-filtros" role="group" aria-label="Filter work by type">
+        <button type="button" class="trab-filtro activo" data-filtro="todo" aria-pressed="true" data-i18n="filtro-todo">All</button>
+        <button type="button" class="trab-filtro" data-filtro="video" aria-pressed="false" data-i18n="filtro-video">Video</button>
+        <button type="button" class="trab-filtro" data-filtro="web" aria-pressed="false" data-i18n="filtro-web">Web</button>
+        <button type="button" class="trab-filtro" data-filtro="apps" aria-pressed="false" data-i18n="filtro-apps">Apps</button>
+      </div>
+      <p class="trab-estado" id="trab-estado" aria-live="polite"></p>
+      <div class="trab-grid" id="trab-grid"></div>
+      <div class="trab-mas">
+        <p class="trab-insta"><span data-i18n="trab-mas">See more of my work on Instagram</span> <a href="https://www.instagram.com/soydandandan/" target="_blank" rel="noopener">@soydandandan &#x2197;</a></p>
+        <p class="trab-escribe" data-i18n="trab-escribe">Have a project in mind? <a href="#contact">Write to me</a> by email or on social media.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vista de detalle de un trabajo (la llena js/detalle.js; modal de pantalla completa en celular) -->
+  <div class="detalle" id="detalle" hidden>
+    <div class="detalle-fondo" data-cerrar></div>
+    <div class="detalle-panel" role="dialog" aria-modal="true" aria-labelledby="detalle-titulo">
+      <button type="button" class="detalle-cerrar" data-cerrar aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div class="detalle-contenido">
+        <div class="detalle-medio">
+          <div class="detalle-video" hidden>
+            <p class="detalle-aviso" data-i18n="det-video-pronto">The full video will play here soon.</p>
+          </div>
+          <div class="detalle-demo" hidden>
+            <div class="detalle-demo-barra">
+              <div class="detalle-vista" role="group" aria-label="Preview size">
+                <button type="button" class="detalle-vista-btn" data-vista="escritorio" aria-pressed="true" data-i18n="det-escritorio">Desktop</button>
+                <button type="button" class="detalle-vista-btn" data-vista="celular" aria-pressed="false" data-i18n="det-celular">Mobile</button>
+              </div>
+              <a class="detalle-pestana" target="_blank" rel="noopener" aria-disabled="true" data-i18n="det-pestana">Open in new tab &#x2197;</a>
+            </div>
+            <div class="detalle-marco" data-vista="escritorio">
+              <div class="detalle-espera">
+                <p class="detalle-aviso" data-i18n="det-demo-pronto">Demo in preparation. It will be available here soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="detalle-info">
+          <div class="detalle-meta"><span class="detalle-tipo"></span><span class="detalle-etiqueta"></span></div>
+          <h3 class="detalle-titulo" id="detalle-titulo"></h3>
+          <h4 class="detalle-sub" data-i18n="det-que">What it is</h4>
+          <p class="detalle-que"></p>
+          <h4 class="detalle-sub" data-i18n="det-hizo">What I did</h4>
+          <p class="detalle-hizo"></p>
+          <h4 class="detalle-sub" data-i18n="det-herr">Tools</h4>
+          <ul class="detalle-herr"></ul>
+          <div class="detalle-acciones">
+            <a class="detalle-enlace" target="_blank" rel="noopener" hidden></a>
+            <a class="detalle-caso" hidden></a>
+            <a class="detalle-contacto" href="#contact" data-i18n="det-contacto">Let&rsquo;s talk about your project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ───────── ABOUT ───────── -->
   <section class="sec" id="about">

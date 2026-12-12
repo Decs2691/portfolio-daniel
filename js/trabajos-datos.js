@@ -1,0 +1,323 @@
+/* ─── Datos del grid de trabajos (hito 2) ───
+   ÚNICA fuente del contenido de las 12 tarjetas y de su vista de detalle. Para cambiar un texto,
+   una imagen, una etiqueta o un enlace se edita SOLO este archivo (js/grid.js y js/detalle.js no
+   cambian). Orden por defecto del spec (7.1): 6 videos, 3 websites, 3 apps.
+
+   Campos de cada ítem:
+   - id: forma el hash compartible  #trabajo-<id>  (minúsculas, números y guiones).
+   - tipo: 'video' | 'web' | 'app'.
+   - etiqueta: 'real' | 'demo' | 'concepto'. El texto visible puede afinarse con
+     texto.<idioma>.etiqueta (por ejemplo "Concepto, no publicado").
+   - portada: imagen de la tarjeta { src, ancho, alto } (WebP; en web es la captura LARGA del sitio).
+   - herramientas: { ia: [...], otras: [...] }  (las de IA se destacan).
+   - enlace: sitio o perfil real (se abre en pestaña nueva) o null.
+   - caso: ancla del caso de cliente relacionado (sección Casos de cliente) o null.
+   - demo (solo web/app): { url, listo }. Con listo:false el detalle NO crea el iframe y muestra
+     "Demo en preparación"; en el hito 4 se pone listo:true con la URL de /trabajos/<carpeta>/.
+   - video (solo video): { completo, poster }. completo:null hasta el hito 3 (reproductor vacío).
+   - texto.es / texto.en: { titulo, resumen, que, hizo, etiqueta? }  (resumen = línea corta de la tarjeta).
+
+   Contenido de ejemplo del hito 2: las imágenes de media/ejemplo/ son de relleno y las listas de
+   herramientas deben confirmarse con Daniel. Sin cifras no respaldadas (la de ~5M sí tiene respaldo). */
+window.TRABAJOS = [
+  {
+    id: 'crispetas',
+    tipo: 'video',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/video-1.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['ChatGPT', 'Gemini', 'Claude', 'Claude Code'], otras: ['ffmpeg'] },
+    enlace: 'https://www.instagram.com/soydandandan/',
+    caso: null,
+    video: { completo: null, poster: 'media/ejemplo/video-1.webp' },
+    texto: {
+      es: {
+        titulo: 'Crispetas vs 5 IAs',
+        resumen: 'La misma tarea, cinco inteligencias artificiales, una comparación honesta.',
+        que: 'Video de mi marca personal @soydandandan: le pedí lo mismo a cinco IAs y mostré lado a lado lo que entregó cada una.',
+        hizo: 'Idea, guion, grabación y edición del video.'
+      },
+      en: {
+        titulo: 'Popcorn vs 5 AIs',
+        resumen: 'Same task, five AI tools, one honest comparison.',
+        que: 'A video for my personal brand @soydandandan: I gave five AI tools the same task and showed their results side by side.',
+        hizo: 'Concept, script, filming and editing.'
+      }
+    }
+  },
+  {
+    id: 'avengers-3',
+    tipo: 'video',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/video-2.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
+    enlace: 'https://www.instagram.com/soydandandan/',
+    caso: null,
+    video: { completo: null, poster: 'media/ejemplo/video-2.webp' },
+    texto: {
+      es: {
+        titulo: 'Serie Avengers: Doomsday #3',
+        resumen: 'Tercer capítulo de mi serie de cuenta regresiva al estreno.',
+        que: 'Tercer video de mi serie sobre Avengers: Doomsday. Es contenido de mi marca personal, no un trabajo hecho para Marvel.',
+        hizo: 'Investigación, guion y edición con ritmo de tráiler.'
+      },
+      en: {
+        titulo: 'Avengers: Doomsday series #3',
+        resumen: 'Third episode of my countdown series to the premiere.',
+        que: 'The third video of my Avengers: Doomsday series. It is personal-brand content, not work made for Marvel.',
+        hizo: 'Research, script and trailer-style editing.'
+      }
+    }
+  },
+  {
+    id: 'gemini-comandos',
+    tipo: 'video',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/video-3.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['Gemini', 'Claude Code'], otras: ['ffmpeg'] },
+    enlace: 'https://www.instagram.com/soydandandan/',
+    caso: null,
+    video: { completo: null, poster: 'media/ejemplo/video-3.webp' },
+    texto: {
+      es: {
+        titulo: 'Comandos de Gemini',
+        resumen: 'Comandos útiles de Gemini explicados en pocos segundos.',
+        que: 'Video corto de mi marca personal que explica comandos de Gemini para el día a día.',
+        hizo: 'Guion, grabación y edición.'
+      },
+      en: {
+        titulo: 'Gemini commands',
+        resumen: 'Useful Gemini commands explained in a few seconds.',
+        que: 'A short personal-brand video that explains everyday Gemini commands.',
+        hizo: 'Script, filming and editing.'
+      }
+    }
+  },
+  {
+    id: 'lotg-gata-persa',
+    tipo: 'video',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/video-4.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
+    enlace: 'https://www.instagram.com/thelordofthegroom/',
+    caso: '#projects',
+    video: { completo: null, poster: 'media/ejemplo/video-4.webp' },
+    texto: {
+      es: {
+        titulo: 'The Lord of the Groom: la gata persa',
+        resumen: 'Reel de cliente que llegó a cerca de 5 millones de vistas.',
+        que: 'Reel para The Lord of the Groom, servicio de grooming a domicilio en Orlando, protagonizado por una gata persa. Llegó a cerca de 5 millones de vistas en Instagram.',
+        hizo: 'Edición y publicación, como parte de la gestión de redes de la marca.'
+      },
+      en: {
+        titulo: 'The Lord of the Groom: the Persian cat',
+        resumen: 'Client reel that reached about 5 million views.',
+        que: 'A reel for The Lord of the Groom, a mobile pet grooming service in Orlando, starring a Persian cat. It reached about 5 million views on Instagram.',
+        hizo: 'Editing and publishing, as part of the brand’s social media management.'
+      }
+    }
+  },
+  {
+    id: 'lotg-groomer-bebe',
+    tipo: 'video',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/video-5.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
+    enlace: 'https://www.instagram.com/thelordofthegroom/',
+    caso: '#projects',
+    video: { completo: null, poster: 'media/ejemplo/video-5.webp' },
+    texto: {
+      es: {
+        titulo: 'The Lord of the Groom: groomer y bebé',
+        resumen: 'Un día de trabajo real, con el bebé de la groomer al fondo.',
+        que: 'Reel para The Lord of the Groom que muestra a la groomer atendiendo a un perro mientras su bebé la acompaña al fondo.',
+        hizo: 'Edición y publicación del reel.'
+      },
+      en: {
+        titulo: 'The Lord of the Groom: groomer and baby',
+        resumen: 'A real workday, with the groomer’s baby in the background.',
+        que: 'A reel for The Lord of the Groom showing the groomer caring for a dog while her baby keeps her company in the background.',
+        hizo: 'Editing and publishing.'
+      }
+    }
+  },
+  {
+    id: 'liviana-velas',
+    tipo: 'video',
+    etiqueta: 'concepto',
+    portada: { src: 'media/ejemplo/video-6.webp', ancho: 360, alto: 450 },
+    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
+    enlace: null,
+    caso: null,
+    video: { completo: null, poster: 'media/ejemplo/video-6.webp' },
+    texto: {
+      es: {
+        titulo: 'Liviana Velas: desmolde ASMR',
+        resumen: 'Concepto de video para una marca de velas.',
+        que: 'Pieza de concepto para Liviana Velas: el desmolde de una vela con sonido ASMR. No se ha publicado.',
+        hizo: 'Propuesta creativa y edición.',
+        etiqueta: 'Concepto, no publicado'
+      },
+      en: {
+        titulo: 'Liviana Velas: ASMR unmolding',
+        resumen: 'Video concept for a candle brand.',
+        que: 'A concept piece for Liviana Velas: unmolding a candle with ASMR sound. It has not been published.',
+        hizo: 'Creative proposal and editing.',
+        etiqueta: 'Concept, unpublished'
+      }
+    }
+  },
+  {
+    id: 'piscinas',
+    tipo: 'web',
+    etiqueta: 'demo',
+    portada: { src: 'media/ejemplo/web-7.webp', ancho: 480, alto: 1440 },
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/piscinas/', listo: false },
+    texto: {
+      es: {
+        titulo: 'Piscinas',
+        resumen: 'Sitio web para un negocio ficticio de piscinas.',
+        que: 'Sitio de demostración para una empresa ficticia de mantenimiento de piscinas. El negocio no existe: es una muestra de lo que puedo construir.',
+        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
+        etiqueta: 'Demo, negocio ficticio'
+      },
+      en: {
+        titulo: 'Pools',
+        resumen: 'Website for a fictional pool business.',
+        que: 'A demo website for a fictional pool maintenance company. The business does not exist: it shows what I can build.',
+        hizo: 'Design and development of a fast, mobile-friendly static site.',
+        etiqueta: 'Demo, fictional business'
+      }
+    }
+  },
+  {
+    id: 'roofing',
+    tipo: 'web',
+    etiqueta: 'demo',
+    portada: { src: 'media/ejemplo/web-8.webp', ancho: 480, alto: 1440 },
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/roofing/', listo: false },
+    texto: {
+      es: {
+        titulo: 'Roofing',
+        resumen: 'Sitio web para un negocio ficticio de techos.',
+        que: 'Sitio de demostración para una empresa ficticia de techos (roofing). El negocio no existe: es una muestra de lo que puedo construir.',
+        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
+        etiqueta: 'Demo, negocio ficticio'
+      },
+      en: {
+        titulo: 'Roofing',
+        resumen: 'Website for a fictional roofing business.',
+        que: 'A demo website for a fictional roofing company. The business does not exist: it shows what I can build.',
+        hizo: 'Design and development of a fast, mobile-friendly static site.',
+        etiqueta: 'Demo, fictional business'
+      }
+    }
+  },
+  {
+    id: 'soul-candle',
+    tipo: 'web',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/web-9.webp', ancho: 480, alto: 1440 },
+    herramientas: { ia: ['Claude Code', 'Gemini'], otras: ['Next.js', 'Stripe'] },
+    enlace: null,
+    caso: null,
+    demo: { url: null, listo: false },
+    texto: {
+      es: {
+        titulo: 'Soul Candle',
+        resumen: 'Tienda en línea de velas, proyecto real aún no lanzado.',
+        que: 'Tienda en línea de velas. Es un proyecto real que todavía no se ha lanzado; las fotos de producto son temporales.',
+        hizo: 'Diseño y desarrollo de la tienda.',
+        etiqueta: 'Real, aún no lanzado'
+      },
+      en: {
+        titulo: 'Soul Candle',
+        resumen: 'Online candle store, a real project not launched yet.',
+        que: 'An online candle store. It is a real project that has not launched yet; the product photos are temporary.',
+        hizo: 'Store design and development.',
+        etiqueta: 'Real, not launched yet'
+      }
+    }
+  },
+  {
+    id: 'cg-casa',
+    tipo: 'app',
+    etiqueta: 'demo',
+    portada: { src: 'media/ejemplo/app-10.webp', ancho: 240, alto: 480 },
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/cg-casa/', listo: false },
+    texto: {
+      es: {
+        titulo: 'C&G Casa',
+        resumen: 'Panel del hogar: finanzas, mercado y eventos.',
+        que: 'App para organizar el hogar en pareja: finanzas, lista de mercado y eventos. Esta demo usa solo datos inventados.',
+        hizo: 'Diseño de la app y desarrollo de la versión demo.',
+        etiqueta: 'Demo, datos ficticios'
+      },
+      en: {
+        titulo: 'C&G Casa',
+        resumen: 'Home dashboard: finances, groceries and events.',
+        que: 'An app to run a shared household: finances, grocery list and events. This demo uses made-up data only.',
+        hizo: 'App design and development of the demo version.',
+        etiqueta: 'Demo, fictional data'
+      }
+    }
+  },
+  {
+    id: 'floride',
+    tipo: 'app',
+    etiqueta: 'demo',
+    portada: { src: 'media/ejemplo/app-11.webp', ancho: 240, alto: 480 },
+    herramientas: { ia: ['Claude Code'], otras: ['JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/floride/', listo: false },
+    texto: {
+      es: {
+        titulo: 'FloRide DSP',
+        resumen: 'Plataforma para la operación diaria de una empresa de reparto.',
+        que: 'Plataforma para gestionar la operación diaria de una empresa de reparto de última milla. La demo usa nombres y datos ficticios.',
+        hizo: 'Diseño y desarrollo de la plataforma.',
+        etiqueta: 'Demo, datos ficticios'
+      },
+      en: {
+        titulo: 'FloRide DSP',
+        resumen: 'Platform for the daily operation of a delivery company.',
+        que: 'A platform to manage the daily operation of a last-mile delivery company. The demo uses fictional names and data.',
+        hizo: 'Platform design and development.',
+        etiqueta: 'Demo, fictional data'
+      }
+    }
+  },
+  {
+    id: 'cg-audit',
+    tipo: 'app',
+    etiqueta: 'real',
+    portada: { src: 'media/ejemplo/app-12.webp', ancho: 240, alto: 480 },
+    herramientas: { ia: ['Claude API'], otras: ['React'] },
+    enlace: 'https://cg-audit.onrender.com',
+    caso: '#projects',
+    demo: { url: 'trabajos/cg-audit/', listo: false },
+    texto: {
+      es: {
+        titulo: 'CG Audit',
+        resumen: 'Herramienta propia que audita sitios web y les da un puntaje.',
+        que: 'Herramienta propia de auditoría web: revisa un sitio y le da un puntaje sobre 100 en pilares de marketing como SEO, velocidad, contenido y conversión.',
+        hizo: 'Idea, diseño y desarrollo con React y la API de Claude.'
+      },
+      en: {
+        titulo: 'CG Audit',
+        resumen: 'My own tool that audits websites and scores them.',
+        que: 'My own web audit tool: it reviews a website and scores it out of 100 across marketing pillars such as SEO, speed, content and conversion.',
+        hizo: 'Concept, design and development with React and the Claude API.'
+      }
+    }
+  }
+];

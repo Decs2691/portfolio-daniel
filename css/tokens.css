@@ -27,4 +27,11 @@
   --f-texto: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --ease-suave: cubic-bezier(.43, .195, .02, 1);
+
+  /* Vidrio/hielo del grid de trabajos (hito 2): mismos colores de marca con transparencia */
+  --vidrio-fondo: rgba(237, 233, 227, 0.055);
+  --vidrio-fondo-fuerte: rgba(31, 31, 31, 0.92);
+  --vidrio-borde: rgba(237, 233, 227, 0.14);
+  --vidrio-brillo: rgba(237, 233, 227, 0.10);
+  --vidrio-sombra: 0 1px 0 rgba(237, 233, 227, 0.06) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
 }

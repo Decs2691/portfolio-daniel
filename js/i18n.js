@@ -32,6 +32,24 @@ const i18n = {
     'info-location-lbl':'Location','info-phone-lbl':'Phone','info-status-lbl':'Status','info-langs-lbl':'Languages','info-edu-lbl':'Education','info-certs-lbl':'Certs',
     'find-me':'Find me on','foot-copy':'&copy; 2026 Daniel Cantor &middot; Digital Marketing Strategist',
     'cf-name':'Your name','cf-email':'Email','cf-msg':'Message','cf-send':'Send message →','cf-ok':'Message sent! I\'ll get back to you soon.',
+    /* Grid de trabajos y vista de detalle (hito 2) */
+    'nav-trabajos':'Work',
+    'trab-label':'Selected work','trab-title':'Things I<br /><em>make</em>',
+    'trab-intro':'Videos, websites and apps I have made: real projects, demos and concepts, each one clearly labeled.',
+    'trab-filtros-aria':'Filter work by type','filtro-todo':'All','filtro-video':'Video','filtro-web':'Web','filtro-apps':'Apps',
+    'trab-estado':'Showing {n} of {t} projects',
+    'trab-mas':'See more of my work on Instagram',
+    'trab-escribe':'Have a project in mind? <a href="#contact">Write to me</a> by email or on social media.',
+    'tipo-video':'Video','tipo-web':'Website','tipo-app':'App',
+    'etiqueta-real':'Real','etiqueta-demo':'Demo','etiqueta-concepto':'Concept',
+    'tarjeta-ver':'View details',
+    'det-que':'What it is','det-hizo':'What I did','det-herr':'Tools','det-ia':'AI','det-cerrar':'Close',
+    'det-vista-aria':'Preview size','det-escritorio':'Desktop','det-celular':'Mobile',
+    'det-pestana':'Open in new tab &#x2197;','det-iframe-titulo':'Demo preview: {t}',
+    'det-demo-pronto':'Demo in preparation. It will be available here soon.',
+    'det-video-pronto':'The full video will play here soon.',
+    'det-ver-enlace':'Visit &#x2197;','det-ver-caso':'View client case','det-contacto':'Let&rsquo;s talk about your project',
+    'det-mas-insta':'More on Instagram @soydandandan &#x2197;',
   },
   es: {
     'nav-about':'Sobre m&iacute;','nav-projects':'Proyectos','nav-contact':'Contacto',
@@ -65,6 +83,24 @@ const i18n = {
     'info-location-lbl':'Ubicaci&oacute;n','info-phone-lbl':'Tel&eacute;fono','info-status-lbl':'Estado','info-langs-lbl':'Idiomas','info-edu-lbl':'Educaci&oacute;n','info-certs-lbl':'Certificaciones',
     'find-me':'Encu&eacute;ntrame en','foot-copy':'&copy; 2026 Daniel Cantor &middot; Estratega de Marketing Digital',
     'cf-name':'Tu nombre','cf-email':'Email','cf-msg':'Mensaje','cf-send':'Enviar mensaje →','cf-ok':'¡Mensaje enviado! Te responder&eacute; pronto.',
+    /* Grid de trabajos y vista de detalle (hito 2) */
+    'nav-trabajos':'Trabajos',
+    'trab-label':'Trabajos seleccionados','trab-title':'Lo que<br /><em>hago</em>',
+    'trab-intro':'Videos, sitios web y apps que he hecho: proyectos reales, demos y conceptos, cada uno con su etiqueta.',
+    'trab-filtros-aria':'Filtrar trabajos por tipo','filtro-todo':'Todo','filtro-video':'Video','filtro-web':'Web','filtro-apps':'Apps',
+    'trab-estado':'Mostrando {n} de {t} trabajos',
+    'trab-mas':'Mira m&aacute;s de mi trabajo en Instagram',
+    'trab-escribe':'&iquest;Tienes un proyecto en mente? <a href="#contact">Escr&iacute;beme</a> por correo o redes.',
+    'tipo-video':'Video','tipo-web':'Sitio web','tipo-app':'App',
+    'etiqueta-real':'Real','etiqueta-demo':'Demo','etiqueta-concepto':'Concepto',
+    'tarjeta-ver':'Ver detalle',
+    'det-que':'Qu&eacute; es','det-hizo':'Qu&eacute; hice','det-herr':'Herramientas','det-ia':'IA','det-cerrar':'Cerrar',
+    'det-vista-aria':'Tama&ntilde;o de la vista','det-escritorio':'Escritorio','det-celular':'Celular',
+    'det-pestana':'Abrir en pesta&ntilde;a nueva &#x2197;','det-iframe-titulo':'Vista de la demo: {t}',
+    'det-demo-pronto':'Demo en preparaci&oacute;n. Muy pronto estar&aacute; disponible aqu&iacute;.',
+    'det-video-pronto':'Muy pronto el video completo se ver&aacute; aqu&iacute;.',
+    'det-ver-enlace':'Visitar &#x2197;','det-ver-caso':'Ver caso de cliente','det-contacto':'Hablemos de tu proyecto',
+    'det-mas-insta':'M&aacute;s en Instagram @soydandandan &#x2197;',
   }
 };
 
@@ -81,3 +117,13 @@ let currentLang = 'en';
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-es').classList.toggle('active', lang === 'es');
 }
+
+/* Hito 2: avisa del cambio de idioma a los módulos que pintan texto con JavaScript
+   (js/grid.js y js/detalle.js escuchan 'idioma-cambio'). setLang() de arriba no cambia. */
+(function () {
+  const setLangBase = setLang;
+  setLang = function (lang) {
+    setLangBase(lang);
+    document.dispatchEvent(new CustomEvent('idioma-cambio', { detail: lang }));
+  };
+})();

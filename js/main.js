@@ -94,6 +94,35 @@ if (punteroFino) {
   claras.forEach(el => io.observe(el));
 })();
 
+/* ── Riel lateral (Paquete A): número de la sección bajo el centro de la pantalla y línea de avance ──
+   Solo escritorio (>= 1024 px, el CSS lo oculta en móvil). Un IntersectionObserver por sección conmuta clases;
+   la línea se escala con transform en un rAF por evento de scroll (pasivo). Sin layout por cuadro. */
+(function () {
+  const riel = document.getElementById('riel');
+  if (!riel || !('IntersectionObserver' in window) || !window.matchMedia('(min-width: 1024px)').matches) return;
+  const num = riel.querySelector('.riel-num');
+  const avance = riel.querySelector('.riel-avance');
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      const s = e.target;
+      const enHero = s.id === 'hero';
+      riel.classList.toggle('riel--activo', !enHero);
+      riel.classList.toggle('riel--oscuro', !s.classList.contains('sec') || s.classList.contains('sec--oscura'));
+      if (s.dataset && s.dataset.num) num.textContent = s.dataset.num;
+    });
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+  document.querySelectorAll('#hero, .sec[data-num], .social-bar, footer').forEach(s => io.observe(s));
+  let pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    const total = document.documentElement.scrollHeight - innerHeight;
+    avance.style.transform = 'scaleY(' + (total > 0 ? Math.min(1, scrollY / total) : 0).toFixed(4) + ')';
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }, { passive: true });
+  pintar();
+})();
+
 /* ── Casos de cliente (hito 5): nombre y viñetas visibles en cada tarjeta, desde los data-proj-* del logo ── */
 function pintarCasos() {
   document.querySelectorAll('.caso').forEach(caso => {

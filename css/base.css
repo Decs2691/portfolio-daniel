@@ -296,3 +296,35 @@ nav.nav--solida .lang-btn.active { color: var(--c-turquesa-tinta); text-shadow: 
 /* Reveals de scroll (los activa GSAP; css/movimiento.css los deja visibles sin GSAP o con movimiento reducido).
    Paquete A: fundido quieto, sin desplazamiento. Los titulares usan el reveal por línea (js/lineas.js). */
 .g-fade, .g-up { opacity: 0; }
+
+/* Riel lateral de instrumento (solo escritorio >= 1024 px; fuera del Hero, que ya tiene su indicador).
+   js/main.js cambia el número con IntersectionObserver y escala la línea de avance (solo transform). */
+.riel { display: none; }
+@media (min-width: 1024px) {
+  .riel {
+    position: fixed;
+    left: clamp(.75rem, 1.5vw, 1.6rem);
+    top: 50%;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+    transform: translateY(-50%);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: var(--track-micro);
+    text-transform: uppercase;
+    color: var(--c-negro);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-m) var(--ease-io), color var(--dur-m) var(--ease-io);
+  }
+  .riel--activo { opacity: 1; }
+  .riel--oscuro { color: var(--c-crema); }
+}
+.riel-num { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.riel-linea { position: relative; width: 1px; height: 22vh; overflow: hidden; }
+.riel-linea::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .22; }
+.riel-avance { position: absolute; inset: 0; background: currentColor; transform: scaleY(0); transform-origin: 50% 0; }
+.riel-palabra { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .58rem; opacity: .75; }

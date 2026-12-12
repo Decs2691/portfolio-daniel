@@ -143,8 +143,14 @@
     a.setAttribute('aria-label', tx.titulo + ' (' + tipoDe(item) + ', ' + etiquetaDe(item) + '). ' + plano(t('tarjeta-ver')));
   }
 
+  // Retardo escalonado (0 / 300 / 600 ms) del bucle de cada Website y cada App, para que no se muevan
+  // todas en sincronía mecánica (css/grid.css usa var(--retardo) como animation-delay).
+  const contadorTipo = { web: 0, app: 0 };
   const tarjetas = datos.map(function (item) {
     const a = crearTarjeta(item);
+    if (item.tipo in contadorTipo) {
+      a.style.setProperty('--retardo', ((contadorTipo[item.tipo]++ % 3) * 300) + 'ms');
+    }
     pintarTextos(a, item);
     grid.appendChild(a);
     return a;

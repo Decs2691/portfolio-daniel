@@ -4,8 +4,9 @@
      se carga la primera vez que la tarjeta se ve (≥ 50 %). Antes y fuera de pantalla solo existe el
      póster (la <img> de la tarjeta), que queda visible hasta que el clip esté reproduciendo: sin saltos
      ni CLS (la caja de la tarjeta ya tiene su proporción reservada en css/grid.css).
-   - MÁXIMO 2 clips reproduciéndose a la vez (MAX_CLIPS). Si hay más tarjetas visibles, las demás
-     quedan en póster; al salir una de pantalla entra la siguiente de la cola.
+   - MÁXIMO 6 clips reproduciéndose a la vez (MAX_CLIPS): las 6 tarjetas de video pueden moverse a la
+     vez (todas se mueven, sin esperar al cursor). Es un tope de seguridad: si hubiera más tarjetas
+     de video visibles, las demás quedan en póster y, al salir una de pantalla, entra la siguiente de la cola.
    - Se pausa al salir de pantalla, con la pestaña oculta y mientras el detalle está abierto.
    - Al filtrar (js/grid.js emite 'trabajos-filtrados') los clips de tarjetas ocultas se pausan y se
      descargan (se quitan los <source> y se llama a load()).
@@ -14,7 +15,7 @@
    Los datos salen de window.TRABAJOS (video.listo, video.clip.mp4 / webm, video.poster).
    Expone window.VideosTarjetas (útil para pruebas). */
 (function () {
-  const MAX_CLIPS = 2;
+  const MAX_CLIPS = 6;
   const UMBRAL = 0.5;
   const G = window.GridTrabajos;
   if (!G || typeof window.IntersectionObserver !== 'function') return;
@@ -84,7 +85,7 @@
   }
   function pausar(est) { if (est.video) est.video.pause(); }
 
-  // Decide cuáles de las tarjetas visibles se mueven: las primeras MAX_CLIPS de la cola.
+  // Decide cuáles de las tarjetas visibles se mueven: las primeras MAX_CLIPS de la cola (hoy caben las 6).
   function reconciliar() {
     const puede = permitido() && !document.hidden && !detalleAbierto;
     const elegidas = puede ? cola.slice(0, MAX_CLIPS) : [];

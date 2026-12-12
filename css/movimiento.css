@@ -19,14 +19,16 @@
 .sin-gsap .g-up, .sin-gsap .g-fade { opacity: 1 !important; transform: none !important; }
 
 /* ─── Hito 2: grid de trabajos con movimiento reducido ───
-   Sin tilt, sin scroll simulado de capturas, sin parallax ni flotación de capas, sin zoom de
+   Sin tilt, sin bucle de capturas (quedan quietas), sin parallax ni bucle de capas, sin zoom de
    portadas. Las capturas y las pantallas quedan estáticas. js/tilt.js, js/tarjetas-movimiento.js,
    js/grid.js y js/detalle.js tampoco animan nada con reduced-motion (cambios instantáneos). */
 @media (prefers-reduced-motion: reduce) {
   .tarjeta-vidrio, .captura-larga, .capa-app, .medio-portada, .medio-play, .detalle-panel, .detalle-acciones a {
     transform: none !important;
+    translate: none !important;
     transition: none !important;
     animation: none !important;
+    will-change: auto !important;
   }
   .tarjeta--saliendo { transition: none !important; }
 }

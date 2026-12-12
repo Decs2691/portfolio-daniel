@@ -1,8 +1,12 @@
 /* ─── TRABAJOS: grid de 12 tarjetas de vidrio (hito 2) ───
    Sección oscura (spec 5.2). Tarjetas de vidrio/hielo estilo Igloo con profundidad.
    - Columnas: 4 (≥ 1200 px) / 3 (900–1199) / 2 (400–899) / 1 (< 400).
-   - Movimiento solo con transform/opacity. El tilt lo pone js/tilt.js en .tarjeta-vidrio;
-     el FLIP de los filtros (js/grid.js) mueve .tarjeta; el parallax de apps mueve .capa-app.
+   - Movimiento solo con transform/translate/opacity. El tilt lo pone js/tilt.js en .tarjeta-vidrio;
+     el FLIP de los filtros (js/grid.js) mueve .tarjeta; el parallax de hover de apps mueve .capa-app
+     (transform) y el bucle autónomo de las apps la anima con la propiedad `translate` (se suman).
+   - Bucles autónomos (Websites y Apps): CSS animations que arrancan en pausa y solo corren con la
+     clase .en-vista que pone js/tarjetas-movimiento.js (IntersectionObserver); sin .en-vista no hay
+     animación ni will-change. También se pausan con el detalle abierto (html.detalle-abierto).
    - backdrop-filter solo desde 768 px (en celular: fondo semitransparente sin desenfoque).
    - Reduced-motion: css/movimiento.css (último stylesheet). */
 
@@ -158,6 +162,7 @@
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
+  contain: layout paint; /* lo que se anima dentro no invalida nada fuera del medio */
   background: var(--c-negro-2);
   border-bottom: 1px solid var(--vidrio-borde);
 }
@@ -233,13 +238,19 @@
   width: 100%;
   height: auto;
   transform: translateY(0);
-  transition: transform .9s var(--ease-suave);
 }
-.anim-una-vez .captura-larga { animation: capturaRecorre 6s ease-in-out 1 both; }
-@keyframes capturaRecorre {
-  0%, 8% { transform: translateY(0); }
-  50%, 62% { transform: translateY(var(--desplazar, 0)); }
-  100% { transform: translateY(0); }
+/* Bucle autónomo: baja 2.6 s hasta el final de la captura y sube 2.6 s (alternate), con easing
+   suave en ambos sentidos (sin saltos ni reinicios). --desplazar lo calcula js/grid.js según la
+   proporción de la captura (recorre todo sin mostrar bordes vacíos); --retardo (0 / 300 / 600 ms)
+   desfasa una tarjeta de otra. Solo transform: translateY (composición, sin layout). */
+.tarjeta--web .captura-larga {
+  animation: capturaBucle 2.6s cubic-bezier(.45, .05, .55, .95) var(--retardo, 0ms) infinite alternate both;
+  animation-play-state: paused;
+}
+.tarjeta--web.en-vista .captura-larga { animation-play-state: running; will-change: transform; }
+@keyframes capturaBucle {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--desplazar, 0)); }
 }
 
 /* App: marco de celular con capas a distintas profundidades */
@@ -306,14 +317,30 @@
   border-color: var(--c-durazno);
   box-shadow: var(--neon-durazno);
 }
-.anim-una-vez .capa-app { animation: capaFlota 1.6s var(--ease-suave) 1 both; }
-.anim-una-vez .capa--grafica { animation-delay: .12s; }
-.anim-una-vez .capa--tarjeta { animation-delay: .24s; }
-.anim-una-vez .capa--boton { animation-delay: .36s; }
-@keyframes capaFlota {
-  0% { transform: translate3d(0, 18px, 0); opacity: 0; }
-  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+/* Bucle autónomo de las apps: cada capa se desliza unos px (2.4–3 s de ida, otros tantos de vuelta)
+   a su propia velocidad y amplitud, con la propiedad `translate` (no choca con el `transform`
+   del parallax de hover de js/tarjetas-movimiento.js: se suman). Solo corre con .en-vista. */
+.tarjeta--app .capa-app {
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--retardo, 0ms);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-fill-mode: both;
+  animation-play-state: paused;
 }
+.tarjeta--app .marco-celular { animation-name: appCelular; animation-duration: 2.8s; }
+.tarjeta--app .capa--grafica { animation-name: appGrafica; animation-duration: 2.4s; }
+.tarjeta--app .capa--tarjeta { animation-name: appTarjeta; animation-duration: 2.6s; }
+.tarjeta--app .capa--boton { animation-name: appBoton; animation-duration: 3s; }
+.tarjeta--app.en-vista .capa-app { animation-play-state: running; will-change: translate; }
+@keyframes appCelular { from { translate: 0 2px; } to { translate: 0 -4px; } }
+@keyframes appGrafica { from { translate: -4px 2px; } to { translate: 4px -3px; } }
+@keyframes appTarjeta { from { translate: 4px -3px; } to { translate: -5px 4px; } }
+@keyframes appBoton { from { translate: -3px 3px; } to { translate: 3px -3px; } }
+
+/* Con el detalle abierto no hay movimiento extra detrás del modal */
+.detalle-abierto .tarjeta .captura-larga,
+.detalle-abierto .tarjeta .capa-app { animation-play-state: paused !important; }
 
 /* ── Texto de la tarjeta ── */
 .tarjeta-info { padding: 1.05rem 1.15rem 1.25rem; }
@@ -390,17 +417,12 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* ── Hover solo con puntero fino (en táctil, la animación es única al entrar: .anim-una-vez) ── */
+/* ── Hover solo con puntero fino (los bucles de Websites y Apps corren solos, también en táctil) ── */
 @media (hover: hover) and (pointer: fine) {
   .trab-filtro:not(.activo):hover::after { opacity: 0.55; }
   .tarjeta:hover .tarjeta-neon { opacity: 1; }
   .tarjeta--video:hover .medio-portada { transform: scale(1.05); }
   .tarjeta--video:hover .medio-play { transform: scale(1.12); }
-  .tarjeta--web:hover .captura-larga,
-  .tarjeta--web:focus-visible .captura-larga {
-    transform: translateY(var(--desplazar, 0));
-    transition: transform 5s cubic-bezier(.45, .05, .55, .95);
-  }
 }
 
 /* ── Responsive: 4 / 3 / 2 / 1 columnas ── */

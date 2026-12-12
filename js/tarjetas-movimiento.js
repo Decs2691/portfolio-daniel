@@ -1,14 +1,16 @@
-/* ─── Dinámica por tipo de tarjeta (hito 2, spec 7.3 "Dinámica de las tarjetas de Websites y Apps") ───
-   - Websites: la captura larga sube simulando scroll al pasar el cursor. Es CSS puro (:hover y
-     :focus-visible en css/grid.css, solo con puntero fino); aquí no hace falta JavaScript.
-   - Apps: parallax por capas que siguen al cursor (solo puntero fino), con requestAnimationFrame
-     y solo transform.
-   - Celular / táctil: una sola animación (scroll simulado o capas) cuando la tarjeta entra en
-     pantalla, con IntersectionObserver; luego se deja de observar.
-   - prefers-reduced-motion: no se registra nada (sin scroll simulado, sin parallax).
-   Expone window.MovimientoTarjetas = { parallax, unaVez }. */
+/* ─── Dinámica por tipo de tarjeta (hito 2, spec 7.3; bucles autónomos en el ajuste del grid) ───
+   - Websites y Apps se mueven SOLAS en bucle (2–3 s de ida y otros tantos de vuelta), sin esperar al
+     cursor: son CSS animations en css/grid.css que arrancan en pausa. Aquí solo se decide CUÁNDO
+     corren: un IntersectionObserver pone la clase .en-vista cuando la tarjeta está a la vista y la
+     quita al salir (pausa; también se quita el will-change, que solo existe con .en-vista).
+     Las tarjetas ocultas por un filtro (display: none) salen de la vista y se pausan solas; al
+     mostrarlas vuelven a correr. El detalle abierto las pausa por CSS (html.detalle-abierto).
+   - Apps con puntero fino: además, parallax por capas que siguen al cursor (requestAnimationFrame y
+     solo transform; el bucle usa la propiedad `translate`, así que ambos se suman).
+   - prefers-reduced-motion: no se registra nada (tarjetas quietas; css/movimiento.css quita las animaciones).
+   Expone window.MovimientoTarjetas = { parallax, bucle } (cuántas tarjetas tienen parallax / observador de bucle). */
 (function () {
-  const estado = { parallax: 0, unaVez: 0 };
+  const estado = { parallax: 0, bucle: 0 };
   window.MovimientoTarjetas = estado;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -48,24 +50,26 @@
     estado.parallax++;
   }
 
-  function unaVez(tarjetas) {
-    if (!tarjetas.length || !('IntersectionObserver' in window)) return;
+  function bucle(tarjetas) {
+    if (!tarjetas.length) return;
+    if (!('IntersectionObserver' in window)) {
+      tarjetas.forEach(function (t) { t.classList.add('en-vista'); estado.bucle++; });
+      return;
+    }
     const io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('anim-una-vez');
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.55 });
-    tarjetas.forEach(function (t) { io.observe(t); estado.unaVez++; });
+      entradas.forEach(function (en) { en.target.classList.toggle('en-vista', en.isIntersecting); });
+    }, { threshold: 0.15 });
+    tarjetas.forEach(function (t) { io.observe(t); estado.bucle++; });
+    // Filtros: las tarjetas que se ocultan se pausan ya (sin esperar al observador); al volver a
+    // mostrarse y verse, el observador les devuelve .en-vista y la animación se reanuda.
+    document.addEventListener('trabajos-filtrados', function () {
+      tarjetas.forEach(function (t) { if (t.hidden) t.classList.remove('en-vista'); });
+    });
   }
 
   function iniciar() {
-    if (fino) {
-      document.querySelectorAll('.tarjeta--app').forEach(parallax);
-    } else {
-      unaVez(Array.prototype.slice.call(document.querySelectorAll('.tarjeta--web, .tarjeta--app')));
-    }
+    if (fino) document.querySelectorAll('.tarjeta--app').forEach(parallax);
+    bucle(Array.prototype.slice.call(document.querySelectorAll('.tarjeta--web, .tarjeta--app')));
   }
   if (document.querySelector('.tarjeta')) iniciar();
   else document.addEventListener('trabajos-listos', iniciar, { once: true });

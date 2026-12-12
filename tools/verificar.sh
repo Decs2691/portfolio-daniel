@@ -78,5 +78,24 @@ else
   echo "OK: no hay carpeta trabajos/"
 fi
 
+echo "== 8. Hito 6: idioma, robots/noindex, SRI, sitemap, archivos sin uso =="
+mal8=0
+if command -v node >/dev/null 2>&1; then node tools/check_i18n.js || mal8=1; else echo "FALLO: hace falta node"; mal8=1; fi
+grep -q "Disallow: /trabajos/" robots.txt || { echo "FALLO: robots.txt sin Disallow: /trabajos/"; mal8=1; }
+for f in trabajos/*/index.html; do
+  grep -q '<meta name="robots" content="noindex">' "$f" || { echo "FALLO: $f sin meta robots noindex"; mal8=1; }
+done
+for u in gsap.min.js ScrollTrigger.min.js; do
+  grep -E "cdnjs.*/$u\"" index.html | grep -q 'integrity="sha384-' || { echo "FALLO: $u sin integrity (SRI)"; mal8=1; }
+done
+if grep -oE "<loc>[^<]+</loc>" sitemap.xml | grep -vE "<loc>https://portfolio-daniel-kxgb\.onrender\.com/</loc>"; then echo "FALLO: sitemap con URLs inesperadas"; mal8=1; fi
+for f in Gemini_Generated_Image_stjrncstjrncstjr.png download.png n8n-logo-png-white-background-2-2.png; do
+  [ -e "$f" ] && { echo "FALLO: $f debia eliminarse (sin uso)"; mal8=1; }
+done
+for f in $(ls *.png *.jpg *.svg *.pdf 2>/dev/null); do
+  grep -rqIF --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=docs -- "$f" . || { echo "FALLO: $f no tiene referencias"; mal8=1; }
+done
+if [ "$mal8" -eq 1 ]; then fallos=$((fallos+1)); else echo "OK: bloque 8"; fi
+
 echo "== Resultado: $fallos bloque(s) con fallos =="
 exit "$fallos"

@@ -1,11 +1,15 @@
 /* ─── Datos del grid de trabajos (hito 2) ───
    ÚNICA fuente del contenido de las 12 tarjetas y de su vista de detalle. Para cambiar un texto,
    una imagen, una etiqueta o un enlace se edita SOLO este archivo (js/grid.js y js/detalle.js no
-   cambian). Orden por defecto del spec (7.1): 6 videos, 3 websites, 3 apps.
+   cambian). El orden del arreglo es el del DOM y el de tabulación y alterna tipos para que el mosaico
+   (js/mosaico.js) salga equilibrado sin huecos; los filtros Video / Web / Apps agrupan por tipo.
 
    Campos de cada ítem:
    - id: forma el hash compartible  #trabajo-<id>  (minúsculas, números y guiones).
    - tipo: 'video' | 'web' | 'app'.
+   - forma: tamaño de la tarjeta en el mosaico (js/mosaico.js): 'alto' (video 9:16 completo), 'medio' (video recortado),
+     'ancho' (website, captura larga con marco de navegador) o 'cuadrada' (app). destacada: true (solo webs) = ocupa 2
+     columnas en el mosaico completo de 4 columnas (con filtro o menos columnas, 1).
    - etiqueta: 'real' | 'demo' | 'concepto'. El texto visible puede afinarse con
      texto.<idioma>.etiqueta (por ejemplo "Concepto, no publicado").
    - portada: imagen de la tarjeta { src, ancho, alto } (WebP; en web es la captura LARGA del sitio).
@@ -27,6 +31,7 @@ window.TRABAJOS = [
   {
     id: 'crispetas',
     tipo: 'video',
+    forma: 'medio',
     etiqueta: 'real',
     portada: { src: 'media/poster/crispetas.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['ChatGPT', 'Gemini', 'Claude', 'Claude Code'], otras: ['ffmpeg'] },
@@ -56,6 +61,7 @@ window.TRABAJOS = [
   {
     id: 'avengers-3',
     tipo: 'video',
+    forma: 'alto',
     etiqueta: 'real',
     portada: { src: 'media/poster/avengers-3.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
@@ -83,8 +89,37 @@ window.TRABAJOS = [
     }
   },
   {
+    id: 'cg-casa',
+    tipo: 'app',
+    forma: 'cuadrada',
+    etiqueta: 'demo',
+    portada: { src: 'media/capas/cg-casa-3.webp', ancho: 300, alto: 600 },
+    capas: [{ src: 'media/capas/cg-casa-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-casa-2.webp', ancho: 480, alto: 360 }],
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/cg-casa/', listo: true },
+    texto: {
+      es: {
+        titulo: 'C&G Casa',
+        resumen: 'Panel del hogar: finanzas, mercado y eventos.',
+        que: 'App para organizar el hogar en pareja: finanzas, lista de mercado y eventos. Esta demo usa solo datos inventados.',
+        hizo: 'Diseño de la app y desarrollo de la versión demo.',
+        etiqueta: 'Demo, datos ficticios'
+      },
+      en: {
+        titulo: 'C&G Casa',
+        resumen: 'Home dashboard: finances, groceries and events.',
+        que: 'An app to run a shared household: finances, grocery list and events. This demo uses made-up data only.',
+        hizo: 'App design and development of the demo version.',
+        etiqueta: 'Demo, fictional data'
+      }
+    }
+  },
+  {
     id: 'gemini-comandos',
     tipo: 'video',
+    forma: 'alto',
     etiqueta: 'real',
     portada: { src: 'media/poster/gemini-comandos.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Gemini', 'Claude Code'], otras: ['ffmpeg'] },
@@ -112,8 +147,36 @@ window.TRABAJOS = [
     }
   },
   {
+    id: 'piscinas',
+    tipo: 'web',
+    forma: 'ancho',
+    etiqueta: 'demo',
+    portada: { src: 'media/capturas/piscinas-larga.webp', ancho: 720, alto: 2813 },
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/piscinas/', listo: true },
+    texto: {
+      es: {
+        titulo: 'Piscinas',
+        resumen: 'Sitio web para un negocio ficticio de piscinas.',
+        que: 'Sitio de demostración para una empresa ficticia de mantenimiento de piscinas. El negocio no existe: es una muestra de lo que puedo construir.',
+        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
+        etiqueta: 'Demo, negocio ficticio'
+      },
+      en: {
+        titulo: 'Pools',
+        resumen: 'Website for a fictional pool business.',
+        que: 'A demo website for a fictional pool maintenance company. The business does not exist: it shows what I can build.',
+        hizo: 'Design and development of a fast, mobile-friendly static site.',
+        etiqueta: 'Demo, fictional business'
+      }
+    }
+  },
+  {
     id: 'lotg-gata-persa',
     tipo: 'video',
+    forma: 'medio',
     etiqueta: 'real',
     portada: { src: 'media/poster/lotg-gata-persa.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
@@ -141,8 +204,37 @@ window.TRABAJOS = [
     }
   },
   {
+    id: 'floride',
+    tipo: 'app',
+    forma: 'cuadrada',
+    etiqueta: 'demo',
+    portada: { src: 'media/capas/floride-3.webp', ancho: 300, alto: 600 },
+    capas: [{ src: 'media/capas/floride-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/floride-2.webp', ancho: 480, alto: 360 }],
+    herramientas: { ia: ['Claude Code'], otras: ['JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/floride/', listo: true },
+    texto: {
+      es: {
+        titulo: 'FloRide DSP',
+        resumen: 'Plataforma para la operación diaria de una empresa de reparto.',
+        que: 'Plataforma para gestionar la operación diaria de una empresa de reparto de última milla. La demo usa nombres y datos ficticios.',
+        hizo: 'Diseño y desarrollo de la plataforma.',
+        etiqueta: 'Demo, datos ficticios'
+      },
+      en: {
+        titulo: 'FloRide DSP',
+        resumen: 'Platform for the daily operation of a delivery company.',
+        que: 'A platform to manage the daily operation of a last-mile delivery company. The demo uses fictional names and data.',
+        hizo: 'Platform design and development.',
+        etiqueta: 'Demo, fictional data'
+      }
+    }
+  },
+  {
     id: 'lotg-groomer-bebe',
     tipo: 'video',
+    forma: 'medio',
     etiqueta: 'real',
     portada: { src: 'media/poster/lotg-groomer-bebe.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
@@ -170,8 +262,36 @@ window.TRABAJOS = [
     }
   },
   {
+    id: 'roofing',
+    tipo: 'web',
+    forma: 'ancho',
+    etiqueta: 'demo',
+    portada: { src: 'media/capturas/roofing-larga.webp', ancho: 720, alto: 2869 },
+    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/roofing/', listo: true },
+    texto: {
+      es: {
+        titulo: 'Roofing',
+        resumen: 'Sitio web para un negocio ficticio de techos.',
+        que: 'Sitio de demostración para una empresa ficticia de techos (roofing). El negocio no existe: es una muestra de lo que puedo construir.',
+        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
+        etiqueta: 'Demo, negocio ficticio'
+      },
+      en: {
+        titulo: 'Roofing',
+        resumen: 'Website for a fictional roofing business.',
+        que: 'A demo website for a fictional roofing company. The business does not exist: it shows what I can build.',
+        hizo: 'Design and development of a fast, mobile-friendly static site.',
+        etiqueta: 'Demo, fictional business'
+      }
+    }
+  },
+  {
     id: 'liviana-velas',
     tipo: 'video',
+    forma: 'alto',
     etiqueta: 'concepto',
     portada: { src: 'media/poster/liviana-velas.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg'] },
@@ -201,60 +321,10 @@ window.TRABAJOS = [
     }
   },
   {
-    id: 'piscinas',
-    tipo: 'web',
-    etiqueta: 'demo',
-    portada: { src: 'media/capturas/piscinas-larga.webp', ancho: 720, alto: 2813 },
-    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
-    enlace: null,
-    caso: null,
-    demo: { url: 'trabajos/piscinas/', listo: true },
-    texto: {
-      es: {
-        titulo: 'Piscinas',
-        resumen: 'Sitio web para un negocio ficticio de piscinas.',
-        que: 'Sitio de demostración para una empresa ficticia de mantenimiento de piscinas. El negocio no existe: es una muestra de lo que puedo construir.',
-        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
-        etiqueta: 'Demo, negocio ficticio'
-      },
-      en: {
-        titulo: 'Pools',
-        resumen: 'Website for a fictional pool business.',
-        que: 'A demo website for a fictional pool maintenance company. The business does not exist: it shows what I can build.',
-        hizo: 'Design and development of a fast, mobile-friendly static site.',
-        etiqueta: 'Demo, fictional business'
-      }
-    }
-  },
-  {
-    id: 'roofing',
-    tipo: 'web',
-    etiqueta: 'demo',
-    portada: { src: 'media/capturas/roofing-larga.webp', ancho: 720, alto: 2869 },
-    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
-    enlace: null,
-    caso: null,
-    demo: { url: 'trabajos/roofing/', listo: true },
-    texto: {
-      es: {
-        titulo: 'Roofing',
-        resumen: 'Sitio web para un negocio ficticio de techos.',
-        que: 'Sitio de demostración para una empresa ficticia de techos (roofing). El negocio no existe: es una muestra de lo que puedo construir.',
-        hizo: 'Diseño y desarrollo de un sitio estático, rápido y adaptado a celular.',
-        etiqueta: 'Demo, negocio ficticio'
-      },
-      en: {
-        titulo: 'Roofing',
-        resumen: 'Website for a fictional roofing business.',
-        que: 'A demo website for a fictional roofing company. The business does not exist: it shows what I can build.',
-        hizo: 'Design and development of a fast, mobile-friendly static site.',
-        etiqueta: 'Demo, fictional business'
-      }
-    }
-  },
-  {
     id: 'soul-candle',
     tipo: 'web',
+    forma: 'ancho',
+    destacada: true,
     etiqueta: 'real',
     portada: { src: 'media/capturas/soul-candle-larga.webp', ancho: 720, alto: 2698 },
     herramientas: { ia: ['Claude Code', 'Gemini'], otras: ['Next.js', 'Stripe'] },
@@ -279,62 +349,9 @@ window.TRABAJOS = [
     }
   },
   {
-    id: 'cg-casa',
-    tipo: 'app',
-    etiqueta: 'demo',
-    portada: { src: 'media/capas/cg-casa-3.webp', ancho: 300, alto: 600 },
-    capas: [{ src: 'media/capas/cg-casa-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-casa-2.webp', ancho: 480, alto: 360 }],
-    herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
-    enlace: null,
-    caso: null,
-    demo: { url: 'trabajos/cg-casa/', listo: true },
-    texto: {
-      es: {
-        titulo: 'C&G Casa',
-        resumen: 'Panel del hogar: finanzas, mercado y eventos.',
-        que: 'App para organizar el hogar en pareja: finanzas, lista de mercado y eventos. Esta demo usa solo datos inventados.',
-        hizo: 'Diseño de la app y desarrollo de la versión demo.',
-        etiqueta: 'Demo, datos ficticios'
-      },
-      en: {
-        titulo: 'C&G Casa',
-        resumen: 'Home dashboard: finances, groceries and events.',
-        que: 'An app to run a shared household: finances, grocery list and events. This demo uses made-up data only.',
-        hizo: 'App design and development of the demo version.',
-        etiqueta: 'Demo, fictional data'
-      }
-    }
-  },
-  {
-    id: 'floride',
-    tipo: 'app',
-    etiqueta: 'demo',
-    portada: { src: 'media/capas/floride-3.webp', ancho: 300, alto: 600 },
-    capas: [{ src: 'media/capas/floride-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/floride-2.webp', ancho: 480, alto: 360 }],
-    herramientas: { ia: ['Claude Code'], otras: ['JavaScript'] },
-    enlace: null,
-    caso: null,
-    demo: { url: 'trabajos/floride/', listo: true },
-    texto: {
-      es: {
-        titulo: 'FloRide DSP',
-        resumen: 'Plataforma para la operación diaria de una empresa de reparto.',
-        que: 'Plataforma para gestionar la operación diaria de una empresa de reparto de última milla. La demo usa nombres y datos ficticios.',
-        hizo: 'Diseño y desarrollo de la plataforma.',
-        etiqueta: 'Demo, datos ficticios'
-      },
-      en: {
-        titulo: 'FloRide DSP',
-        resumen: 'Platform for the daily operation of a delivery company.',
-        que: 'A platform to manage the daily operation of a last-mile delivery company. The demo uses fictional names and data.',
-        hizo: 'Platform design and development.',
-        etiqueta: 'Demo, fictional data'
-      }
-    }
-  },
-  {
     id: 'cg-audit',
     tipo: 'app',
+    forma: 'cuadrada',
     etiqueta: 'real',
     portada: { src: 'media/capas/cg-audit-3.webp', ancho: 300, alto: 600 },
     capas: [{ src: 'media/capas/cg-audit-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-audit-2.webp', ancho: 480, alto: 360 }],

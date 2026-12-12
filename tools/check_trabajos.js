@@ -2,7 +2,7 @@
 /* Comprueba los datos del grid de trabajos (hito 2) y las claves i18n. NO levanta servidores.
    Uso (desde cualquier carpeta): node tools/check_trabajos.js
    - js/trabajos-datos.js: exactamente 12 ítems, ids únicos y válidos para el hash #trabajo-<id>,
-     orden 6 videos / 3 web / 3 apps, etiquetas válidas, textos ES y EN completos, herramientas,
+     6 videos / 3 web / 3 apps en el orden alternado del mosaico, forma de cada tarjeta (alto|medio|ancho|cuadrada), etiquetas válidas, textos ES y EN completos, herramientas,
      portada existente (WebP < 20 KB, con ancho/alto) y sin ítems excluidos (rifa, clínicas).
    - js/i18n.js: toda clave data-i18n de index.html y toda clave t('...') de grid.js/detalle.js
      existe en EN y en ES.
@@ -26,13 +26,21 @@ if (!Array.isArray(datos)) err('window.TRABAJOS no es una lista');
 else {
   if (datos.length !== 12) err(`hay ${datos.length} ítems (deben ser 12)`);
   const ids = new Set();
-  const esperado = ['video', 'video', 'video', 'video', 'video', 'video', 'web', 'web', 'web', 'app', 'app', 'app'];
+  const conteo = { video: 0, web: 0, app: 0 };
+  datos.forEach((d) => { if (d && d.tipo in conteo) conteo[d.tipo]++; });
+  if (conteo.video !== 6 || conteo.web !== 3 || conteo.app !== 3) err(`se esperaban 6 videos, 3 web y 3 apps (hay ${conteo.video}/${conteo.web}/${conteo.app})`);
+  if (datos.filter((d) => d && d.destacada).length > 1) err('solo una tarjeta puede ser destacada (2 columnas)');
+  // Orden del mosaico (js/mosaico.js): tipos alternados para equilibrar columnas sin huecos.
+  const esperado = ['video', 'video', 'app', 'video', 'web', 'video', 'app', 'video', 'web', 'video', 'web', 'app'];
+  const formasPorTipo = { video: ['alto', 'medio'], web: ['ancho'], app: ['cuadrada'] };
   datos.forEach((d, i) => {
     const n = `ítem ${i + 1} (${d && d.id})`;
     if (!d || typeof d.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id)) err(`${n}: id inválido`);
     if (ids.has(d.id)) err(`${n}: id repetido`);
     ids.add(d.id);
-    if (d.tipo !== esperado[i]) err(`${n}: tipo "${d.tipo}", se esperaba "${esperado[i]}" (orden 6 videos, 3 web, 3 apps)`);
+    if (d.tipo !== esperado[i]) err(`${n}: tipo "${d.tipo}", se esperaba "${esperado[i]}" (orden alternado del mosaico: ${esperado.join(', ')})`);
+    if (!(formasPorTipo[d.tipo] || []).includes(d.forma)) err(`${n}: forma "${d.forma}" no válida para tipo ${d.tipo} (${(formasPorTipo[d.tipo] || []).join(' | ')})`);
+    if (d.destacada !== undefined && (d.destacada !== true || d.tipo !== 'web')) err(`${n}: destacada solo puede ser true y solo en webs`);
     if (!['real', 'demo', 'concepto'].includes(d.etiqueta)) err(`${n}: etiqueta inválida "${d.etiqueta}"`);
     for (const lang of ['es', 'en']) {
       const tx = d.texto && d.texto[lang];

@@ -1,0 +1,30 @@
+/* ─── Tokens de marca (hito 1) ───
+   Paleta aprobada en el spec: crema, negro, turquesa y durazno. Sin morado ni terracota.
+   Contraste AA comprobado (ver tarea 3):
+   - var(--c-negro) sobre var(--c-crema): 15.2:1
+   - var(--c-turquesa-tinta) sobre var(--c-crema): 5.0:1 (texto turquesa sobre fondo claro)
+   - var(--c-gris) sobre var(--c-crema): 5.7:1 (texto secundario)
+   - var(--c-turquesa) sobre var(--c-negro): 9.7:1 (acento y neón sobre fondo oscuro)
+   - var(--c-negro) sobre var(--c-durazno): 10.6:1 (botones de acción) */
+:root {
+  --c-crema: #EDE9E3;
+  --c-crema-2: #F5F2ED;
+  --c-negro: #141414;
+  --c-negro-2: #1F1F1F;
+  --c-turquesa: #3FD0C9;
+  --c-turquesa-tinta: #0B6E69;
+  --c-durazno: #FFB38A;
+  --c-durazno-claro: #FFC9A8;
+  --c-gris: #5E5A55;
+  --c-tinta-2: #4A4641;
+  --c-gris-linea: #BDB8B0;
+  --c-crema-suave: rgba(237, 233, 227, 0.72);
+
+  --neon-turquesa: 0 0 6px rgba(63, 208, 201, 0.55), 0 0 22px rgba(63, 208, 201, 0.35);
+  --neon-durazno: 0 0 6px rgba(255, 179, 138, 0.55), 0 0 22px rgba(255, 179, 138, 0.35);
+
+  --f-display: 'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;
+  --f-texto: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-suave: cubic-bezier(.43, .195, .02, 1);
+}

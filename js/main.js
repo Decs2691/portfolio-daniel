@@ -16,9 +16,9 @@ setInterval(updateClock, 60000);
 
 /* ── Mouse trail ── */
 const trailColors = [
-  'radial-gradient(circle, rgba(224,112,72,0.4) 0%, transparent 70%)',
-  'radial-gradient(circle, rgba(240,170,100,0.35) 0%, transparent 70%)',
-  'radial-gradient(circle, rgba(200,130,180,0.3) 0%, transparent 70%)',
+  'radial-gradient(circle, rgba(63,208,201,0.32) 0%, transparent 70%)',
+  'radial-gradient(circle, rgba(255,179,138,0.38) 0%, transparent 70%)',
+  'radial-gradient(circle, rgba(63,208,201,0.22) 0%, transparent 70%)',
 ];
 let tColorIdx = 0;
 let lastTrailTime = 0;

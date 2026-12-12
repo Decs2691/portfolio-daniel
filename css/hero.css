@@ -12,7 +12,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #888;
+  color: var(--c-gris);
   margin-bottom: 1.5rem;
 }
 .hero-name {
@@ -31,7 +31,7 @@
   font-style: italic;
   font-weight: 400;
   display: block;
-  color: #333;
+  color: var(--c-tinta-2);
 }
 .hero-bottom {
   display: flex;
@@ -44,7 +44,7 @@
   font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.8;
-  color: #666;
+  color: var(--c-gris);
 }
 .hero-actions { display: flex; gap: 0.75rem; align-items: center; }
 .pill-btn {
@@ -59,12 +59,12 @@
   text-transform: uppercase;
   transition: all .4s cubic-bezier(.43,.195,.02,1);
 }
-.pill-dark { background: #141414; color: #ede9e3; }
-.pill-dark:hover { background: #333; transform: translateY(-3px); }
-.pill-light { border: 1px solid rgba(20,20,20,0.2); color: #141414; }
+.pill-dark { background: var(--c-negro); color: var(--c-crema); }
+.pill-dark:hover { background: var(--c-tinta-2); transform: translateY(-3px); }
+.pill-light { border: 1px solid rgba(20,20,20,0.2); color: var(--c-negro); }
 .pill-light:hover { background: rgba(20,20,20,0.06); transform: translateY(-3px); }
-.pill-ghost { border: 1px solid rgba(20,20,20,0.12); color: #888; }
-.pill-ghost:hover { border-color: rgba(20,20,20,0.3); color: #141414; transform: translateY(-3px); }
+.pill-ghost { border: 1px solid rgba(20,20,20,0.12); color: var(--c-gris); }
+.pill-ghost:hover { border-color: rgba(20,20,20,0.3); color: var(--c-negro); transform: translateY(-3px); }
 
 /* Scroll indicator */
 .scroll-indicator {
@@ -79,12 +79,12 @@
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #999;
+  color: var(--c-gris);
   writing-mode: vertical-rl;
 }
 .scroll-bar {
   width: 1px; height: 55px;
-  background: #bbb;
+  background: var(--c-gris-linea);
   overflow: hidden;
   position: relative;
 }
@@ -92,7 +92,7 @@
   content: '';
   position: absolute; top: -100%; left: 0;
   width: 100%; height: 100%;
-  background: #555;
+  background: var(--c-tinta-2);
   animation: scrollBar 2s ease-in-out infinite;
 }
 @keyframes scrollBar {
@@ -106,7 +106,7 @@
   left: 2.5rem;
   bottom: 5rem;
   font-size: 0.72rem;
-  color: #888;
+  color: var(--c-gris);
   line-height: 1.6;
   max-width: 220px;
   letter-spacing: 0.01em;

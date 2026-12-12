@@ -81,7 +81,7 @@ fi
 echo "== 8. Hito 6: idioma, robots/noindex, SRI, sitemap, archivos sin uso =="
 mal8=0
 if command -v node >/dev/null 2>&1; then node tools/check_i18n.js || mal8=1; else echo "FALLO: hace falta node"; mal8=1; fi
-grep -q "Disallow: /trabajos/" robots.txt || { echo "FALLO: robots.txt sin Disallow: /trabajos/"; mal8=1; }
+grep -q "Disallow: /trabajos/" robots.txt && { echo "FALLO: robots.txt no debe bloquear /trabajos/ (Google no podria leer el noindex)"; mal8=1; }
 for f in trabajos/*/index.html; do
   grep -q '<meta name="robots" content="noindex">' "$f" || { echo "FALLO: $f sin meta robots noindex"; mal8=1; }
 done

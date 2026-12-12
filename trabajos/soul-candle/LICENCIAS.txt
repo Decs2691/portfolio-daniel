@@ -1,0 +1,9 @@
+Fuentes (autoalojadas, subconjunto latin, WOFF2), todas bajo SIL Open Font License 1.1:
+- Fraunces (The Fraunces Project Authors)  fonts/fraunces-latin.woff2
+- Work Sans (The Work Sans Project Authors) fonts/worksans-latin.woff2
+- Caveat (The Caveat Project Authors)       fonts/caveat-latin.woff2
+Obtenidas de Google Fonts a traves del build del proyecto Soul Candle.
+
+Imagenes: fotos y etiquetas del propio negocio Soul Candle (frascos Sueno y Calma, etiquetas Sueno, Raiz, Calma),
+convertidas a WebP. Ilustraciones (oso, corazon, wax melts) y grano: creadas para esta demo.
+Datos de contacto: ficticios.

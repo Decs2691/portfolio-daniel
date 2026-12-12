@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CG Audit — Demo | Daniel Cantor</title>
+<meta name="description" content="Demo estática de CG Audit con datos ficticios: un diagnóstico digital de 6 pilares. / Static demo of CG Audit with fictional data.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Saltar al contenido</a>
+
+<div class="demo-strip" role="note">
+  <span class="dot" aria-hidden="true"></span>
+  <span lang="es">Demo con datos ficticios — hecha por Daniel Cantor</span>
+  <span class="sep" aria-hidden="true">/</span>
+  <span lang="en">Demo with fictional data</span>
+</div>
+
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">CG</span><span>CG Audit</span><small>v2.0</small></div>
+  <ol class="steps" aria-label="Progreso">
+    <li id="st1" class="on" data-i="step1">01 · Análisis</li>
+    <li id="st2" data-i="step2">02 · Procesando</li>
+    <li id="st3" data-i="step3">03 · Reporte</li>
+  </ol>
+  <div class="tools">
+    <button class="ghost sm" id="reset" hidden data-i="reset">← Nuevo análisis</button>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- 01 · Inicio -->
+<section id="screen-form" class="screen hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-i="f_eyebrow">Diagnóstico digital · 6 pilares</p>
+    <h1><span data-i="f_h1a">Descubre cómo está posicionado tu</span> <em data-i="f_h1b">negocio en internet.</em></h1>
+    <p class="lede" data-i="f_lede">Analizamos web, redes, SEO local, contenido, conversión y competencia, y lo convertimos en un reporte priorizado. Esta demo muestra cómo se ve ese reporte.</p>
+    <ul class="stats">
+      <li><b>6</b><span data-i="f_s1">pilares evaluados</span></li>
+      <li><b>&lt;2&nbsp;min</b><span data-i="f_s2">por análisis</span></li>
+      <li><b>0</b><span data-i="f_s3">tráfico de red en esta demo</span></li>
+    </ul>
+  </div>
+  <form class="card" id="form" novalidate>
+    <h2 data-i="f_card">Ingresa tu sitio web</h2>
+    <p class="muted" data-i="f_cardsub">Demostración: el análisis es simulado.</p>
+    <label for="url" data-i="f_url">URL de tu sitio</label>
+    <input id="url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="panaderia-alba.example.com" aria-describedby="url-hint">
+    <p id="url-hint" class="hint" data-i="f_hint">Sea cual sea la URL que escribas, la demo siempre muestra el mismo reporte de un negocio inventado. No se envía ni se consulta nada.</p>
+    <fieldset>
+      <legend data-i="f_obj">Objetivo principal</legend>
+      <div class="chips">
+        <label><input type="radio" name="obj" value="local" checked><span data-i="o1">Atraer clientes locales</span></label>
+        <label><input type="radio" name="obj" value="ventas"><span data-i="o2">Aumentar ventas</span></label>
+        <label><input type="radio" name="obj" value="marca"><span data-i="o3">Posicionar la marca</span></label>
+      </div>
+    </fieldset>
+    <button class="primary" type="submit" data-i="f_submit">Ver diagnóstico de ejemplo</button>
+    <p class="tos" data-i="f_tos">Sin registro · Sin envío de datos · 100 % estático</p>
+  </form>
+</section>
+
+<!-- 02 · Procesando -->
+<section id="screen-load" class="screen load" hidden>
+  <p class="eyebrow" data-i="l_eyebrow">Análisis simulado</p>
+  <h2 class="load-h"><span data-i="l_h1">Escaneando una</span> <em data-i="l_h2">presencia digital de ejemplo.</em></h2>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del análisis"><i id="prog-bar"></i></div>
+  <ol class="lsteps" id="lsteps"></ol>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+</section>
+
+<!-- 03 · Reporte -->
+<section id="screen-report" class="screen report" hidden aria-labelledby="rep-title"></section>
+
+</main>
+
+<footer class="foot">
+  <span data-i="foot">Maqueta estática inspirada en CG Audit (herramienta real de Col Ventures Group). Todos los nombres, cifras, cuentas y contactos son inventados.</span>
+</footer>
+
+<noscript><p class="noscript">Esta demo necesita JavaScript para mostrar el reporte de ejemplo. / This demo needs JavaScript to show the sample report.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>

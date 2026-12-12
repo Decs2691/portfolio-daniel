@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soul Candle · Velas artesanales hechas a mano (demo)</title>
+<meta name="description" content="Demo estática de Soul Candle: velas artesanales, velas de molde y wax melts hechos a mano. Tienda aún no lanzada.">
+<meta name="theme-color" content="#faf5ee">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#tienda">Saltar al contenido</a>
+
+<div class="demo-bar" role="note">Demo: tienda aún no lanzada — hecha por Daniel Cantor <span>/ Demo: store not yet launched</span></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="row">
+      <a class="logo" href="#inicio" aria-label="Soul Candle, inicio"><i>Soul</i><span>Candle</span><b aria-hidden="true">✧</b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#tienda" data-cat="artesanal">Velas Artesanales</a>
+        <a href="#tienda" data-cat="molde">Velas de Molde</a>
+        <a href="#tienda" data-cat="wax_melt">Wax Melts</a>
+        <a href="#historia">Nuestra Historia</a>
+      </nav>
+      <div class="head-r">
+        <a class="cart-link" href="#carrito" aria-label="Ver carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Carrito</span><span class="cart-count" id="cartCount">0</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Móvil">
+    <a href="#tienda" data-cat="artesanal">Velas Artesanales</a>
+    <a href="#tienda" data-cat="molde">Velas de Molde</a>
+    <a href="#tienda" data-cat="wax_melt">Wax Melts</a>
+    <a href="#historia">Nuestra Historia</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="h1">
+    <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="script reveal">hechas a mano, una a la vez</p>
+          <h1 id="h1" class="reveal">Velas que se sienten<br><span class="gradient-text">como un abrazo</span></h1>
+          <p class="lead reveal">Cada vela sale de mis manos en lotes pequeños: cera limpia, fragancias reales y el tiempo que un producto hecho en serie nunca tiene. Artesanales, de molde y wax melts, listas para enviar a cualquier rincón de Estados Unidos.</p>
+          <div class="cta reveal">
+            <a class="btn btn-primary" href="#tienda">Explorar velas</a>
+            <a class="btn btn-outline" href="#historia">Nuestra historia</a>
+          </div>
+          <ul class="facts">
+            <li>Envíos a todo EE. UU.</li>
+            <li>Lotes pequeños, hechos a mano</li>
+            <li>Cera de origen limpio</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="frame"></div>
+          <img src="img/frasco-calma.webp" width="480" height="576" alt="Vela Calma en frasco de vidrio esmerilado rosado con tapa negra" fetchpriority="high">
+          <p class="note">hecha con mis manos, para las tuyas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tienda" aria-labelledby="h-tienda">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="script">la tienda</p>
+        <h2 id="h-tienda">Elige la que va contigo</h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Categorías" id="tabs">
+        <button class="tab" type="button" data-cat="all" aria-pressed="true">Todas</button>
+        <button class="tab" type="button" data-cat="artesanal" aria-pressed="false">Artesanales</button>
+        <button class="tab" type="button" data-cat="molde" aria-pressed="false">De molde</button>
+        <button class="tab" type="button" data-cat="wax_melt" aria-pressed="false">Wax melts</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec detail" id="producto" aria-labelledby="d-name">
+    <div class="wrap">
+      <p class="crumbs" id="crumbs"></p>
+      <div class="detail-grid" style="margin-top:28px">
+        <div class="ph" id="dImg"></div>
+        <div>
+          <p class="script" id="dKicker"></p>
+          <h2 id="d-name"></h2>
+          <p class="d-desc" id="dDesc"></p>
+          <p class="d-price" id="dPrice"></p>
+          <div id="dVarWrap">
+            <p class="lbl" id="varLbl">Aroma</p>
+            <div class="opts" id="dVars" role="group" aria-labelledby="varLbl"></div>
+          </div>
+          <p class="lbl" id="qLbl">Cantidad</p>
+          <div class="qty" role="group" aria-labelledby="qLbl">
+            <button type="button" id="dMinus" aria-label="Restar cantidad">−</button>
+            <output id="dQty" aria-live="polite">1</output>
+            <button type="button" id="dPlus" aria-label="Sumar cantidad">+</button>
+          </div>
+          <div class="buy">
+            <button class="btn btn-primary" type="button" id="dAdd">Agregar al carrito</button>
+            <button class="btn btn-outline" type="button" id="dBuy">Comprar ahora</button>
+          </div>
+          <a class="back" href="#tienda">← Volver a la tienda</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="carrito" aria-labelledby="h-cart">
+    <div class="wrap cart-wrap">
+      <h2 id="h-cart" style="margin-bottom:32px">Tu carrito</h2>
+      <div id="cart" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="porque" aria-labelledby="h-why" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="script" style="color:var(--sky-text)">por qué Soul Candle</p>
+        <h2 id="h-why">Lo que no vas a encontrar en una vela de tienda</h2>
+      </div>
+      <div class="values">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0v-3ZM9 12V8a3 3 0 0 1 6 0v4"/></svg><h3>Hecho a mano, en serio</h3><p>Cada vela se vierte a mano, en lotes pequeños: no en una fábrica ni en línea de producción.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3 4 6 4 8.5a4 4 0 1 1-8 0C8 9 9.5 6 12 3Z"/></svg><h3>Cera de origen limpio</h3><p>Cera de soya y mecha de algodón, sin humo negro ni residuos que ensucien tu espacio.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-3 7-6.2 7-10a7 7 0 1 0-14 0c0 3.8 2.5 7 7 10Z"/></svg><h3>Fragancias reales</h3><p>Combinaciones pensadas para durar, no para desaparecer a los diez minutos de encendida.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg><h3>Enviado con cuidado</h3><p>Empacadas para que lleguen enteras a cualquier punto de Estados Unidos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec story" id="historia" aria-labelledby="h-story">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-art">
+          <div class="f"></div>
+          <img src="img/frasco-sueno.webp" width="480" height="600" alt="Vela Sueño en frasco de vidrio esmerilado azul" loading="lazy">
+          <p class="tagn">Soul Candle</p>
+        </div>
+        <div>
+          <p class="script">quién hace tus velas</p>
+          <h2 id="h-story">Empecé encendiendo velas para calmar mis propios días. <em>Ahora las hago para los tuyos.</em></h2>
+          <p class="t">Soul Candle nació en mi mesa de cocina, probando ceras y fragancias hasta encontrar la mezcla correcta: la que perfuma un cuarto sin gritar y se quema parejo de principio a fin.</p>
+          <p class="t">Sigo vertiendo cada vela a mano, en lotes pequeños, revisando una por una antes de empacarla. No hay línea de producción aquí: hay tiempo, cuidado y ganas de que algo tan simple como una vela te haga sentir un poco mejor.</p>
+          <p class="sign">— Soul Candle</p>
+        </div>
+      </div>
+      <div class="lines3" aria-label="Las tres velas de la colección">
+        <div class="cand"><img src="img/etiqueta-sueno.webp" width="600" height="600" alt="Etiqueta de la vela Sueño, acuarela azul con flores" loading="lazy"><div><h3>I. Sueño</h3><p>Para soltar el día.</p></div></div>
+        <div class="cand"><img src="img/etiqueta-raiz.webp" width="600" height="600" alt="Etiqueta de la vela Raíz" loading="lazy"><div><h3>II. Raíz</h3><p>Para volver a pisar firme.</p></div></div>
+        <div class="cand"><img src="img/etiqueta-calma.webp" width="600" height="600" alt="Etiqueta de la vela Calma" loading="lazy"><div><h3>III. Calma</h3><p>Para poder respirar.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="brand">
+        <span class="logo" style="font-style:italic">Soul Candle</span>
+        <p>Velas hechas a mano, una a la vez, en pequeños lotes. Cada vela lleva un poco de tiempo de verdad: el nuestro, para que tengas un poco más del tuyo.</p>
+        <p class="script" style="color:var(--ink);opacity:.75;margin-top:1rem">con cariño, Soul Candle</p>
+      </div>
+      <div><h3>Tienda</h3><ul><li><a href="#tienda" data-cat="artesanal">Velas Artesanales</a></li><li><a href="#tienda" data-cat="molde">Velas de Molde</a></li><li><a href="#tienda" data-cat="wax_melt">Wax Melts</a></li></ul></div>
+      <div><h3>Ayuda</h3><ul><li><a href="#carrito">Carrito</a></li><li><a href="#porque">Por qué Soul Candle</a></li><li><a href="#historia">Nuestra historia</a></li></ul></div>
+      <div><h3>Contacto</h3><ul><li>hola@example.com</li><li>(407) 555-0100</li><li>Orlando, FL (ficticio)</li></ul></div>
+    </div>
+    <div class="f-bot">© 2026 Soul Candle (demo). Datos de contacto ficticios. Esta demo no procesa pagos ni envía información.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

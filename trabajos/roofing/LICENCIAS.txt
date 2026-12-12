@@ -1,0 +1,4 @@
+Fuentes autoalojadas (via Fontsource/jsDelivr, subset latin), licencia SIL Open Font License 1.1:
+- Barlow Condensed ExtraBold 800 - Jeremy Tribby. https://github.com/jpt/barlow
+- Archivo (variable, wght) - Omnibus-Type. https://github.com/Omnibus-Type/Archivo
+Ilustraciones: SVG/CSS propias. Sin imagenes de terceros.

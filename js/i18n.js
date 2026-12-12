@@ -50,6 +50,12 @@ const i18n = {
     'det-video-pronto':'The full video will play here soon.',
     'det-ver-enlace':'Visit &#x2197;','det-ver-caso':'View client case','det-contacto':'Let&rsquo;s talk about your project',
     'det-mas-insta':'More on Instagram @soydandandan &#x2197;',
+    /* Secciones de siempre (hito 5) */
+    'casos-label':'Client cases','casos-title':'Client<br /><em>cases</em>',
+    'caso-ver-demo':'See the demo in Work &rarr;',
+    'caso-ver-video1':'See the Persian cat reel &rarr;','caso-ver-video2':'See the groomer and baby reel &rarr;',
+    'contact-cv':'Download CV',
+    'cf-err':'Something went wrong and your message was not sent. Please try again or email me directly.',
   },
   es: {
     'nav-about':'Sobre m&iacute;','nav-projects':'Proyectos','nav-contact':'Contacto',
@@ -101,6 +107,12 @@ const i18n = {
     'det-video-pronto':'Muy pronto el video completo se ver&aacute; aqu&iacute;.',
     'det-ver-enlace':'Visitar &#x2197;','det-ver-caso':'Ver caso de cliente','det-contacto':'Hablemos de tu proyecto',
     'det-mas-insta':'M&aacute;s en Instagram @soydandandan &#x2197;',
+    /* Secciones de siempre (hito 5) */
+    'casos-label':'Casos de cliente','casos-title':'Casos de<br /><em>cliente</em>',
+    'caso-ver-demo':'Ver la demo en Trabajos &rarr;',
+    'caso-ver-video1':'Ver el reel de la gata persa &rarr;','caso-ver-video2':'Ver el reel del groomer y el beb&eacute; &rarr;',
+    'contact-cv':'Descargar CV',
+    'cf-err':'Algo sali&oacute; mal y tu mensaje no se envi&oacute;. Int&eacute;ntalo de nuevo o escr&iacute;beme directamente por correo.',
   }
 };
 

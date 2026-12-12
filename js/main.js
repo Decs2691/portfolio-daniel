@@ -71,13 +71,30 @@ if (punteroFino) {
   io.observe(hero);
 })();
 
-/* ── Project tooltip ── */
+/* ── Casos de cliente (hito 5): nombre y viñetas visibles en cada tarjeta, desde los data-proj-* del logo ── */
+function pintarCasos() {
+  document.querySelectorAll('.caso').forEach(caso => {
+    const fuente = caso.querySelector('[data-proj-name]');
+    const lista = caso.querySelector('.caso-pts');
+    if (!fuente || !lista) return;
+    const attr = currentLang === 'es'
+      ? (fuente.getAttribute('data-proj-pts-es') || fuente.getAttribute('data-proj-pts'))
+      : fuente.getAttribute('data-proj-pts');
+    let pts = [];
+    try { pts = JSON.parse(attr); } catch (e) { pts = []; }
+    lista.innerHTML = pts.map(p => `<li>${p}</li>`).join('');
+  });
+}
+pintarCasos();
+document.addEventListener('idioma-cambio', pintarCasos);
+
+/* ── Project tooltip (hover sobre el logo de cada caso; solo puntero fino, en táctil ya se ven las viñetas) ── */
 const projTooltip = document.getElementById('proj-tooltip');
-const ptName = projTooltip.querySelector('.pt-name');
-const ptList = projTooltip.querySelector('.pt-list');
+const ptName = projTooltip && projTooltip.querySelector('.pt-name');
+const ptList = projTooltip && projTooltip.querySelector('.pt-list');
 let tooltipRAF;
 
-document.querySelectorAll('.proj-circle[data-proj-name]').forEach(circle => {
+if (projTooltip && punteroFino) document.querySelectorAll('.proj-circle[data-proj-name]').forEach(circle => {
   circle.addEventListener('mouseenter', () => {
     const name = circle.getAttribute('data-proj-name');
     const ptsAttr = currentLang === 'es'
@@ -119,6 +136,8 @@ function handleForm(e) {
   e.preventDefault();
   const form = e.target;
   const data = new FormData(form);
+  const aviso = document.getElementById('cf-error');
+  if (aviso) aviso.style.display = 'none';
   fetch('https://formspree.io/f/mbdwegvg', {
     method: 'POST',
     body: data,
@@ -127,7 +146,11 @@ function handleForm(e) {
     if (res.ok) {
       document.getElementById('cf-success').style.display = 'block';
       form.reset();
+    } else if (aviso) {
+      aviso.style.display = 'block';
     }
+  }).catch(function() {
+    if (aviso) aviso.style.display = 'block';
   });
 }
 

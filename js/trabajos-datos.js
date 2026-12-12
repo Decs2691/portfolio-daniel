@@ -118,7 +118,7 @@ window.TRABAJOS = [
     portada: { src: 'media/poster/lotg-gata-persa.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
     enlace: 'https://www.instagram.com/thelordofthegroom/',
-    caso: '#projects',
+    caso: '#caso-lotg',
     video: {
       listo: true,
       poster: 'media/poster/lotg-gata-persa.webp',
@@ -147,7 +147,7 @@ window.TRABAJOS = [
     portada: { src: 'media/poster/lotg-groomer-bebe.webp', ancho: 360, alto: 640 },
     herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
     enlace: 'https://www.instagram.com/thelordofthegroom/',
-    caso: '#projects',
+    caso: '#caso-lotg',
     video: {
       listo: true,
       poster: 'media/poster/lotg-groomer-bebe.webp',
@@ -340,7 +340,7 @@ window.TRABAJOS = [
     capas: [{ src: 'media/capas/cg-audit-1.webp', ancho: 480, alto: 360 }, { src: 'media/capas/cg-audit-2.webp', ancho: 480, alto: 360 }],
     herramientas: { ia: ['Claude API'], otras: ['React'] },
     enlace: 'https://cg-audit.onrender.com',
-    caso: '#projects',
+    caso: '#caso-cg-audit',
     demo: { url: 'trabajos/cg-audit/', listo: true },
     texto: {
       es: {

@@ -1,6 +1,6 @@
 /* Tipografía animada con el scroll (efecto Mat Voyce moderado): solo en el Hero y en los títulos
    de sección. El peso de Fraunces se anima con variables CSS (--hero-wght-1, --hero-wght-2,
-   --titulo-wght) que css/hero.css y css/secciones.css leen en font-variation-settings.
+   --titulo-wght) que css/hero.css y css/base.css leen en font-variation-settings.
    No corre con prefers-reduced-motion ni si GSAP no cargó. */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

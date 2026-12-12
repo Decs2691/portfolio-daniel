@@ -1,0 +1,82 @@
+/* ─── EXPERIENCE (id #experience intacto) ───
+   Línea de tiempo vertical (turquesa a durazno) con una tarjeta de vidrio claro por puesto.
+   Mismo contenido que antes; solo cambia el aspecto. */
+.exp-section { margin-top: 0; }
+.exp-section-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-turquesa-tinta);
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.exp-section-title::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--c-durazno); }
+
+.exp-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 2.25rem;
+}
+.exp-list::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem; top: 0.5rem; bottom: 0.5rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--c-turquesa-tinta), var(--c-durazno));
+}
+.exp-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  align-items: start;
+}
+/* Punto de la línea de tiempo */
+.exp-date::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.75rem - 6px);
+  top: 2rem;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--c-turquesa);
+  border: 2px solid var(--c-crema);
+  box-shadow: var(--neon-turquesa);
+}
+.exp-row:first-child .exp-date::before { background: var(--c-durazno); box-shadow: var(--neon-durazno); }
+.exp-date { font-size: 0.72rem; color: var(--c-gris); padding-top: 0.2rem; line-height: 1.6; }
+.exp-role { font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.2rem; }
+.exp-company { font-size: 0.78rem; color: var(--c-gris); margin-bottom: 0.9rem; }
+.exp-pts { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.exp-pts li {
+  font-size: 0.82rem; color: var(--c-tinta-2); line-height: 1.6;
+  padding-left: 1rem; position: relative;
+}
+.exp-pts li::before { content: '→'; position: absolute; left: 0; font-size: 0.72rem; color: var(--c-turquesa-tinta); }
+.exp-pts strong { color: var(--c-negro); font-weight: 500; }
+.exp-tags { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-end; }
+.etag {
+  padding: 0.22rem 0.65rem;
+  border-radius: 100px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--vidrio-claro-borde-fuerte);
+  color: var(--c-gris);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .exp-row { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.5rem; }
+  .exp-tags { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .exp-list { padding-left: 1.5rem; }
+  .exp-list::before { left: 0.25rem; }
+  .exp-date::before { left: calc(-1.25rem - 6px); top: 1.7rem; }
+}

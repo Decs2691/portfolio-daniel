@@ -221,3 +221,66 @@ nav.nav--solida .lang-btn.active { color: var(--c-turquesa-tinta); text-shadow: 
   .nav-cv { padding: 0.4rem 0.7rem; }
   .nav-dot { display: none; }
 }
+
+/* ─── Secciones: contenedor y etiqueta (compartidos por Casos, About, Experience, Skills y Contact) ─── */
+.sec { padding: 9rem 2.5rem; position: relative; }
+.sec-inner { max-width: 1280px; margin: 0 auto; }
+.sec-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-turquesa-tinta);
+  margin-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sec-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--c-durazno);
+}
+
+/* Reveals de scroll (los activa GSAP; css/movimiento.css los deja visibles sin GSAP o con movimiento reducido) */
+.g-fade { opacity: 0; }
+.g-up   { opacity: 0; transform: translateY(22px); }
+
+/* Títulos animados (Mat Voyce moderado): js/tipografia.js anima --titulo-wght en el h2 */
+.sec h2 em { font-variation-settings: 'wght' var(--titulo-wght, 400); }
+
+/* ─── Vidrio claro (hito 5) ───
+   Tarjeta de vidrio sobre fondo crema: fondo translúcido con reflejo diagonal, borde fino y sombra en capas.
+   backdrop-filter solo desde 768 px (en celular, fondo casi opaco sin desenfoque).
+   .vidrio-claro--neon añade el borde de neón turquesa en hover/foco (opacity de ::after, sin animar sombras).
+   Ningún elemento .g-up lleva transform en hover: GSAP deja un transform en línea que lo anularía. */
+.vidrio-claro {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid var(--vidrio-claro-borde);
+  background-color: var(--vidrio-claro-fondo-opaco);
+  background-image: linear-gradient(135deg, var(--vidrio-claro-brillo) 0%, transparent 38%);
+  box-shadow: var(--vidrio-claro-sombra);
+}
+@media (min-width: 768px) {
+  .vidrio-claro {
+    background-color: var(--vidrio-claro-fondo);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+.vidrio-claro--neon::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--c-turquesa);
+  box-shadow: var(--neon-turquesa);
+  opacity: 0;
+  transition: opacity .35s var(--ease-suave);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .vidrio-claro--neon:hover::after { opacity: 0.85; }
+}
+.vidrio-claro--neon:focus-within::after { opacity: 1; }

@@ -1,0 +1,214 @@
+/* ─── CASOS DE CLIENTE (antes "Projects", id #projects intacto) ───
+   3 tarjetas grandes de vidrio claro. Cada tarjeta conserva nombre, viñetas ES/EN (data-proj-*),
+   logo y enlace externo. Las viñetas se pintan con js/main.js desde los data-proj-pts*.
+   Hover/foco: borde de neón (opacity). Reduced-motion: css/movimiento.css. */
+#projects { border-top: 1px solid var(--linea-suave); }
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+.projects-title {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.projects-title em {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--c-turquesa-tinta);
+}
+.casos-sub {
+  margin-top: 1.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-gris);
+}
+.casos-sub br { display: none; }
+.casos-sub em { font-style: normal; }
+.casos-sub em::before { content: ' '; }
+.projects-years {
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--c-gris);
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+}
+
+.casos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.caso {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  scroll-margin-top: 6rem;
+}
+.caso-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.caso-logo {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--vidrio-claro-borde-fuerte);
+}
+.caso-logo .logo-wrap {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.caso-logo img { display: block; }
+.dot-accent {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--c-turquesa);
+  box-shadow: var(--neon-turquesa);
+}
+.dot-accent.tl { top: 8%; left: 50%; }
+.caso-nombre {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.caso-pts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.caso-pts li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--c-tinta-2);
+}
+.caso-pts li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--c-turquesa-tinta);
+}
+.caso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.caso-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 100px;
+  border: 1px solid var(--vidrio-claro-borde-fuerte);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-tinta-2);
+  transition: background .3s var(--ease-suave), color .3s var(--ease-suave), border-color .3s var(--ease-suave);
+}
+.caso-btn:hover { background: var(--c-negro); color: var(--c-crema); border-color: var(--c-negro); }
+.caso-btn--principal {
+  background: var(--c-durazno);
+  border-color: var(--c-durazno);
+  color: var(--c-negro);
+}
+.caso-btn--principal:hover { background: var(--c-negro); color: var(--c-crema); border-color: var(--c-negro); }
+
+.projects-note {
+  text-align: right;
+  margin-top: 3rem;
+  font-size: 0.68rem;
+  color: var(--c-gris);
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+}
+
+@media (max-width: 960px) {
+  .casos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caso:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .projects-header { flex-direction: column; align-items: flex-start; margin-bottom: 2.5rem; }
+  .projects-years { text-align: left; }
+  .casos-grid { grid-template-columns: minmax(0, 1fr); }
+  .caso:nth-child(3) { grid-column: auto; }
+}
+
+/* ─── Tooltip de proyectos (hover sobre el logo, solo puntero fino; lo mueve js/main.js) ─── */
+#proj-tooltip {
+  position: fixed;
+  z-index: 400;
+  pointer-events: none;
+  background: rgba(237,233,227,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20,20,20,0.12);
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem;
+  min-width: 220px;
+  max-width: 280px;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 12px 40px rgba(20,20,20,0.1);
+}
+#proj-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.pt-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-turquesa-tinta);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(20,20,20,0.1);
+}
+.pt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.pt-list li {
+  font-size: 0.78rem;
+  color: var(--c-tinta-2);
+  line-height: 1.45;
+  padding-left: 1rem;
+  position: relative;
+}
+.pt-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-size: 0.68rem;
+  color: var(--c-turquesa-tinta);
+}

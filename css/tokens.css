@@ -34,4 +34,13 @@
   --vidrio-borde: rgba(237, 233, 227, 0.14);
   --vidrio-brillo: rgba(237, 233, 227, 0.10);
   --vidrio-sombra: 0 1px 0 rgba(237, 233, 227, 0.06) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* Vidrio claro (hito 5): tarjetas de las secciones sobre fondo crema, mismo lenguaje que el grid */
+  --vidrio-claro-fondo: rgba(245, 242, 237, 0.62);
+  --vidrio-claro-fondo-opaco: rgba(245, 242, 237, 0.92);
+  --vidrio-claro-brillo: rgba(255, 255, 255, 0.55);
+  --vidrio-claro-borde: rgba(20, 20, 20, 0.10);
+  --vidrio-claro-borde-fuerte: rgba(20, 20, 20, 0.2);
+  --vidrio-claro-sombra: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 20px 44px -26px rgba(20, 20, 20, 0.38), 0 2px 8px rgba(20, 20, 20, 0.05);
+  --linea-suave: rgba(20, 20, 20, 0.1);
 }

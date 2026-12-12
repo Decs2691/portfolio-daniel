@@ -21,7 +21,7 @@
      detalle. Con listo:false (o sin completo) el detalle muestra solo el póster y el aviso.
    - texto.es / texto.en: { titulo, resumen, que, hizo, etiqueta? }  (resumen = línea corta de la tarjeta).
 
-   Contenido de ejemplo del hito 2: las imágenes de media/ejemplo/ son de relleno y las listas de
+   Contenido de ejemplo del hito 2: las listas de
    herramientas deben confirmarse con Daniel. Sin cifras no respaldadas (la de ~5M sí tiene respaldo). */
 window.TRABAJOS = [
   {

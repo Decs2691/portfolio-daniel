@@ -3,7 +3,8 @@
      (primera visita de la sesión, sin prefers-reduced-motion y sin ancla en la URL).
    - Es solo una cortina encima del Hero: el contenido real ya está en el HTML.
    - Sin GSAP: CSS + JS vanilla. Solo transform y opacity (ver css/intro.css).
-   - Se salta con clic, Escape, Enter o Tab. Salvaguarda: a los 5 s se cierra pase lo que pase.
+   - Se salta con clic, Escape, Enter o Tab. Salvaguarda: a los 8 s se cierra pase lo que pase.
+   - Secuencia con fuentes listas: conteo 2.2 s, nombre ~1.06 s, cortina 0.52 s → ~3.8 s.
    - Al cerrar: marca sessionStorage 'intro-vista', pone .intro-hecha y avisa con el evento
      'intro-fin' en document (js/hero-3d.js lo espera para no competir con la intro). */
 (function () {
@@ -67,7 +68,7 @@
 
   document.addEventListener('keydown', alTeclear);
   intro.addEventListener('pointerdown', alTocar);
-  timers.push(setTimeout(function () { terminar(true); }, 5000));
+  timers.push(setTimeout(function () { terminar(true); }, 8000));
   html.classList.add('intro-animando');
 
   var digitos = intro.querySelectorAll('.intro-dig');
@@ -113,10 +114,10 @@
     }
   }
 
-  var DURACION = 1100;     // conteo
-  var RETRASO = 60;        // entre el 100 y la primera letra
-  var ESCALON = 35;        // entre letras
-  var LETRA = 450;         // duración de cada letra
+  var DURACION = 2200;     // conteo (easeOutCubic: se frena al final y se siente el 90 → 100)
+  var RETRASO = 80;        // entre el 100 y la primera letra (igual que css/intro.css)
+  var ESCALON = 40;        // entre letras (igual que css/intro.css)
+  var LETRA = 500;         // duración de cada letra (igual que css/intro.css)
 
   function mostrarNombre() {
     medir();
@@ -134,7 +135,7 @@
       if (!html.classList.contains('intro-activo')) { terminar(true); return; }
       if (t0 === null) t0 = ahora;
       var p = Math.min(1, (ahora - t0) / DURACION);
-      pintar(Math.round(100 * (1 - Math.pow(1 - p, 4))));   // easeOutQuart
+      pintar(Math.round(100 * (1 - Math.pow(1 - p, 3))));   // easeOutCubic
       if (p < 1) raf = requestAnimationFrame(paso);
       else mostrarNombre();
     }

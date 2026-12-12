@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daniel Cantor — Digital Marketing Strategist</title>
   <script>
-    /* Intro (css/intro.css + js/intro.js): solo 1.ª visita de la sesión, sin reduced-motion y sin ancla. Salvaguarda de 5 s. */
+    /* Intro (css/intro.css + js/intro.js): solo 1.ª visita de la sesión, sin reduced-motion y sin ancla. Salvaguarda de 8 s. */
     (function (d) {
       try {
         if (sessionStorage.getItem('intro-vista') || location.hash.length > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -27,7 +27,7 @@
         if (d.classList.contains('intro-animando')) quitar(); else cerrar();
       }
       document.addEventListener('pointerdown', saltar); document.addEventListener('keydown', saltar);
-      setTimeout(cerrar, 5000);
+      setTimeout(cerrar, 8000);
     })(document.documentElement);
   </script>
   <meta name="description" content="Daniel Cantor — Digital Marketing Strategist con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos." />

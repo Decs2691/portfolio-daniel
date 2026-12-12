@@ -29,7 +29,8 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 /* Contador: Fraunces itálica, turquesa, cifras en celdas fijas (la fuente no trae tnum)
-   para que el ancho no cambie al contar; scaleX lo condensa. */
+   para que el ancho no cambie al contar; scaleX lo condensa. Tamaño ~20vw, proporcionado
+   al nombre (~55 % del ancho). */
 .intro-contador {
   position: absolute;
   inset: 0;
@@ -40,7 +41,7 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
   font-style: italic;
   font-weight: 500;
   font-variation-settings: 'wght' 500, 'opsz' 144;
-  font-size: clamp(6rem, min(30vw, 62vh), 44rem);
+  font-size: clamp(5rem, min(20vw, 42vh), 30rem);
   line-height: 1;
   color: var(--c-turquesa);
   font-variant-numeric: tabular-nums;
@@ -48,17 +49,18 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
 .intro-cifras { display: flex; transform: scaleX(0.86); }
 .intro-dig { display: inline-block; width: 0.64em; text-align: center; }
 
-/* Nombre: mismas reglas tipográficas que .hero-name; js/intro.js copia el tamaño real
-   y la posición de .row-1 / .row-2 para que el relevo no salte. */
+/* Nombre: mismas reglas tipográficas que .hero-name (sin mayúsculas, line-height .9,
+   optical sizing automático); js/intro.js copia el tamaño real y la posición de
+   .row-1 / .row-2 para que el relevo no salte. El font-size de aquí es solo el respaldo. */
 .intro-nombre {
   position: absolute;
   inset: 0;
   font-family: var(--f-display);
-  text-transform: uppercase;
+  font-optical-sizing: auto;
   font-kerning: none;
-  line-height: 0.8;
+  line-height: 0.9;
   letter-spacing: -0.035em;
-  font-size: clamp(3.5rem, min(calc((100vw - 5rem) / 3.6), calc((100vh - 21rem) / 1.6)), 44rem);
+  font-size: clamp(3.5rem, min(calc((100vw - 5rem) / 4.45), calc((100vh - 21rem) / 1.8)), 44rem);
 }
 .intro-linea {
   position: absolute;
@@ -69,8 +71,8 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
   text-align: center;
   white-space: nowrap;
 }
-.intro-linea--1 { font-weight: 800; font-variation-settings: 'wght' 800, 'opsz' 144; }
-.intro-linea--2 { top: calc(18vh + 0.8em); font-style: italic; font-weight: 300; font-variation-settings: 'wght' 300, 'opsz' 144; }
+.intro-linea--1 { font-weight: 800; font-variation-settings: 'wght' 800; }
+.intro-linea--2 { top: calc(18vh + 0.9em); font-style: italic; font-weight: 300; font-variation-settings: 'wght' 300; }
 .intro-letra {
   display: inline-block;
   opacity: 0;
@@ -86,8 +88,8 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
 .intro--nombre .intro-letra {
   opacity: 1;
   transform: none;
-  transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s ease-out;
-  transition-delay: calc(60ms + var(--i, 0) * 35ms);
+  transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .3s ease-out;
+  transition-delay: calc(80ms + var(--i, 0) * 40ms);
 }
 
 /* Salida: la cortina sube; el nombre del overlay no se mueve (queda sobre el real) */

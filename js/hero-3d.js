@@ -28,13 +28,13 @@
     import(THREE_URL).then(montar).catch(function () { /* sin 3D: queda el fondo 2D */ });
   }
   // Si la intro está en pantalla, la escena espera a que termine (evento 'intro-fin' de
-  // js/intro.js o de la salvaguarda del <head>; tope de 6 s) para no competir con ella.
+  // js/intro.js o de la salvaguarda del <head>; tope de 9 s) para no competir con ella.
   function trasIntro(fn) {
     if (!document.documentElement.classList.contains('intro-activo')) { fn(); return; }
     let hecho = false;
     const ir = function () { if (!hecho) { hecho = true; fn(); } };
     document.addEventListener('intro-fin', ir, { once: true });
-    setTimeout(ir, 6000);
+    setTimeout(ir, 9000);
   }
   function preparar() { cuandoInactivo(function () { trasIntro(arrancar); }); }
   if (document.readyState === 'complete') preparar();

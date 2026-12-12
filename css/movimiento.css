@@ -1,0 +1,15 @@
+/* ─── prefers-reduced-motion ───
+   Desactiva tilt, flotación, animación tipográfica, rastro del cursor y 3D.
+   Deja solo transiciones cortas. Este archivo va SIEMPRE de último en index.html. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.2s !important;
+  }
+  .g-up, .g-fade { opacity: 1 !important; transform: none !important; }
+  .hero-glow, body::after, .scroll-bar::after { animation: none !important; }
+  .m-trail, #cur-ring, .hero-3d { display: none !important; }
+}

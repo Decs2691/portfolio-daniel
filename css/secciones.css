@@ -632,3 +632,6 @@ footer {
 /* ─── GSAP hidden ─── */
 .g-fade { opacity: 0; }
 .g-up   { opacity: 0; transform: translateY(22px); }
+
+/* ─── Títulos animados (Mat Voyce moderado): js/tipografia.js anima --titulo-wght en el h2 ─── */
+.sec h2 em { font-variation-settings: 'wght' var(--titulo-wght, 400); }

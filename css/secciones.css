@@ -480,7 +480,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  cursor: none;
+  cursor: pointer;
   transition: background .25s, transform .25s;
   align-self: flex-start;
 }

@@ -55,30 +55,28 @@
   <div id="cur-ring"></div>
 
   <!-- Gradient background -->
-  <div id="gradient-bg">
-    <div class="blob show" id="b1"></div>
-    <div class="blob show" id="b2"></div>
-    <div class="blob show" id="b3"></div>
-    <div class="blob" id="b4"></div>
-    <div class="blob" id="b5"></div>
+  <div id="gradient-bg" aria-hidden="true">
+    <div class="blob show" id="b4"></div>
+    <div class="blob show" id="b5"></div>
   </div>
 
   <!-- Nav -->
   <nav>
-    <div class="nav-logo">D&thinsp;/&thinsp;C</div>
+    <a href="#hero" class="nav-logo" aria-label="Daniel Cantor">D&thinsp;/&thinsp;C</a>
     <div class="nav-loc" id="navTime">KISSIMMEE, FL</div>
     <div class="nav-right">
       <div class="lang-toggle">
-        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <span class="lang-sep">|</span>
-        <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
       </div>
       <ul class="nav-links-row">
         <li><a href="#about" data-i18n="nav-about">About</a></li>
         <li><a href="#projects" data-i18n="nav-projects">Projects</a></li>
         <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
       </ul>
-      <div class="nav-dot"></div>
+      <a href="CV_Daniel_Cantor_2026.pdf" download class="nav-cv" data-i18n="nav-cv">CV &darr;</a>
+      <div class="nav-dot" aria-hidden="true"></div>
     </div>
   </nav>
 

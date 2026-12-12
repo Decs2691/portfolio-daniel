@@ -2,6 +2,7 @@
 const i18n = {
   en: {
     'nav-about':'About','nav-projects':'Projects','nav-contact':'Contact',
+    'nav-cv':'CV &darr;',
     'hero-tag':'Portfolio 2026',
     'hero-desc':"Digital Marketing Strategist &amp; Growth Specialist. 6+ years turning data into measurable growth &mdash; paid media, SEO, and AI automation that actually scales.",
     'hero-btn1':'View Projects &rarr;','hero-btn2':'Download Resume &darr;','hero-btn3':'Get in Touch',
@@ -33,6 +34,7 @@ const i18n = {
   },
   es: {
     'nav-about':'Sobre m&iacute;','nav-projects':'Proyectos','nav-contact':'Contacto',
+    'nav-cv':'CV &darr;',
     'hero-tag':'Portfolio 2026',
     'hero-desc':'Estratega de Marketing Digital y Especialista en Crecimiento. +6 a&ntilde;os convirtiendo datos en resultados reales &mdash; pauta digital, SEO y automatizaci&oacute;n con IA que escala de verdad.',
     'hero-btn1':'Ver Proyectos &rarr;','hero-btn2':'Descargar CV &darr;','hero-btn3':'Cont&aacute;ctame',

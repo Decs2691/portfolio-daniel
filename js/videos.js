@@ -1,6 +1,6 @@
 /* ─── Clips de las tarjetas de video (hito 3) ───
    Reproduce el clip mudo de 4-5 s de cada tarjeta de video SOLO cuando se ve y con límites:
-   - Un <video muted loop playsinline preload="none" poster=...> con <source> webm y mp4 se crea y
+   - Un <video muted loop playsinline preload="none" poster=...> con <source> mp4 y webm (mp4 primero: pesa menos) se crea y
      se carga la primera vez que la tarjeta se ve (≥ 50 %). Antes y fuera de pantalla solo existe el
      póster (la <img> de la tarjeta), que queda visible hasta que el clip esté reproduciendo: sin saltos
      ni CLS (la caja de la tarjeta ya tiene su proporción reservada en css/grid.css).
@@ -57,7 +57,7 @@
   }
   function ponerFuentes(v, clip) {
     if (v.querySelector('source')) return;
-    [['video/webm', clip.webm], ['video/mp4', clip.mp4]].forEach(function (par) {
+    [['video/mp4', clip.mp4], ['video/webm', clip.webm]].forEach(function (par) {
       if (!par[1]) return;
       const s = document.createElement('source');
       s.setAttribute('src', par[1]);

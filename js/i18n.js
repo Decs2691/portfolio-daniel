@@ -56,6 +56,9 @@ const i18n = {
     'caso-ver-video1':'See the Persian cat reel &rarr;','caso-ver-video2':'See the groomer and baby reel &rarr;',
     'contact-cv':'Download CV',
     'cf-err':'Something went wrong and your message was not sent. Please try again or email me directly.',
+    /* Paquete A: etiquetas numeradas 01-06 (los textos v1 "01 / About"... siguen en el HTML, ocultos) y titular de Experience */
+    'about-label-n':'About','exp-label-n':'Experience','skills-label-n':'Skills','contact-label':'Contact',
+    'exp-title':'Where I&rsquo;ve<br /><em>worked</em>',
     /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
     'meta-title':'Daniel Cantor — Digital Marketing Strategist',
     'meta-desc':'Daniel Cantor — Digital Marketing Strategist with 6+ years in paid media, SEO and AI automation. Based in Florida, EAD holder. Available for remote roles.',
@@ -118,6 +121,9 @@ const i18n = {
     'caso-ver-video1':'Ver el reel de la gata persa &rarr;','caso-ver-video2':'Ver el reel del groomer y el beb&eacute; &rarr;',
     'contact-cv':'Descargar CV',
     'cf-err':'Algo sali&oacute; mal y tu mensaje no se envi&oacute;. Int&eacute;ntalo de nuevo o escr&iacute;beme directamente por correo.',
+    /* Paquete A: etiquetas numeradas 01-06 (los textos v1 "01 / About"... siguen en el HTML, ocultos) y titular de Experience */
+    'about-label-n':'Sobre m&iacute;','exp-label-n':'Experiencia','skills-label-n':'Habilidades','contact-label':'Contacto',
+    'exp-title':'D&oacute;nde he<br /><em>trabajado</em>',
     /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
     'meta-title':'Daniel Cantor — Estratega de Marketing Digital',
     'meta-desc':'Daniel Cantor — Estratega de Marketing Digital con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos.',

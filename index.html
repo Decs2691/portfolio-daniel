@@ -177,15 +177,15 @@
 
   <!-- ───────── TRABAJOS (hito 2) ─────────
        Las 12 tarjetas las pinta js/grid.js con los datos de js/trabajos-datos.js. -->
-  <section class="sec sec--oscura" id="trabajos" aria-labelledby="trab-titulo">
+  <section class="sec sec--oscura" id="trabajos" aria-labelledby="trab-titulo" data-num="01">
     <div class="trab-luces" aria-hidden="true"></div>
     <div class="sec-inner">
       <div class="trab-header">
         <div>
-          <div class="sec-label g-up" data-i18n="trab-label">Selected work</div>
-          <h2 class="trab-title g-up" id="trab-titulo" data-i18n="trab-title">Things I<br /><em>make</em></h2>
+          <div class="sec-label g-up"><span class="sec-num">01</span><span data-i18n="trab-label">Selected work</span></div>
+          <h2 class="trab-title" id="trab-titulo" data-i18n="trab-title">Things I<br /><em>make</em></h2>
         </div>
-        <p class="trab-intro g-up" data-i18n="trab-intro">Videos, websites and apps I have made: real projects, demos and concepts, each one clearly labeled.</p>
+        <p class="trab-intro" data-i18n="trab-intro">Videos, websites and apps I have made: real projects, demos and concepts, each one clearly labeled.</p>
       </div>
       <div class="trab-filtros" role="group" aria-label="Filter work by type">
         <button type="button" class="trab-filtro activo" data-filtro="todo" aria-pressed="true" data-i18n="filtro-todo">All</button>
@@ -247,15 +247,15 @@
   </div>
 
   <!-- ───────── CASOS DE CLIENTE (antes Projects; el id #projects se conserva para la nav y los enlaces viejos) ───────── -->
-  <section class="sec" id="projects">
+  <section class="sec" id="projects" data-num="02">
     <div class="sec-inner">
-      <div class="projects-header g-up">
+      <div class="projects-header">
         <div>
-          <div class="sec-label"><span data-i18n="casos-label">Client cases</span><span hidden data-i18n="projects-label">02 / Projects</span></div>
+          <div class="sec-label g-up"><span class="sec-num">02</span><span data-i18n="casos-label">Client cases</span><span hidden data-i18n="projects-label">02 / Projects</span></div>
           <h2 class="projects-title" data-i18n="casos-title">Client<br /><em>cases</em></h2>
-          <p class="casos-sub" data-i18n="projects-title">Featured<br /><em>projects</em></p>
+          <p class="casos-sub g-up" data-i18n="projects-title">Featured<br /><em>projects</em></p>
         </div>
-        <div class="projects-years">
+        <div class="projects-years g-up">
           2018<br />/<br />2026
         </div>
       </div>
@@ -269,7 +269,7 @@
       <div class="casos-grid">
 
         <!-- Col Ventures Group / C&G Audit -->
-        <article class="caso vidrio-claro vidrio-claro--neon g-up" id="caso-cg-audit" aria-labelledby="caso1-nombre">
+        <article class="caso g-up" id="caso-cg-audit" aria-labelledby="caso1-nombre">
           <div class="caso-cabeza">
             <a href="https://colventuresgroup.com" target="_blank" class="proj-circle caso-logo" tabindex="-1" aria-hidden="true"
                data-proj-name="C&amp;G Audit — SaaS"
@@ -290,7 +290,7 @@
         </article>
 
         <!-- The Lord of the Groom -->
-        <article class="caso vidrio-claro vidrio-claro--neon g-up" id="caso-lotg" aria-labelledby="caso2-nombre" style="animation-delay:.1s">
+        <article class="caso g-up" id="caso-lotg" aria-labelledby="caso2-nombre" style="animation-delay:.1s">
           <div class="caso-cabeza">
             <a href="https://www.instagram.com/thelordofthegroom/" target="_blank" class="proj-circle caso-logo" tabindex="-1" aria-hidden="true"
                data-proj-name="The Lord of the Groom — Social &amp; Content"
@@ -311,7 +311,7 @@
         </article>
 
         <!-- Red Arrow Boutique Hotel -->
-        <article class="caso vidrio-claro vidrio-claro--neon g-up" id="caso-red-arrow" aria-labelledby="caso3-nombre" style="animation-delay:.2s">
+        <article class="caso g-up" id="caso-red-arrow" aria-labelledby="caso3-nombre" style="animation-delay:.2s">
           <div class="caso-cabeza">
             <a href="https://www.wyndhamhotels.com/travelodge/montrose-colorado/red-arrow-inn-and-suites-a-travelodge/overview" target="_blank" class="proj-circle caso-logo" tabindex="-1" aria-hidden="true"
                data-proj-name="Red Arrow Inn — Hotel Marketing"
@@ -338,10 +338,10 @@
   </section>
 
   <!-- ───────── ABOUT ───────── -->
-  <section class="sec" id="about">
+  <section class="sec" id="about" data-num="03">
     <div class="sec-inner">
-      <div class="sec-label g-up" data-i18n="about-label">01 / About</div>
-      <h2 class="about-title g-up" data-i18n="about-title">About<br /><em>Daniel</em></h2>
+      <div class="sec-label g-up"><span class="sec-num">03</span><span data-i18n="about-label-n">About</span><span hidden data-i18n="about-label">01 / About</span></div>
+      <h2 class="about-title" data-i18n="about-title">About<br /><em>Daniel</em></h2>
 
       <div class="profile-photo-row g-up">
         <div class="profile-photo">
@@ -355,7 +355,7 @@
       <div class="about-grid">
 
         <!-- Bio -->
-        <div class="about-bio about-panel vidrio-claro g-up">
+        <div class="about-bio g-up">
           <p data-i18n="bio-p1">I'm Daniel Cantor, a <strong>results-driven Digital Marketing Strategist</strong> with 6+ years building growth systems that actually move the needle.</p>
           <p data-i18n="bio-p2">My work spans <strong>Meta Ads, Google Ads, SEO, email marketing, CRM, and Shopify e-commerce</strong>. I integrate AI and automation tools to build scalable workflows that multiply output without multiplying headcount.</p>
           <p data-i18n="bio-p3">Currently based in <strong>Kissimmee, FL</strong> &mdash; EAD Holder, no sponsorship required.</p>
@@ -386,7 +386,7 @@
         </div>
 
         <!-- Stats -->
-        <div class="about-stats-col about-panel vidrio-claro g-up" style="animation-delay:.2s">
+        <div class="about-stats-col g-up" style="animation-delay:.2s">
           <div class="stat-row">
             <div class="stat-big" data-count="6" data-suffix="+">0+</div>
             <div class="stat-desc" data-i18n="stat1">Years of experience in paid media, SEO &amp; e-commerce</div>
@@ -411,13 +411,14 @@
   </section>
 
   <!-- ───────── EXPERIENCE ───────── -->
-  <section class="sec" id="experience">
+  <section class="sec sec--oscura" id="experience" data-num="04">
     <div class="sec-inner">
       <div class="exp-section">
-        <div class="exp-section-title g-up" role="heading" aria-level="2" data-i18n="exp-label">03 / Experience</div>
+        <div class="sec-label g-up"><span class="sec-num">04</span><span data-i18n="exp-label-n">Experience</span><span hidden data-i18n="exp-label">03 / Experience</span></div>
+        <h2 class="exp-title" data-i18n="exp-title">Where I&rsquo;ve<br /><em>worked</em></h2>
         <div class="exp-list">
 
-          <div class="exp-row vidrio-claro vidrio-claro--neon g-up">
+          <div class="exp-row g-up">
             <div class="exp-date">2024 &mdash; 2026</div>
             <div>
               <div class="exp-role" data-i18n="exp-role1">Freelance Digital Marketing &amp; E-commerce</div>
@@ -436,7 +437,7 @@
             </div>
           </div>
 
-          <div class="exp-row vidrio-claro vidrio-claro--neon g-up">
+          <div class="exp-row g-up">
             <div class="exp-date">May 2024 &mdash;<br />Apr 2025</div>
             <div>
               <div class="exp-role" data-i18n="exp-role2">Marketing Lead &amp; Front Desk Operations</div>
@@ -454,7 +455,7 @@
             </div>
           </div>
 
-          <div class="exp-row vidrio-claro vidrio-claro--neon g-up">
+          <div class="exp-row g-up">
             <div class="exp-date">Jun 2018 &mdash;<br />Dec 2023</div>
             <div>
               <div class="exp-role" data-i18n="exp-role3">Operations &amp; Marketing Strategy Manager</div>
@@ -473,7 +474,7 @@
             </div>
           </div>
 
-          <div class="exp-row vidrio-claro vidrio-claro--neon g-up">
+          <div class="exp-row g-up">
             <div class="exp-date">May 2025 &mdash;<br />Present</div>
             <div>
               <div class="exp-role" data-i18n="exp-role4">Driver / Logistics Associate</div>
@@ -494,12 +495,12 @@
   </section>
 
     <!-- ───────── SKILLS ───────── -->
-  <section class="sec" id="skills">
+  <section class="sec" id="skills" data-num="05">
     <div class="sec-inner">
-      <div class="sec-label g-up" data-i18n="skills-label">04 / Skills</div>
-      <h2 class="skills-title g-up" data-i18n="skills-title">What I<br /><em>know</em></h2>
+      <div class="sec-label g-up"><span class="sec-num">05</span><span data-i18n="skills-label-n">Skills</span><span hidden data-i18n="skills-label">04 / Skills</span></div>
+      <h2 class="skills-title" data-i18n="skills-title">What I<br /><em>know</em></h2>
       <div class="skills-wrap g-up">
-        <div class="sk-cell sk-cell--ia vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell sk-cell--ia">
           <div class="sk-lbl" data-i18n="sk5-lbl">AI &amp; Automation</div>
           <div class="sk-items">
             <span class="sk-pill">n8n</span>
@@ -510,7 +511,7 @@
             <span class="sk-pill">Workflow Automation</span>
           </div>
         </div>
-        <div class="sk-cell vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell">
           <div class="sk-lbl" data-i18n="sk1-lbl">Paid Media</div>
           <div class="sk-items">
             <span class="sk-pill">Meta Ads Manager</span>
@@ -520,7 +521,7 @@
             <span class="sk-pill">ROI / ROAS</span>
           </div>
         </div>
-        <div class="sk-cell vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell">
           <div class="sk-lbl" data-i18n="sk2-lbl">SEO &amp; Content</div>
           <div class="sk-items">
             <span class="sk-pill">On-Page SEO</span>
@@ -530,7 +531,7 @@
             <span class="sk-pill">Funnel Optimization</span>
           </div>
         </div>
-        <div class="sk-cell vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell">
           <div class="sk-lbl" data-i18n="sk3-lbl">E-Commerce</div>
           <div class="sk-items">
             <span class="sk-pill">Shopify (end-to-end)</span>
@@ -539,7 +540,7 @@
             <span class="sk-pill">Product Catalog</span>
           </div>
         </div>
-        <div class="sk-cell vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell">
           <div class="sk-lbl" data-i18n="sk4-lbl">Email &amp; CRM</div>
           <div class="sk-items">
             <span class="sk-pill">Email Marketing</span>
@@ -548,7 +549,7 @@
             <span class="sk-pill">List Segmentation</span>
           </div>
         </div>
-        <div class="sk-cell vidrio-claro vidrio-claro--neon">
+        <div class="sk-cell">
           <div class="sk-lbl" data-i18n="sk6-lbl">Strategy &amp; Ops</div>
           <div class="sk-items">
             <span class="sk-pill">Process Optimization</span>
@@ -562,61 +563,60 @@
   </section>
 
   <!-- ───────── CONTACT ───────── -->
-  <section class="sec" id="contact">
+  <section class="sec sec--oscura" id="contact" data-num="06">
     <div class="sec-inner">
-      <h2 class="contact-title g-up" data-i18n="contact-title">Let's<br /><em>work</em><br />together</h2>
+      <div class="sec-label g-up"><span class="sec-num">06</span><span data-i18n="contact-label">Contact</span></div>
+      <h2 class="contact-title" data-i18n="contact-title">Let's<br /><em>work</em><br />together</h2>
+      <p class="contact-desc" data-i18n="contact-desc">Open to remote digital marketing, growth, or operations roles. No sponsorship required &mdash; EAD holder based in Florida.</p>
+      <a href="mailto:emprender2691@gmail.com" class="contact-correo g-up">
+        <span class="contact-correo-txt">emprender2691@gmail.com</span>
+        <span class="c-arr" aria-hidden="true">&#x2197;</span>
+      </a>
+      <div class="contact-links g-up">
+        <a href="https://linkedin.com/in/decsmarketing" target="_blank" class="c-link">
+          <span>linkedin.com/in/decsmarketing</span>
+          <span class="c-arr">&#x2197;</span>
+        </a>
+        <a href="https://cg-audit.onrender.com" target="_blank" class="c-link">
+          <span>C&amp;G Audit &mdash; Live Project</span>
+          <span class="c-arr">&#x2197;</span>
+        </a>
+        <a href="tel:+16892886540" class="c-link">
+          <span>+1 (689) 288-6540</span>
+          <span class="c-arr">&#x2197;</span>
+        </a>
+        <a href="https://www.instagram.com/soydandandan/" target="_blank" rel="noopener" class="c-link">
+          <span>Instagram @soydandandan</span>
+          <span class="c-arr">&#x2197;</span>
+        </a>
+        <a href="https://www.tiktok.com/@soydandandan6?lang=es-419" target="_blank" rel="noopener" class="c-link">
+          <span>TikTok @soydandandan6</span>
+          <span class="c-arr">&#x2197;</span>
+        </a>
+        <a href="CV_Daniel_Cantor_2026.pdf" download class="c-link">
+          <span data-i18n="contact-cv">Download CV</span>
+          <span class="c-arr c-arr--abajo" aria-hidden="true">&darr;</span>
+        </a>
+      </div>
       <div class="contact-body">
-        <div class="g-up">
-          <p class="contact-desc" data-i18n="contact-desc">Open to remote digital marketing, growth, or operations roles. No sponsorship required &mdash; EAD holder based in Florida.</p>
-          <div class="contact-links">
-            <a href="mailto:emprender2691@gmail.com" class="c-link vidrio-claro">
-              <span>emprender2691@gmail.com</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="https://linkedin.com/in/decsmarketing" target="_blank" class="c-link vidrio-claro">
-              <span>linkedin.com/in/decsmarketing</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="https://cg-audit.onrender.com" target="_blank" class="c-link vidrio-claro">
-              <span>C&amp;G Audit &mdash; Live Project</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="tel:+16892886540" class="c-link vidrio-claro">
-              <span>+1 (689) 288-6540</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="https://www.instagram.com/soydandandan/" target="_blank" rel="noopener" class="c-link vidrio-claro">
-              <span>Instagram @soydandandan</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="https://www.tiktok.com/@soydandandan6?lang=es-419" target="_blank" rel="noopener" class="c-link vidrio-claro">
-              <span>TikTok @soydandandan6</span>
-              <span class="c-arr">&#x2197;</span>
-            </a>
-            <a href="CV_Daniel_Cantor_2026.pdf" download class="c-link vidrio-claro">
-              <span data-i18n="contact-cv">Download CV</span>
-              <span class="c-arr c-arr--abajo" aria-hidden="true">&darr;</span>
-            </a>
+        <form class="contact-form g-up" id="contact-form" onsubmit="handleForm(event)">
+          <div class="cf-field">
+            <label class="cf-label" for="cf-name" data-i18n="cf-name">Your name</label>
+            <input class="cf-input" id="cf-name" name="name" type="text" placeholder="John Smith" required />
           </div>
-          <form class="contact-form vidrio-claro" id="contact-form" onsubmit="handleForm(event)">
-            <div class="cf-field">
-              <label class="cf-label" for="cf-name" data-i18n="cf-name">Your name</label>
-              <input class="cf-input" id="cf-name" name="name" type="text" placeholder="John Smith" required />
-            </div>
-            <div class="cf-field">
-              <label class="cf-label" for="cf-email" data-i18n="cf-email">Email</label>
-              <input class="cf-input" id="cf-email" name="email" type="email" placeholder="john@company.com" required />
-            </div>
-            <div class="cf-field">
-              <label class="cf-label" for="cf-msg" data-i18n="cf-msg">Message</label>
-              <textarea class="cf-textarea" id="cf-msg" name="message" placeholder="Tell me about your project..." required></textarea>
-            </div>
-            <button class="cf-btn" type="submit" data-i18n="cf-send">Send message →</button>
-            <p class="cf-success" id="cf-success" role="status" data-i18n="cf-ok">Message sent! I'll get back to you soon.</p>
-            <p class="cf-error" id="cf-error" role="alert" data-i18n="cf-err">Something went wrong and your message was not sent. Please try again or email me directly.</p>
-          </form>
-        </div>
-        <div class="info-block vidrio-claro g-up" style="animation-delay:.15s">
+          <div class="cf-field">
+            <label class="cf-label" for="cf-email" data-i18n="cf-email">Email</label>
+            <input class="cf-input" id="cf-email" name="email" type="email" placeholder="john@company.com" required />
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-msg" data-i18n="cf-msg">Message</label>
+            <textarea class="cf-textarea" id="cf-msg" name="message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button class="cf-btn" type="submit" data-i18n="cf-send">Send message →</button>
+          <p class="cf-success" id="cf-success" role="status" data-i18n="cf-ok">Message sent! I'll get back to you soon.</p>
+          <p class="cf-error" id="cf-error" role="alert" data-i18n="cf-err">Something went wrong and your message was not sent. Please try again or email me directly.</p>
+        </form>
+        <div class="info-block g-up">
           <div class="info-r"><span class="info-l" data-i18n="info-location-lbl">Location</span><span>Kissimmee, FL, USA</span></div>
           <div class="info-r"><span class="info-l" data-i18n="info-phone-lbl">Phone</span><a href="tel:+16892886540" style="color:inherit;text-decoration:none">+1 (689) 288-6540</a></div>
           <div class="info-r"><span class="info-l" data-i18n="info-status-lbl">Status</span><span>EAD Holder &mdash; No Sponsorship Required</span></div>

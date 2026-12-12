@@ -25,8 +25,8 @@
   // La variable se anima en el h2 (no en el <em>) porque setLang() reemplaza el innerHTML del h2.
   gsap.utils.toArray('.sec h2').forEach(titulo => {
     if (!titulo.querySelector('em')) return;
-    gsap.fromTo(titulo, { '--titulo-wght': 250 }, {
-      '--titulo-wght': 650,
+    gsap.fromTo(titulo, { '--titulo-wght': 300 }, {
+      '--titulo-wght': 500,
       ease: 'none',
       scrollTrigger: { trigger: titulo, start: 'top 90%', end: 'top 40%', scrub: 0.6 }
     });

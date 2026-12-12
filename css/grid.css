@@ -30,33 +30,25 @@
     radial-gradient(ellipse 45% 35% at 12% 18%, rgba(63, 208, 201, 0.16), transparent 70%),
     radial-gradient(ellipse 40% 35% at 88% 78%, rgba(255, 179, 138, 0.14), transparent 70%);
 }
-#trabajos .sec-label { color: var(--c-turquesa); margin-bottom: 2.5rem; }
 #trabajos :focus-visible { outline-color: var(--c-turquesa); }
 
+/* Cabecera (Paquete A): titular Fraunces a escala de sección a la izquierda, intro a la derecha abajo. */
 .trab-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-.trab-title {
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.trab-title em {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-style: italic;
-  color: var(--c-turquesa);
+  gap: 2rem 4rem;
+  margin-bottom: clamp(3rem, 8vh, 5rem);
 }
 .trab-intro {
   max-width: 34ch;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--c-crema-suave);
+  padding-bottom: .6rem;
+}
+@media (max-width: 760px) {
+  .trab-header { flex-direction: column; align-items: flex-start; }
 }
 
 /* ── Filtros ── */

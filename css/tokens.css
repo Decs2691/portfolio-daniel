@@ -43,4 +43,17 @@
   --vidrio-claro-borde-fuerte: rgba(20, 20, 20, 0.2);
   --vidrio-claro-sombra: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 20px 44px -26px rgba(20, 20, 20, 0.38), 0 2px 8px rgba(20, 20, 20, 0.05);
   --linea-suave: rgba(20, 20, 20, 0.1);
+
+  /* Paquete A (estilo editorial): color plano por sección, escala extrema y movimiento lento.
+     --c-crema-calida = crema con un 8 % de durazno (About). Sin hex nuevos: se deriva de los tokens.
+     Contraste AA medido sobre los pares reales (ver .superpowers/sdd/paquete-a-report.md). */
+  --c-crema-calida: color-mix(in srgb, var(--c-crema) 92%, var(--c-durazno));
+  --linea-clara: rgba(20, 20, 20, 0.16);
+  --linea-oscura: rgba(237, 233, 227, 0.18);
+  --dur-s: .4s; --dur-m: .8s; --dur-l: 1.2s;
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --t-micro: clamp(.62rem, .55rem + .2vw, .72rem);
+  --t-titulo: clamp(3.75rem, 1rem + 9vw, 11rem);
+  --track-micro: .16em;
 }

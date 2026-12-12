@@ -276,3 +276,5 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .mq-track{animation:none}
   .js .reveal{opacity:1;transform:none}
 }
+
+.aerial{margin:0 auto 2rem;max-width:1200px;padding:0 1rem}.aerial img{display:block;width:100%;height:auto;border-radius:6px}.aerial figcaption{font-size:.8rem;opacity:.7;margin-top:.5rem}

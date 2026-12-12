@@ -8,7 +8,7 @@
 <meta name="description" content="Verana Pools designs, builds and maintains custom swimming pools across Orlando and Central Florida. Free design consult. Demo website with fictional data.">
 <meta name="theme-color" content="#f8f4ea">
 <link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="chat.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -58,48 +58,7 @@
       </div>
     </div>
 
-    <div class="hero-art reveal" style="--d:.2s">
-      <svg viewBox="0 0 560 640" role="img" aria-label="Illustration of a pool seen from above with sunlight rippling on the water, two lounge chairs and a palm shadow">
-        <defs>
-          <linearGradient id="deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e8d2"/><stop offset="1" stop-color="#e3d1ad"/></linearGradient>
-          <linearGradient id="wat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0ea"/><stop offset=".5" stop-color="#17b9c9"/><stop offset="1" stop-color="#0a7f93"/></linearGradient>
-          <radialGradient id="deep" cx=".45" cy=".5" r=".6"><stop offset="0" stop-color="#06596b" stop-opacity=".55"/><stop offset="1" stop-color="#06596b" stop-opacity="0"/></radialGradient>
-          <path id="pool" d="M130 140C130 70 270 62 340 104c80 48 130 30 142 126 10 96-84 106-104 188-22 90-130 140-216 80-86-60-44-136-54-208-8-60 12-86 22-140z"/>
-          <clipPath id="poolclip"><use href="#pool"/></clipPath>
-          <path id="wave" d="M0 20q40-20 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0"/>
-          <pattern id="tiles" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".8"/></pattern>
-        </defs>
-        <rect x="20" y="20" width="520" height="600" rx="64" fill="url(#deck)"/>
-        <g opacity=".5" stroke="#c9b48b" stroke-width="1.2"><path d="M20 120h520M20 220h520M20 320h520M20 420h520M20 520h520" /></g>
-        <use href="#pool" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/>
-        <use href="#pool" fill="#bff0f4" stroke="#bff0f4" stroke-width="14" stroke-linejoin="round"/>
-        <use href="#pool" fill="url(#wat)"/>
-        <use href="#pool" fill="url(#deep)"/>
-        <g clip-path="url(#poolclip)">
-          <rect x="100" y="60" width="420" height="540" fill="url(#tiles)"/>
-          <g fill="none" stroke="#fff" stroke-linecap="round">
-            <g class="caus1" opacity=".5" stroke-width="2.4">
-              <use href="#wave" x="-200" y="40"/><use href="#wave" x="-120" y="120"/><use href="#wave" x="-200" y="200"/><use href="#wave" x="-80" y="280"/><use href="#wave" x="-200" y="360"/><use href="#wave" x="-120" y="440"/><use href="#wave" x="-200" y="520"/>
-            </g>
-            <g class="caus2" opacity=".35" stroke-width="1.6">
-              <use href="#wave" x="-40" y="80"/><use href="#wave" x="-160" y="160"/><use href="#wave" x="-40" y="240"/><use href="#wave" x="-160" y="320"/><use href="#wave" x="-40" y="400"/><use href="#wave" x="-160" y="480"/>
-            </g>
-          </g>
-          <path d="M150 150c30-30 70-40 110-30" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
-          <g fill="#fff"><rect x="380" y="150" width="70" height="8" rx="4" opacity=".5"/><rect x="392" y="166" width="46" height="8" rx="4" opacity=".35"/></g>
-          <!-- steps -->
-          <g fill="#e6fafc" opacity=".92"><rect x="132" y="108" width="72" height="14" rx="3"/><rect x="132" y="126" width="56" height="14" rx="3"/><rect x="132" y="144" width="40" height="14" rx="3"/></g>
-        </g>
-        <!-- lounge chairs -->
-        <g transform="translate(60 470) rotate(-8)"><rect width="46" height="120" rx="12" fill="#fff"/><rect x="5" y="5" width="36" height="40" rx="8" fill="#d49a45"/><rect x="5" y="49" width="36" height="66" rx="8" fill="#f6efe0"/></g>
-        <g transform="translate(120 485) rotate(-8)"><rect width="46" height="120" rx="12" fill="#fff"/><rect x="5" y="5" width="36" height="40" rx="8" fill="#d49a45"/><rect x="5" y="49" width="36" height="66" rx="8" fill="#f6efe0"/></g>
-        <!-- umbrella -->
-        <g transform="translate(462 462)"><circle r="46" fill="#fff"/><circle r="46" fill="#17b9c9" opacity=".18"/><g stroke="#e3d1ad" stroke-width="2"><path d="M0-46V46M-46 0H46M-32-32L32 32M32-32L-32 32"/></g><circle r="5" fill="#06303a"/></g>
-        <!-- palm shadow -->
-        <g fill="#06303a" opacity=".13"><path d="M420 40c40 30 90 40 140 30-40 30-100 50-150 10z"/><path d="M420 40c10 50-10 100-50 140 40-30 60-80 56-140z"/><path d="M420 40C380 20 340 20 300 50c50-5 90 0 120-10z"/><path d="M420 40c40-20 80-20 120 10-40-10-80-8-120-10z"/></g>
-        <!-- planters -->
-        <g fill="#6aa38a"><circle cx="64" cy="70" r="26"/><circle cx="96" cy="94" r="18"/></g><g fill="#fff" opacity=".25"><circle cx="58" cy="62" r="9"/></g>
-      </svg>
+    <div class="hero-art reveal" style="--d:.2s"><img src="img/day.webp" width="1152" height="864" alt="Custom pool beside a coastal home (demo image)">
       <div class="chip a" aria-hidden="true"><b>82°F</b>Water temp. right now</div>
       <div class="chip b" aria-hidden="true"><b>pH 7.4</b>Balanced &amp; sparkling</div>
     </div>
@@ -178,40 +137,12 @@
     <div class="head reveal"><span class="eyebrow dark">Our work</span><h2>Drag to see a yard become a pool.</h2></div>
     <div class="ba-wrap">
       <div class="ba reveal" id="ba">
-        <svg class="scene before" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Before: a bare, patchy backyard with a fence and stakes marking the future pool">
-          <defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9dc"/><stop offset="1" stop-color="#efe9dc"/></linearGradient></defs>
-          <rect width="800" height="500" fill="url(#sk1)"/>
-          <path d="M0 300c120-20 240-10 360-20s300 0 440-10v230H0z" fill="#b9b08c"/>
-          <rect y="250" width="800" height="70" fill="#d6cfb9"/>
-          <g fill="#c4bba2"><rect x="20" y="206" width="26" height="110"/><rect x="80" y="206" width="26" height="110"/><rect x="140" y="206" width="26" height="110"/><rect x="200" y="206" width="26" height="110"/><rect x="260" y="206" width="26" height="110"/><rect x="320" y="206" width="26" height="110"/><rect x="380" y="206" width="26" height="110"/><rect x="440" y="206" width="26" height="110"/><rect x="500" y="206" width="26" height="110"/><rect x="560" y="206" width="26" height="110"/><rect x="620" y="206" width="26" height="110"/><rect x="680" y="206" width="26" height="110"/><rect x="740" y="206" width="26" height="110"/></g>
-          <path d="M0 360c200-40 400-10 800-30v170H0z" fill="#a39a74"/>
-          <g fill="#8f8a5c"><ellipse cx="130" cy="400" rx="60" ry="14"/><ellipse cx="600" cy="430" rx="80" ry="16"/><ellipse cx="380" cy="460" rx="50" ry="10"/></g>
-          <g stroke="#06303a" stroke-width="3" fill="none" stroke-dasharray="10 8" opacity=".55"><ellipse cx="410" cy="400" rx="210" ry="60"/></g>
-          <g stroke="#a56b1d" stroke-width="5"><path d="M190 400v-40M630 400v-40M410 345v-40M410 465v-40"/></g>
-          <g fill="#d49a45"><path d="M190 360h26l-6 8 6 8h-26zM630 360h26l-6 8 6 8h-26z"/></g>
-        </svg>
-        <svg class="scene after" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="After: the same backyard with a finished blue pool, stone deck, lounge chairs and a palm tree">
-          <defs>
-            <linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6e3"/><stop offset=".7" stop-color="#fbe6bd"/><stop offset="1" stop-color="#f7d4a0"/></linearGradient>
-            <linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ae7f0"/><stop offset="1" stop-color="#0f97a8"/></linearGradient>
-          </defs>
-          <rect width="800" height="500" fill="url(#sk2)"/>
-          <circle cx="640" cy="120" r="46" fill="#fff6dc" opacity=".9"/>
-          <rect y="250" width="800" height="70" fill="#f3e6cc"/>
-          <g fill="#fff"><rect x="20" y="206" width="26" height="110"/><rect x="80" y="206" width="26" height="110"/><rect x="140" y="206" width="26" height="110"/><rect x="200" y="206" width="26" height="110"/><rect x="260" y="206" width="26" height="110"/><rect x="320" y="206" width="26" height="110"/><rect x="380" y="206" width="26" height="110"/><rect x="440" y="206" width="26" height="110"/><rect x="500" y="206" width="26" height="110"/><rect x="560" y="206" width="26" height="110"/><rect x="620" y="206" width="26" height="110"/><rect x="680" y="206" width="26" height="110"/><rect x="740" y="206" width="26" height="110"/></g>
-          <path d="M0 330c200-20 400-10 800-20v190H0z" fill="#ead9b6"/>
-          <ellipse cx="410" cy="410" rx="250" ry="78" fill="#fff"/>
-          <ellipse cx="410" cy="410" rx="232" ry="64" fill="url(#pw)"/>
-          <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".6"><path d="M240 400q40-14 80 0t80 0 80 0 80 0" stroke-width="3"/><path d="M290 428q40-12 80 0t80 0 80 0" stroke-width="2"/><path d="M300 385q36-10 72 0t72 0" stroke-width="2"/></g>
-          <ellipse cx="330" cy="392" rx="60" ry="9" fill="#fff" opacity=".45"/>
-          <g transform="translate(110 380)"><rect width="70" height="22" rx="8" fill="#fff"/><rect x="4" y="-12" width="30" height="16" rx="6" fill="#d49a45"/><rect x="8" y="22" width="6" height="10" fill="#c9b48b"/><rect x="56" y="22" width="6" height="10" fill="#c9b48b"/></g>
-          <g transform="translate(640 392)"><rect width="70" height="22" rx="8" fill="#fff"/><rect x="36" y="-12" width="30" height="16" rx="6" fill="#d49a45"/><rect x="8" y="22" width="6" height="10" fill="#c9b48b"/><rect x="56" y="22" width="6" height="10" fill="#c9b48b"/></g>
-          <g><path d="M700 330c-6-70 4-130 24-190" stroke="#8a5a14" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#4f8a6a"><path d="M724 140c-50-30-100-14-130 20 46-16 90-12 130-20z"/><path d="M724 140c-20-48-70-60-110-40 50 0 86 18 110 40z"/><path d="M724 140c30-44 84-40 116-6-46-12-84-8-116 6z"/><path d="M724 140c10-50 50-76 90-66-40 14-70 36-90 66z"/></g></g>
-        </svg>
-        <span class="lbl l">Before</span><span class="lbl r">After</span>
+        <img class="scene before" src="img/day.webp" width="1152" height="864" alt="Finished pool in daylight (demo image)">
+        <img class="scene after" src="img/night.webp" width="1152" height="864" alt="The same pool at night with warm lights (demo image)">
+        <span class="lbl l">Day</span><span class="lbl r">Night</span>
         <div class="line"></div>
         <div class="knob"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: drag to compare the backyard before and after the pool build">
+        <input type="range" min="0" max="100" value="50" aria-label="Day and night slider: drag to compare the same pool by day and by night">
       </div>
       <div class="ba-copy reveal" style="--d:.12s">
         <h3>The Windermere Lagoon</h3>
@@ -349,9 +280,9 @@
       <div><h4>Company</h4><ul><li><a href="#process">Process</a></li><li><a href="#work">Our work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>(407) 555-0142</li><li>hello@example.com</li><li>Orlando, FL</li><li>Mon–Sat · 8am–6pm</li></ul></div>
     </div>
-    <div class="legal"><span>Demo: sitio de ejemplo con datos ficticios — hecho por Daniel Cantor / Demo website with fictional data.</span><span>© <span id="yr">2026</span> Verana Pools (fictional)</span></div>
+    <div class="legal"><span>Licensed &amp; insured · License No. CPC-0000000 (fictional)</span><span>Demo: sitio de ejemplo con datos ficticios — hecho por Daniel Cantor / Demo website with fictional data.</span><span>© <span id="yr">2026</span> Verana Pools (fictional)</span></div>
   </div>
 </footer>
 <script src="main.js" defer></script>
-</body>
+<script type="application/json" id="chat-cfg">{"title": "Verana assistant", "btn": "Ask Verana", "ac": "#17b9c9", "acInk": "#06303a", "ink": "#06303a", "intro": "Hi! I can answer quick questions about pool design, build time and weekly care. What would you like to know?", "cta": ["Book a free design consult →", "#contact"], "qa": [["Cost of a new pool?", "Most custom pools land between $65K and $140K depending on size, finish and features. You get a fixed, itemized quote after a free walkthrough (demo figures)."], ["How long does it take?", "Typically 10 to 14 weeks from signed agreement to first swim, including design and permits."], ["Weekly care plans?", "Weekly care starts around $129/mo with chemicals included and a photo report after every visit (demo pricing)."]]}</script><script src="chat.js" defer></script></body>
 </html>

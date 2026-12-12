@@ -5,6 +5,20 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daniel Cantor — Digital Marketing Strategist</title>
+  <script>
+    /* Intro (css/intro.css + js/intro.js): solo 1.ª visita de la sesión, sin reduced-motion y sin ancla. Salvaguarda de 5 s. */
+    (function (d) {
+      try {
+        if (sessionStorage.getItem('intro-vista') || location.hash.length > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      } catch (e) { return; }
+      d.classList.add('intro-activo');
+      setTimeout(function () {
+        if (!d.classList.contains('intro-activo') && !d.classList.contains('intro-saliendo')) return;
+        d.classList.remove('intro-activo', 'intro-saliendo', 'intro-animando'); d.classList.add('intro-hecha');
+        document.dispatchEvent(new Event('intro-fin'));
+      }, 5000);
+    })(document.documentElement);
+  </script>
   <meta name="description" content="Daniel Cantor — Digital Marketing Strategist con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos." />
   <meta property="og:title" content="Daniel Cantor — Digital Marketing Strategist" />
   <meta property="og:description" content="6+ años generando crecimiento medible con Meta Ads, Google Ads, SEO, CRM y automatización con IA. Disponible para roles remotos." />
@@ -43,7 +57,9 @@
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/secciones.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/intro.css" />
   <link rel="stylesheet" href="css/movimiento.css" />
+  <script defer src="js/intro.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="js/i18n.js"></script>
@@ -52,6 +68,13 @@
   <script defer src="js/hero-3d.js"></script>
 </head>
 <body>
+
+  <!-- Intro (cortina decorativa; oculta salvo con .intro-activo en <html>) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-fondo"></div>
+    <div class="intro-contador"><div class="intro-cifras"><span class="intro-dig">0</span><span class="intro-dig">0</span><span class="intro-dig">0</span></div></div>
+    <div class="intro-nombre"><span class="intro-linea intro-linea--1"></span><span class="intro-linea intro-linea--2"></span></div>
+  </div>
 
   <!-- Cursor -->
   <div id="cur-dot"></div>

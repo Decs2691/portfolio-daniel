@@ -1,14 +1,17 @@
 /* ─── HERO ───
    Fondo negro, texto crema. La entrada es CSS puro (no espera a GSAP ni al 3D) y solo anima
    transform/opacity. El nombre usa clip por línea y empieza ya parcialmente visible
-   (translateY 60 %) para que el navegador pinte el texto desde el primer cuadro. */
+   (translateY 60 %) para que el navegador pinte el texto desde el primer cuadro.
+   Escala (ajuste del hito 1, referencia matvoyce.tv): el nombre ocupa casi todo el ancho,
+   justo debajo de la nav; la línea de IA, la descripción y los botones van abajo.
+   Si hay intro (css/intro.css), el nombre de la intro queda en la misma posición y tamaño. */
 #hero {
+  --hero-pad-x: 2.5rem;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 2.5rem 5rem;
+  padding: 5.25rem var(--hero-pad-x) 3rem;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -64,35 +67,51 @@
 #hero.hero--3d .hero-3d { opacity: 1; }
 #hero.hero--3d .hero-fondo { opacity: 0.5; }
 
-.hero-inner { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; }
+.hero-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  container-type: inline-size;
+}
 .hero-tag {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--c-crema-suave);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.9rem;
   animation: heroAparecer .7s .1s both ease-out;
 }
+/* Tamaño del nombre: en mayúsculas con opsz 144, "DANIEL" a peso 800 mide 3.47 em y
+   "CANTOR" itálica a peso 300 mide 3.22 em (medido en las fuentes del repo, sin kerning).
+   - Ancho: 100cqi / 3.6 → la fila más ancha ocupa ~96 % del ancho útil del Hero.
+   - Alto: (100svh - 21rem) / 1.6 → dos líneas de 0.8 em más nav, línea de IA, descripción
+     y botones caben en una pantalla de escritorio.
+   La primera declaración es el respaldo para navegadores sin unidades de contenedor. */
 .hero-name {
   font-family: var(--f-display);
-  font-optical-sizing: auto;
-  font-size: clamp(4.5rem, 13vw, 14rem);
-  line-height: 0.9;
+  text-transform: uppercase;
+  text-align: center;
+  font-kerning: none;
+  line-height: 0.8;
   letter-spacing: -0.035em;
-  margin-bottom: 2rem;
+  font-size: clamp(3.5rem, min(calc((100vw - 2 * var(--hero-pad-x)) / 3.6), calc((100vh - 21rem) / 1.6)), 44rem);
+  font-size: clamp(3.5rem, min(calc(100cqi / 3.6), calc((100svh - 21rem) / 1.6)), 44rem);
+  margin-bottom: 1.5rem;
 }
 .hero-linea { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero-name .row-1 {
   display: block;
   font-weight: 800;
-  font-variation-settings: 'wght' var(--hero-wght-1, 800);
+  font-variation-settings: 'wght' var(--hero-wght-1, 800), 'opsz' 144;
   animation: heroSubir 1.1s .15s both cubic-bezier(.16,1,.3,1);
 }
 .hero-name .row-2 {
   display: block;
   font-style: italic;
   font-weight: 300;
-  font-variation-settings: 'wght' var(--hero-wght-2, 300);
+  font-variation-settings: 'wght' var(--hero-wght-2, 300), 'opsz' 144;
   animation: heroSubir 1.1s .3s both cubic-bezier(.16,1,.3,1);
 }
 @keyframes heroSubir {
@@ -110,26 +129,33 @@
   font-weight: 300;
   line-height: 1.5;
   max-width: 34ch;
-  margin-bottom: 2.75rem;
+  margin-top: auto;
+  margin-bottom: 1.25rem;
   animation: heroAparecer .8s .5s both ease-out;
 }
 .hero-ai .neon { color: var(--c-turquesa); text-shadow: var(--neon-turquesa); font-weight: 500; }
 
+/* Fila inferior: deja a la izquierda el hueco de .hero-bio-float (absoluta, 220 px) y a la
+   derecha el del indicador de scroll, así no se solapan en ningún ancho de escritorio. */
 .hero-bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding-left: calc(220px + 2.5rem);
+  padding-right: 2rem;
   animation: heroAparecer .9s .65s both ease-out;
 }
 .hero-desc {
-  max-width: 360px;
+  flex: 0 1 440px;
+  max-width: 440px;
   font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.8;
   color: var(--c-crema-suave);
 }
-.hero-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.hero-actions { display: flex; gap: 0.75rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 
 /* Botones (versión clara; las variantes del Hero oscuro van abajo) */
 .pill-btn {
@@ -158,7 +184,7 @@
 /* Scroll indicator */
 .scroll-indicator {
   position: absolute;
-  right: 2.5rem; bottom: 5rem;
+  right: var(--hero-pad-x); bottom: 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -194,8 +220,8 @@
 /* Floating bio snippet */
 .hero-bio-float {
   position: absolute;
-  left: 2.5rem;
-  bottom: 5rem;
+  left: var(--hero-pad-x);
+  bottom: 3rem;
   font-size: 0.72rem;
   color: var(--c-crema-suave);
   line-height: 1.6;

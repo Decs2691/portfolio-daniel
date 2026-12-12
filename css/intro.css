@@ -1,0 +1,139 @@
+/* ─── INTRO (cortina de la primera visita) ───
+   Estados en <html> (los pone el script inline del <head> y js/intro.js):
+   - .intro-activo   overlay visible, scroll bloqueado, entrada del Hero en espera.
+   - .intro-saliendo la cortina sube (~0.5 s); el nombre del overlay sigue encima del real.
+   - .intro-hecha    la intro terminó: nav, línea de IA, descripción, botones, bio,
+                     indicador de scroll y 3D entran escalonados (~0.1 s).
+   - .intro-animando will-change solo mientras dura la intro.
+   Sin esas clases (sin JS, reduced-motion, visita repetida o ancla) el overlay no existe
+   y el Hero se comporta como siempre. Solo transform y opacity. */
+.intro { display: none; }
+.intro-activo .intro,
+.intro-saliendo .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--c-crema);
+}
+.intro-saliendo .intro { pointer-events: none; }
+
+html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
+
+.intro-fondo {
+  position: absolute;
+  inset: 0;
+  background: var(--c-negro);
+}
+
+/* Contador: Fraunces itálica, turquesa, cifras en celdas fijas (la fuente no trae tnum)
+   para que el ancho no cambie al contar; scaleX lo condensa. */
+.intro-contador {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: 'wght' 500, 'opsz' 144;
+  font-size: clamp(6rem, min(30vw, 62vh), 44rem);
+  line-height: 1;
+  color: var(--c-turquesa);
+  font-variant-numeric: tabular-nums;
+}
+.intro-cifras { display: flex; transform: scaleX(0.86); }
+.intro-dig { display: inline-block; width: 0.64em; text-align: center; }
+
+/* Nombre: mismas reglas tipográficas que .hero-name; js/intro.js copia el tamaño real
+   y la posición de .row-1 / .row-2 para que el relevo no salte. */
+.intro-nombre {
+  position: absolute;
+  inset: 0;
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  font-kerning: none;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  font-size: clamp(3.5rem, min(calc((100vw - 5rem) / 3.6), calc((100vh - 21rem) / 1.6)), 44rem);
+}
+.intro-linea {
+  position: absolute;
+  left: 0; right: 0; top: 18vh;
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+}
+.intro-linea--1 { font-weight: 800; font-variation-settings: 'wght' 800, 'opsz' 144; }
+.intro-linea--2 { top: calc(18vh + 0.8em); font-style: italic; font-weight: 300; font-variation-settings: 'wght' 300, 'opsz' 144; }
+.intro-letra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%);
+}
+
+/* Al llegar a 100: el contador sube y se desvanece; las letras suben desde su máscara */
+.intro--nombre .intro-contador {
+  opacity: 0;
+  transform: translateY(-14%);
+  transition: opacity .35s ease-out, transform .45s cubic-bezier(.7,0,.84,0);
+}
+.intro--nombre .intro-letra {
+  opacity: 1;
+  transform: none;
+  transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s ease-out;
+  transition-delay: calc(60ms + var(--i, 0) * 35ms);
+}
+
+/* Salida: la cortina sube; el nombre del overlay no se mueve (queda sobre el real) */
+.intro-saliendo .intro-fondo {
+  transform: translateY(-100%);
+  transition: transform .5s cubic-bezier(.7,0,.2,1);
+}
+
+/* will-change solo durante la intro */
+.intro-animando .intro-fondo,
+.intro-animando .intro-contador,
+.intro-animando .intro-letra { will-change: transform, opacity; }
+
+/* ── Hero durante y después de la intro ──
+   Durante: la entrada CSS del Hero espera (animation: none, queda tapada por la cortina).
+   Después: el nombre ya está en su sitio (no vuelve a subir) y el resto entra escalonado.
+   Se usan keyframes con otro nombre para que la animación arranque de nuevo. */
+.intro-activo .hero-name .row-1, .intro-activo .hero-name .row-2,
+.intro-hecha .hero-name .row-1, .intro-hecha .hero-name .row-2 { animation: none; }
+
+.intro-activo nav,
+.intro-activo .hero-tag, .intro-activo .hero-ai, .intro-activo .hero-bottom,
+.intro-activo .hero-desc, .intro-activo .hero-actions,
+.intro-activo .hero-bio-float, .intro-activo .scroll-indicator { animation: none; opacity: 0; }
+
+.intro-hecha nav             { animation: introBajar .6s 0s both ease-out; }
+.intro-hecha .hero-tag       { animation: introSubir .6s .05s both ease-out; }
+.intro-hecha .hero-ai        { animation: introSubir .7s .1s both ease-out; }
+.intro-hecha .hero-bottom    { animation: none; }
+.intro-hecha .hero-desc      { animation: introSubir .7s .2s both ease-out; }
+.intro-hecha .hero-actions   { animation: introSubir .7s .3s both ease-out; }
+.intro-hecha .hero-bio-float { animation: introSubir .7s .4s both ease-out; }
+.intro-hecha .scroll-indicator { animation: introSubir .7s .5s both ease-out; }
+.intro-hecha .hero-3d        { transition-delay: .6s; }
+
+@keyframes introSubir {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes introBajar {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Movimiento reducido: nunca hay intro (el script del <head> tampoco la activa) */
+@media (prefers-reduced-motion: reduce) {
+  .intro-activo .intro, .intro-saliendo .intro { display: none; }
+  html.intro-activo { overflow: visible; }
+}

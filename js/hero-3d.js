@@ -4,7 +4,8 @@
    - No se carga con prefers-reduced-motion, en equipos lentos (<= 4 núcleos, <= 4 GB, saveData)
      ni en pantallas de celular (< 768 px). En esos casos queda el fondo 2D de css/hero.css.
    - Se pausa cuando el Hero sale de pantalla o la pestaña está oculta.
-   - Si falla la descarga, no pasa nada: queda el fondo 2D. */
+   - Si falla la descarga, no pasa nada: queda el fondo 2D.
+   - No arranca mientras la intro (js/intro.js) está en pantalla. */
 (function () {
   const hero = document.getElementById('hero');
   const canvas = document.getElementById('hero-3d');
@@ -26,8 +27,18 @@
   function arrancar() {
     import(THREE_URL).then(montar).catch(function () { /* sin 3D: queda el fondo 2D */ });
   }
-  if (document.readyState === 'complete') cuandoInactivo(arrancar);
-  else window.addEventListener('load', function () { cuandoInactivo(arrancar); }, { once: true });
+  // Si la intro está en pantalla, la escena espera a que termine (evento 'intro-fin' de
+  // js/intro.js o de la salvaguarda del <head>; tope de 6 s) para no competir con ella.
+  function trasIntro(fn) {
+    if (!document.documentElement.classList.contains('intro-activo')) { fn(); return; }
+    let hecho = false;
+    const ir = function () { if (!hecho) { hecho = true; fn(); } };
+    document.addEventListener('intro-fin', ir, { once: true });
+    setTimeout(ir, 6000);
+  }
+  function preparar() { cuandoInactivo(function () { trasIntro(arrancar); }); }
+  if (document.readyState === 'complete') preparar();
+  else window.addEventListener('load', preparar, { once: true });
 
   function montar(THREE) {
     const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: 'low-power' });

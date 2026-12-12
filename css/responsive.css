@@ -3,9 +3,11 @@
   nav { padding: 1rem 1.5rem; }
   .nav-loc { display: none; }
   .sec { padding: 6rem 1.5rem; }
-  #hero { padding: 0 1.5rem 5rem; }
+  #hero { --hero-pad-x: 1.5rem; padding-top: 4.75rem; }
   .hero-bio-float { display: none; }
-  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; padding-left: 0; padding-right: 0; }
+  .hero-desc { flex: none; }
+  .hero-actions { justify-content: flex-start; }
   .circles-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .pc-1,.pc-2,.pc-3,.pc-4,.pc-5,.pc-6 { grid-column: auto; margin-top: 0; }
   .about-grid { grid-template-columns: 1fr; }

@@ -73,12 +73,7 @@ if (punteroFino) {
   io.observe(hero);
 })();
 
-/* ── Hero entrance ── */
-const tl = gsap.timeline({ delay: 0.3 });
-tl.to('.hero-tag', { opacity: 1, duration: 0.7, ease: 'power3.out' })
-  .from('.row-1', { yPercent: 105, duration: 1.1, ease: 'power4.out' }, '-=0.3')
-  .from('.row-2', { yPercent: 105, duration: 1.1, ease: 'power4.out' }, '-=0.85')
-  .to('.hero-bottom, .hero-bio-float, .scroll-indicator', { opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.4');
+/* ── Hero entrance: ahora es CSS puro en css/hero.css (no espera a GSAP) ── */
 
 /* ── Scroll reveals ── */
 if (prefiereMenosMovimiento) {

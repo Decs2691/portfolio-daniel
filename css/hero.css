@@ -1,52 +1,137 @@
-/* ─── HERO ─── */
+/* ─── HERO ───
+   Fondo negro, texto crema. La entrada es CSS puro (no espera a GSAP ni al 3D) y solo anima
+   transform/opacity. El nombre usa clip por línea y empieza ya parcialmente visible
+   (translateY 60 %) para que el navegador pinte el texto desde el primer cuadro. */
 #hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 0 2.5rem 5rem;
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-negro);
+  color: var(--c-crema);
 }
-.hero-inner { max-width: 1280px; margin: 0 auto; width: 100%; }
+
+/* Fondo 2D (es el fallback del 3D): dos resplandores de marca que solo se mueven con transform */
+.hero-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.hero-glow--t {
+  width: min(62vw, 820px); height: min(62vw, 820px);
+  top: -18%; right: -12%;
+  background: radial-gradient(circle, rgba(63,208,201,0.36) 0%, transparent 68%);
+  animation: heroGlowT 22s ease-in-out infinite;
+}
+.hero-glow--d {
+  width: min(54vw, 700px); height: min(54vw, 700px);
+  bottom: -24%; left: -10%;
+  background: radial-gradient(circle, rgba(255,179,138,0.30) 0%, transparent 68%);
+  animation: heroGlowD 26s ease-in-out infinite;
+}
+@keyframes heroGlowT {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50%     { transform: translate3d(-8vw,6vh,0) scale(1.12); }
+}
+@keyframes heroGlowD {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50%     { transform: translate3d(9vw,-5vh,0) scale(0.92); }
+}
+
+/* Lienzo de la escena 3D opcional (js/hero-3d.js añade .hero--3d cuando la escena arranca) */
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#hero.hero--3d .hero-3d { opacity: 1; }
+#hero.hero--3d .hero-fondo { opacity: 0.5; }
+
+.hero-inner { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; }
 .hero-tag {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-gris);
+  color: var(--c-crema-suave);
   margin-bottom: 1.5rem;
+  animation: heroAparecer .7s .1s both ease-out;
 }
 .hero-name {
-  font-size: clamp(5rem, 13vw, 14rem);
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  margin-bottom: 3rem;
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  font-size: clamp(4.5rem, 13vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin-bottom: 2rem;
 }
+.hero-linea { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero-name .row-1 {
-  font-family: var(--f-texto);
-  font-weight: 800;
   display: block;
+  font-weight: 800;
+  font-variation-settings: 'wght' var(--hero-wght-1, 800);
+  animation: heroSubir 1.1s .15s both cubic-bezier(.16,1,.3,1);
 }
 .hero-name .row-2 {
-  font-family: var(--f-display);
-  font-style: italic;
-  font-weight: 400;
   display: block;
-  color: var(--c-tinta-2);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: 'wght' var(--hero-wght-2, 300);
+  animation: heroSubir 1.1s .3s both cubic-bezier(.16,1,.3,1);
 }
+@keyframes heroSubir {
+  from { transform: translateY(60%); }
+  to   { transform: translateY(0); }
+}
+@keyframes heroAparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Línea de IA y automatización: la palabra clave lleva el neón turquesa */
+.hero-ai {
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.5;
+  max-width: 34ch;
+  margin-bottom: 2.75rem;
+  animation: heroAparecer .8s .5s both ease-out;
+}
+.hero-ai .neon { color: var(--c-turquesa); text-shadow: var(--neon-turquesa); font-weight: 500; }
+
 .hero-bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 2rem;
+  animation: heroAparecer .9s .65s both ease-out;
 }
 .hero-desc {
   max-width: 360px;
   font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.8;
-  color: var(--c-gris);
+  color: var(--c-crema-suave);
 }
-.hero-actions { display: flex; gap: 0.75rem; align-items: center; }
+.hero-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
+/* Botones (versión clara; las variantes del Hero oscuro van abajo) */
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -57,14 +142,18 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: all .4s cubic-bezier(.43,.195,.02,1);
+  transition: transform .4s var(--ease-suave);
 }
+.pill-btn:hover { transform: translateY(-3px); }
 .pill-dark { background: var(--c-negro); color: var(--c-crema); }
-.pill-dark:hover { background: var(--c-tinta-2); transform: translateY(-3px); }
 .pill-light { border: 1px solid rgba(20,20,20,0.2); color: var(--c-negro); }
-.pill-light:hover { background: rgba(20,20,20,0.06); transform: translateY(-3px); }
 .pill-ghost { border: 1px solid rgba(20,20,20,0.12); color: var(--c-gris); }
-.pill-ghost:hover { border-color: rgba(20,20,20,0.3); color: var(--c-negro); transform: translateY(-3px); }
+#hero .pill-dark { background: var(--c-durazno); color: var(--c-negro); }
+#hero .pill-dark:hover { box-shadow: var(--neon-durazno); }
+#hero .pill-light { border-color: rgba(237,233,227,0.35); color: var(--c-crema); }
+#hero .pill-light:hover { border-color: var(--c-turquesa); }
+#hero .pill-ghost { border-color: rgba(237,233,227,0.18); color: var(--c-crema-suave); }
+#hero .pill-ghost:hover { color: var(--c-crema); }
 
 /* Scroll indicator */
 .scroll-indicator {
@@ -74,30 +163,32 @@
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
+  animation: heroAparecer .9s .8s both ease-out;
 }
 .scroll-word {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--c-gris);
+  color: var(--c-crema-suave);
   writing-mode: vertical-rl;
 }
 .scroll-bar {
   width: 1px; height: 55px;
-  background: var(--c-gris-linea);
+  background: rgba(237,233,227,0.25);
   overflow: hidden;
   position: relative;
 }
 .scroll-bar::after {
   content: '';
-  position: absolute; top: -100%; left: 0;
+  position: absolute; top: 0; left: 0;
   width: 100%; height: 100%;
-  background: var(--c-tinta-2);
+  background: var(--c-turquesa);
+  transform: translateY(-100%);
   animation: scrollBar 2s ease-in-out infinite;
 }
 @keyframes scrollBar {
-  0%   { top: -100%; }
-  100% { top: 200%; }
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
 
 /* Floating bio snippet */
@@ -106,8 +197,17 @@
   left: 2.5rem;
   bottom: 5rem;
   font-size: 0.72rem;
-  color: var(--c-gris);
+  color: var(--c-crema-suave);
   line-height: 1.6;
   max-width: 220px;
   letter-spacing: 0.01em;
+  animation: heroAparecer .9s .8s both ease-out;
+}
+
+/* Movimiento reducido: sin entradas ni resplandores animados; todo aparece ya en su sitio */
+@media (prefers-reduced-motion: reduce) {
+  .hero-tag, .hero-name .row-1, .hero-name .row-2, .hero-ai, .hero-bottom,
+  .scroll-indicator, .hero-bio-float, .hero-glow, .scroll-bar::after { animation: none; }
+  .pill-btn, .hero-fondo, .hero-3d { transition: none; }
+  .pill-btn:hover { transform: none; }
 }

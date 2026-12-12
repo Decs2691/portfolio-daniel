@@ -12,11 +12,11 @@
   body { cursor: auto; } a, button { cursor: auto; }
   .scroll-indicator { display: none; }
 }
-/* Nombre del Hero en móvil: "Daniel" ≈ 70 % del ancho de pantalla (100cqi / 3.24, ver css/hero.css) */
+/* Nombre del Hero en móvil: "Daniel" ≈ 58 % del ancho de pantalla (100cqi / 3.95, ver css/hero.css) */
 @media (max-width: 600px) {
   .hero-name {
-    font-size: clamp(3.5rem, min(calc((100vw - 2 * var(--hero-pad-x)) / 3.24), calc((100vh - 21rem) / 1.8)), 44rem);
-    font-size: clamp(3.5rem, min(calc(100cqi / 3.24), calc((100svh - 21rem) / 1.8)), 44rem);
+    font-size: clamp(3.5rem, min(calc((100vw - 2 * var(--hero-pad-x)) / 3.95), calc((100vh - 21rem) / 1.8)), 44rem);
+    font-size: clamp(3.5rem, min(calc(100cqi / 3.95), calc((100svh - 21rem) / 1.8)), 44rem);
   }
 }
 /* Hito 6: la nav de dos filas (css/base.css, <= 520 px) es más alta; el Hero baja su relleno superior */

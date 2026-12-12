@@ -2,7 +2,7 @@
    Fondo negro, texto crema. La entrada es CSS puro (no espera a GSAP ni al 3D) y solo anima
    transform/opacity. El nombre usa clip por línea y empieza ya parcialmente visible
    (translateY 60 %) para que el navegador pinte el texto desde el primer cuadro.
-   Escala: el nombre ocupa ~55 % del ancho, centrado en el espacio libre entre la etiqueta y
+   Escala: el nombre ocupa ~43 % del ancho, centrado en el espacio libre entre la etiqueta y
    la línea de IA; la línea de IA, la descripción y los botones van abajo.
    Si hay intro (css/intro.css), el nombre de la intro queda en la misma posición y tamaño. */
 #hero {
@@ -85,13 +85,14 @@
   margin-bottom: 0.9rem;
   animation: heroAparecer .7s .1s both ease-out;
 }
-/* Tamaño del nombre (ajuste: ~55 % del ancho en escritorio, ~70 % en móvil vía responsive.css).
+/* Tamaño del nombre (ajuste: ~43 % del ancho en escritorio, ~58 % en móvil vía responsive.css).
    Tipografía como antes de la intro (729258b): "Daniel" romana y "Cantor" itálica, sin mayúsculas,
    line-height .9, optical sizing automático y el peso animado de js/tipografia.js.
    Medido en las fuentes del repo (opsz 144, letter-spacing −0.035 em, sin kerning):
    "Daniel" peso 800 = 2.59 em (la línea más ancha al cargar); "Cantor" itálica peso 300 = 2.24 em
    (con el scroll llega a 2.79 em a peso 800, pero el bloque baja a escala 0.94).
-   - Ancho: 100cqi / 4.45 → "Daniel" ocupa ~58 % del ancho útil (≈ 790 px a 1440×900).
+   - Ancho: 100cqi / 5.65 → "Daniel" (2.587 em) ocupa ~46 % del ancho útil (≈ 620 px a 1440×900:
+     1360 / 5.65 = 240.7 px de fuente × 2.587 = 623 px, 43 % del viewport).
    - Alto: (100svh - 21rem) / 1.8 → dos líneas de 0.9 em más nav, línea de IA, descripción
      y botones caben en pantallas bajas.
    font-kerning: none para que el nombre real y las letras sueltas del overlay midan igual.
@@ -103,8 +104,8 @@
   font-kerning: none;
   line-height: 0.9;
   letter-spacing: -0.035em;
-  font-size: clamp(3.5rem, min(calc((100vw - 2 * var(--hero-pad-x)) / 4.45), calc((100vh - 21rem) / 1.8)), 44rem);
-  font-size: clamp(3.5rem, min(calc(100cqi / 4.45), calc((100svh - 21rem) / 1.8)), 44rem);
+  font-size: clamp(3.5rem, min(calc((100vw - 2 * var(--hero-pad-x)) / 5.65), calc((100vh - 21rem) / 1.8)), 44rem);
+  font-size: clamp(3.5rem, min(calc(100cqi / 5.65), calc((100svh - 21rem) / 1.8)), 44rem);
   margin: auto 0;
 }
 .hero-linea { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }

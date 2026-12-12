@@ -30,7 +30,7 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
 
 /* Contador: Fraunces itálica, turquesa, cifras en celdas fijas (la fuente no trae tnum)
    para que el ancho no cambie al contar; scaleX lo condensa. Tamaño ~20vw, proporcionado
-   al nombre (~55 % del ancho). */
+   al nombre (~43 % del ancho). */
 .intro-contador {
   position: absolute;
   inset: 0;
@@ -60,7 +60,7 @@ html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
   font-kerning: none;
   line-height: 0.9;
   letter-spacing: -0.035em;
-  font-size: clamp(3.5rem, min(calc((100vw - 5rem) / 4.45), calc((100vh - 21rem) / 1.8)), 44rem);
+  font-size: clamp(3.5rem, min(calc((100vw - 5rem) / 5.65), calc((100vh - 21rem) / 1.8)), 44rem);
 }
 .intro-linea {
   position: absolute;

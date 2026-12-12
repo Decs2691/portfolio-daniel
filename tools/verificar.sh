@@ -46,5 +46,15 @@ for f in index.html css/*.css js/*.js fonts/*.woff2; do
 done
 if [ "$peso_mal" -eq 1 ]; then echo "FALLO: hay archivos demasiado pesados"; fallos=$((fallos+1)); else echo "OK: pesos dentro del limite"; fi
 
+echo "== 6. Grid de trabajos: 12 items, ids unicos, textos ES/EN, claves i18n, imagenes de ejemplo =="
+if command -v node >/dev/null 2>&1; then
+  node tools/check_trabajos.js || fallos=$((fallos+1))
+else
+  echo "FALLO: hace falta node para revisar js/trabajos-datos.js"; fallos=$((fallos+1))
+fi
+for f in js/*.js; do
+  if ! node --check "$f" >/dev/null 2>&1; then echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); fi
+done
+
 echo "== Resultado: $fallos bloque(s) con fallos =="
 exit "$fallos"

@@ -2,12 +2,13 @@
   'use strict';
   var d=document, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(id){return d.getElementById(id)};
+  var T=function(s){return window.__t?window.__t(s):s};
 
   /* mobile menu */
   var btn=$('menu'), nav=$('nav');
   function setMenu(open){
     btn.setAttribute('aria-expanded',open);
-    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    btn.setAttribute('aria-label',T(open?'Close menu':'Open menu'));
     nav.classList.toggle('open',open);
   }
   btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
@@ -40,8 +41,8 @@
     var i=ratio<.5?0:ratio<.8?1:ratio<1.05?2:3;
     var deg=-90+Math.min(ratio,1.3)/1.3*180;
     needle.style.transform='rotate('+deg.toFixed(1)+'deg)';
-    out.textContent=a+(a===1?' yr':' yrs');
-    vT.textContent=verdicts[i][0];vX.textContent=verdicts[i][1];
+    out.textContent=T(a+(a===1?' yr':' yrs'));
+    vT.textContent=T(verdicts[i][0]);vX.textContent=T(verdicts[i][1]);
   }
   if(age){
     age.addEventListener('input',calc);type.addEventListener('change',calc);
@@ -51,11 +52,13 @@
 
   /* before / after toggle */
   var stage=$('stage'),tabs=d.querySelectorAll('.tabs button');
+  function setStage(n){
+    stage.classList.toggle('on',n);
+    stage.setAttribute('aria-label',T(n?'The same roof after replacement: clean, uniform new shingles':'Roof after hail damage: missing shingles, stains and a tarp'));
+  }
   [].forEach.call(tabs,function(b){
     b.addEventListener('click',function(){
-      var n=b.getAttribute('data-v')==='new';
-      stage.classList.toggle('on',n);
-      stage.setAttribute('aria-label',n?'The same roof after replacement: clean, uniform new shingles':'Roof after hail damage: missing shingles, stains and a tarp');
+      setStage(b.getAttribute('data-v')==='new');
       [].forEach.call(tabs,function(t){t.setAttribute('aria-pressed',t===b)});
     });
   });
@@ -63,5 +66,11 @@
   /* demo form */
   var f=$('form'),m=$('msg');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();m.classList.add('show')})}
+  /* language switch (i18n.js): re-write dynamic strings */
+  d.addEventListener('langchange',function(){
+    if(age)calc();
+    setMenu(btn.getAttribute('aria-expanded')==='true');
+    setStage(stage.classList.contains('on'));
+  });
   var y=$('yr');if(y)y.textContent=new Date().getFullYear();
 })();

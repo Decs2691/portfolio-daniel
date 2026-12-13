@@ -1,0 +1,56 @@
+/* Verana Pools · motion layer. Everything lives inside no-preference: reduced motion = static page. */
+mx-pre,mx-dome{display:none}
+@media (prefers-reduced-motion:no-preference){
+/* arch-window preloader (pure CSS, auto-hides even if JS fails) */
+.js mx-pre{display:block;position:fixed;inset:0;z-index:2147483000;background:var(--ink);color:var(--cream);pointer-events:none;animation:mx-out .6s 2.1s ease forwards}
+mx-win{position:absolute;inset:0;display:block;clip-path:inset(78% 41% 22% 41% round 9vw 9vw 0 0);animation:mx-win 2.1s .1s both}
+mx-win img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.28);animation:mx-zoom 2.2s .1s cubic-bezier(.4,0,.2,1) forwards}
+mx-t,mx-l,mx-r{position:absolute;display:block;animation:mx-txt 1.3s .05s both}
+mx-t{left:0;right:0;top:81%;text-align:center;font:350 clamp(2.2rem,4.4vw,3.6rem)/1 var(--serif);letter-spacing:.01em}
+mx-l,mx-r{top:52%;font:700 .7rem/1 var(--sans);letter-spacing:.45em;text-transform:uppercase;color:#7fe0ea}
+mx-l{right:calc(59% + 3vw)}mx-r{left:calc(59% + 3vw)}
+@keyframes mx-win{0%{clip-path:inset(78% 41% 22% 41% round 9vw 9vw 0 0);animation-timing-function:cubic-bezier(.6,0,.2,1)}
+45%,52%{clip-path:inset(28% 41% 22% 41% round 9vw 9vw 0 0);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+100%{clip-path:inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)}}
+@keyframes mx-zoom{to{transform:scale(1)}}
+@keyframes mx-txt{0%{opacity:0;transform:translateY(14px)}35%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes mx-out{to{opacity:0;visibility:hidden}}
+/* hero enters as the window opens */
+.js .hero .reveal{transition-delay:calc(var(--d,0s) + 2s)}
+.js .hero h1 em path{animation-delay:2.6s}
+.js .hero{--mx-d:2.05s}
+
+/* letter-stretch titles */
+.mx mx-w{display:inline-block;white-space:nowrap}
+.mx mx-c{display:inline-block;transform-origin:50% 88%;transform:translateY(.3em) scaleY(.06);opacity:0;transition:transform 1.15s cubic-bezier(.19,1,.22,1),opacity .5s ease;transition-delay:calc(var(--mx-d,0s) + var(--i)*15ms)}
+.mx .mx-in mx-c{transform:none;opacity:1}
+
+/* statement fills word by word with scroll */
+.mx mx-f{opacity:clamp(.16,calc(var(--mx-f,0)*var(--n,20)*1.3 - var(--i)),1);transition:opacity .25s linear}
+
+/* pinned hero, foam arch rises over it (desktop only) */
+.mx-pin main>.hero{position:sticky;top:var(--mx-top,0px);z-index:0}
+:where(.mx-pin main>.hero~*){position:relative;z-index:1}
+:where(.mx-pin main>.hero~section){background-color:var(--cream)}
+.mx-pin main>.hero.mx-gone{visibility:hidden}
+.mx-pin .hero>.wrap{transform:translate3d(0,calc(var(--mx-p,0)*-7vh),0) scale(calc(1 - var(--mx-p,0)*.06));opacity:calc(1 - var(--mx-p,0)*.75);transform-origin:50% 100%}
+.mx-pin mx-dome{display:block;position:relative;z-index:2;height:0;overflow-x:clip;pointer-events:none}
+mx-cap{position:absolute;left:-6%;right:-6%;bottom:-2px;height:44vh;display:block;background:var(--foam);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scale(calc(.4 + var(--mx-p,0)*1.3),var(--mx-a,0))}
+mx-lbl{position:absolute;left:0;right:0;bottom:calc(var(--mx-a,0)*17vh);display:block;text-align:center;opacity:var(--mx-a,0);font:700 .72rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--aqua)}
+
+/* rotating badge */
+mx-badge{position:absolute;right:-40px;top:-54px;width:128px;height:128px;display:block;z-index:3;pointer-events:none;transform:rotate(var(--mx-r,0deg))}
+mx-badge svg{width:100%;height:100%;overflow:visible;animation:mx-spin 30s linear infinite}
+mx-badge circle{fill:var(--cream);stroke:rgba(6,48,58,.14)}
+mx-badge text{font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;fill:var(--ink)}
+@keyframes mx-spin{to{transform:rotate(360deg)}}
+
+@media (max-width:860px){
+  mx-win{animation-name:mx-winm}
+  @keyframes mx-winm{0%{clip-path:inset(76% 25% 24% 25% round 25vw 25vw 0 0);animation-timing-function:cubic-bezier(.6,0,.2,1)}
+  45%,52%{clip-path:inset(24% 25% 24% 25% round 25vw 25vw 0 0);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+  100%{clip-path:inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)}}
+  mx-l,mx-r{display:none}
+  mx-badge{right:-4px;top:-40px;width:96px;height:96px}
+}
+}

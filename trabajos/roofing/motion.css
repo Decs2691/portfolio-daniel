@@ -1,0 +1,56 @@
+/* Kestrel Ridge Roofing · motion layer. Everything lives inside no-preference: reduced motion = static page. */
+mx-pre,mx-dome{display:none}
+@media (prefers-reduced-motion:no-preference){
+/* gable-window preloader with a lightning flash (pure CSS, auto-hides even if JS fails) */
+.js mx-pre{display:block;position:fixed;inset:0;z-index:2147483000;background:var(--char);color:#fff;pointer-events:none;animation:mx-out .55s 2.1s ease forwards}
+.js mx-pre::after{content:"";position:absolute;inset:0;background:#cfe3ff;opacity:0;animation:mx-flash .7s 1.08s linear}
+mx-win{position:absolute;inset:0;display:block;clip-path:polygon(40% 78%,40% 78%,50% 78%,60% 78%,60% 78%);animation:mx-win 2.1s .1s both}
+mx-win img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.3);animation:mx-zoom 2.2s .1s cubic-bezier(.4,0,.2,1) forwards}
+mx-t,mx-l,mx-r{position:absolute;display:block;text-transform:uppercase;animation:mx-txt 1.3s .05s both}
+mx-t{left:0;right:0;top:82%;text-align:center;font:800 clamp(2.2rem,4.6vw,3.8rem)/1 var(--disp);letter-spacing:.06em}
+mx-l,mx-r{top:58%;font:800 .95rem/1 var(--disp);letter-spacing:.4em;color:var(--orange)}
+mx-l{right:calc(60% + 2.6vw)}mx-r{left:calc(60% + 2.6vw)}
+@keyframes mx-win{0%{clip-path:polygon(40% 78%,40% 78%,50% 78%,60% 78%,60% 78%);animation-timing-function:cubic-bezier(.6,0,.2,1)}
+45%,52%{clip-path:polygon(40% 78%,40% 45%,50% 26%,60% 45%,60% 78%);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+100%{clip-path:polygon(0% 100%,0% 0%,50% 0%,100% 0%,100% 100%)}}
+@keyframes mx-zoom{to{transform:scale(1)}}
+@keyframes mx-txt{0%{opacity:0;transform:translateY(14px)}35%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes mx-flash{0%,100%{opacity:0}12%{opacity:.42}24%{opacity:.06}36%{opacity:.3}}
+@keyframes mx-out{to{opacity:0;visibility:hidden}}
+.js .hero .reveal{transition-delay:calc(var(--d,0s) + 2s)}
+.js .hero{--mx-d:2.05s}
+
+/* letter-stretch titles: condensed caps grow up from the baseline */
+.mx mx-w{display:inline-block;white-space:nowrap}
+.mx mx-c{display:inline-block;transform-origin:50% 92%;transform:translateY(.22em) scaleY(.04);opacity:0;transition:transform 1s cubic-bezier(.19,1,.22,1),opacity .45s ease;transition-delay:calc(var(--mx-d,0s) + var(--i)*18ms)}
+.mx .mx-in mx-c{transform:none;opacity:1}
+
+/* pinned hero; the first section rises with a steep gable that settles into the site's own pitch */
+.mx-pin main>.hero{position:sticky;top:var(--mx-top,0px);z-index:0}
+:where(.mx-pin main>.hero~*){position:relative;z-index:1}
+:where(.mx-pin main>.hero~section){background-color:var(--char)}
+.mx-pin main>.hero.mx-gone{visibility:hidden}
+.mx-pin .hero>.wrap{transform:translate3d(0,calc(var(--mx-p,0)*-7vh),0) scale(calc(1 - var(--mx-p,0)*.05));opacity:calc(1 - var(--mx-p,0)*.75);transform-origin:50% 100%}
+.mx-pin .hero>.bgimg{transform:scale(calc(1.02 + var(--mx-p,0)*.1))}
+.mx-pin main>.hero+.sl{clip-path:polygon(0 calc(var(--s) + var(--mx-a,0)*30vh),50% 0,100% calc(var(--s) + var(--mx-a,0)*30vh),100% 100%,0 100%)}
+
+/* photo strip parallax */
+.mx img.mx-par{transform:translate3d(0,var(--mx-y,0%),0) scale(1.16)}
+
+/* rotating badge */
+.mx .strip .wrap{position:relative}
+mx-badge{position:absolute;right:-26px;top:-70px;width:132px;height:132px;display:block;z-index:3;pointer-events:none;transform:rotate(var(--mx-r,0deg))}
+mx-badge svg{width:100%;height:100%;overflow:visible;animation:mx-spin 26s linear infinite}
+mx-badge circle{fill:var(--char);stroke:var(--orange);stroke-width:1.5}
+mx-badge text{font:800 10.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;fill:#fff}
+@keyframes mx-spin{to{transform:rotate(360deg)}}
+
+@media (max-width:860px){
+  mx-win{animation-name:mx-winm}
+  @keyframes mx-winm{0%{clip-path:polygon(24% 76%,24% 76%,50% 76%,76% 76%,76% 76%);animation-timing-function:cubic-bezier(.6,0,.2,1)}
+  45%,52%{clip-path:polygon(24% 76%,24% 44%,50% 30%,76% 44%,76% 76%);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+  100%{clip-path:polygon(0% 100%,0% 0%,50% 0%,100% 0%,100% 100%)}}
+  mx-l,mx-r{display:none}
+  mx-badge{right:-2px;top:-56px;width:100px;height:100px}
+}
+}

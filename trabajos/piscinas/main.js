@@ -6,11 +6,13 @@
   var btn=d.getElementById('menu'), nav=d.getElementById('nav');
   function setMenu(open){
     btn.setAttribute('aria-expanded',open);
-    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    var T=window.__t||function(x){return x};
+    btn.setAttribute('aria-label',T(open?'Close menu':'Open menu'));
     nav.classList.toggle('open',open);
   }
   btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+  d.addEventListener('langchange',function(){setMenu(btn.getAttribute('aria-expanded')==='true')});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){setMenu(false);btn.focus()}});
 
   /* reveal on scroll */

@@ -281,5 +281,31 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 .hero{overflow:hidden}.hero>.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0}.hero .wrap,.rain,.flash{position:relative;z-index:1}.rain,.flash{position:absolute}
 .hero-art{position:relative}.hero-art>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(2deg)}.hero-art .badge{position:absolute;left:-1rem;top:1.5rem;z-index:2;background:var(--orange);color:#12161a;font-weight:800;padding:.7rem 1.1rem;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
-.strip{background:#12161a;padding:0 0 3rem}.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.strip figure{margin:0;position:relative;overflow:hidden}.strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.strip figcaption{position:absolute;left:0;bottom:0;background:#ff6b1a;color:#12161a;font-weight:800;padding:.5rem .9rem;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+.strip{background:#12161a;padding:0 0 3rem}.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.strip figure{margin:0;position:relative;overflow:hidden}.strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.strip figcaption{position:absolute;left:0;bottom:0;background:#ff6b1a;color:#12161a;font-weight:800;padding:.5rem .9rem;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
 @media(max-width:700px){.strip .wrap{grid-template-columns:1fr}}
+
+/* language toggle (i18n.js) */
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
+.lang button{font:800 .85rem/1 var(--disp);letter-spacing:.12em;background:transparent;color:#cfd6dd;border:0;padding:.55rem .65rem;min-width:38px;min-height:36px;cursor:pointer;transition:background .2s,color .2s}
+.lang button+button{border-left:2px solid var(--line)}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed=true]{background:var(--orange);color:var(--ink)}
+.lang button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px;border-radius:0}
+@media(max-width:860px){.bar-cta{gap:.7rem}}
+nav.main a,.logo b,.logo small{white-space:nowrap}
+.logo{flex:none}
+html[lang=es] nav.main ul{gap:1.4rem}
+@media(max-width:1320px){.phone{display:none}}
+@media(max-width:1240px){nav.main ul,html[lang=es] nav.main ul{gap:1.05rem}nav.main a{letter-spacing:.06em}}
+@media(max-width:1180px){.logo small{display:none}}
+@media(max-width:1020px){
+  .menu-btn{display:inline-flex}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--char);border-bottom:3px solid var(--orange);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s var(--ease),visibility 0s .4s}
+  nav.main.open{max-height:460px;visibility:visible;transition:max-height .4s var(--ease)}
+  nav.main ul,html[lang=es] nav.main ul{flex-direction:column;gap:0;padding:.6rem 1.25rem 1.2rem}
+  nav.main a{display:block;padding:1rem 0;font-size:1rem;letter-spacing:.1em;border-bottom:1px solid var(--line)}
+}
+@media(max-width:1020px) and (min-width:861px){.logo small{display:block}}
+@media(max-width:480px){.logo{gap:.5rem}.logo svg{width:38px;height:38px}.logo b{font-size:1.4rem}.logo small{font-size:.5rem;letter-spacing:.16em}.lang button{min-width:32px;padding:.5rem .45rem}.bar{gap:.5rem}}
+
+html,body{overflow-x:clip}

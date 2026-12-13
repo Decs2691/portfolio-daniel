@@ -50,8 +50,9 @@
   .nav-cv { min-height: 44px; padding-block: .4rem; }
   .pill-btn { min-height: 44px; }
   .ft-lang { min-height: 44px; }
-  /* Enlaces dentro de párrafos: el área táctil se amplía sin mover el texto */
-  .trab-insta a, .trab-escribe a, .info-r a { display: inline-block; padding-block: .8rem; margin-block: -.8rem; }
+  /* Enlaces dentro de párrafos: el área táctil se amplía con un ::before invisible (no mueve texto ni subrayado) */
+  .trab-insta a, .trab-escribe a, .info-r a { position: relative; }
+  .trab-insta a::before, .trab-escribe a::before, .info-r a::before { content: ''; position: absolute; inset: -.8rem -.3rem; }
 }
 @media (max-width: 520px) and (pointer: coarse) {
   nav { padding-block: .2rem; row-gap: 0; }

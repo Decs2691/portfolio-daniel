@@ -206,6 +206,9 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
    - Estático: ni JS ni animación (vale igual con reduced-motion); pointer-events: none; no ocupa layout.
    - Nunca queda detrás de texto: el relleno de ese lado mide el fundido + 2rem (contraste AA intacto). */
 :root { --fundido: clamp(300px, 16vw + 80px, 420px); }
+/* Móvil: el fundido oscuro → crema crece con el alto de la pantalla (40 svh, entre 300 y 420 px) en lugar de quedarse en 300 px:
+   en un iPhone de 844-956 px de alto se ve igual de gradual que en escritorio (svh no salta con la barra de URL de iOS). */
+@media (max-width: 960px) { :root { --fundido: clamp(300px, 40vh, 420px); --fundido: clamp(300px, 40svh, 420px); } }
 #trabajos { padding-bottom: max(var(--sec-pad), calc(var(--fundido) + 2rem)); }
 #experience { padding-top: max(var(--sec-pad), calc(var(--fundido) + 2rem)); }
 /* El fundido ya hace de pausa: del lado claro basta medio relleno. */

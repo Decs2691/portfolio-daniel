@@ -22,6 +22,26 @@
 
 html.intro-activo { overflow: hidden; scrollbar-gutter: stable; }
 
+/* Táctil: aviso para saltar la intro (tocar la pantalla ya la salta) y sin scroll del fondo mientras dura */
+.intro { touch-action: none; }
+.intro-saltar { display: none; }
+@media (pointer: coarse) {
+  .intro-saltar {
+    display: block;
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    font-size: .75rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--c-crema-suave);
+    opacity: 0;
+    animation: heroAparecer .6s .5s both ease-out;
+  }
+  .intro--nombre .intro-saltar { opacity: 0; animation: none; }
+}
+
 .intro-fondo {
   position: absolute;
   inset: 0;

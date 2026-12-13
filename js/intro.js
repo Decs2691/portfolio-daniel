@@ -3,7 +3,7 @@
      (primera visita de la sesión, sin prefers-reduced-motion y sin ancla en la URL).
    - Es solo una cortina encima del Hero: el contenido real ya está en el HTML.
    - Sin GSAP: CSS + JS vanilla. Solo transform y opacity (ver css/intro.css).
-   - Se salta con clic, Escape, Enter o Tab. Salvaguarda: a los 8 s se cierra pase lo que pase.
+   - Se salta con clic, toque, Escape, Enter o Tab (en táctil se muestra "Toca para saltar"). Salvaguarda: a los 8 s se cierra pase lo que pase.
    - Secuencia con fuentes listas: conteo 2.2 s, nombre ~1.06 s, cortina 0.52 s → ~3.8 s.
    - Al cerrar: marca sessionStorage 'intro-vista', pone .intro-hecha y avisa con el evento
      'intro-fin' en document (js/hero-3d.js lo espera para no competir con la intro). */
@@ -114,7 +114,10 @@
     }
   }
 
-  var DURACION = 2200;     // conteo (easeOutCubic: se frena al final y se siente el 90 → 100)
+  // Conteo (easeOutCubic: se frena al final y se siente el 90 → 100). En móvil (< 768 px) dura 1.5 s para
+  // que la intro total quede en ~3.1 s; en escritorio sigue en 2.2 s.
+  var movil = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+  var DURACION = movil ? 1500 : 2200;
   var RETRASO = 80;        // entre el 100 y la primera letra (igual que css/intro.css)
   var ESCALON = 40;        // entre letras (igual que css/intro.css)
   var LETRA = 500;         // duración de cada letra (igual que css/intro.css)

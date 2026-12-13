@@ -266,7 +266,7 @@ window.TRABAJOS = [
     tipo: 'web',
     forma: 'ancho',
     etiqueta: 'demo',
-    portada: { src: 'media/capturas/roofing-larga.webp', ancho: 720, alto: 2869 },
+    portada: { src: 'media/capturas/roofing-larga.webp', ancho: 720, alto: 2363 },
     herramientas: { ia: ['Claude Code'], otras: ['HTML', 'CSS', 'JavaScript'] },
     enlace: null,
     caso: null,

@@ -268,8 +268,9 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
 .fv-luz--d  { --fv-c: var(--luz-d); --fv-x: -34vw; --fv-y: 30vh;  --fv-dx: 72vw;  --fv-dy: -40vh; --fv-ox: -14vw; --fv-oy: 8vh; --fv-dur: 41s; }
 .fv-luz--t2 { --fv-c: var(--luz-t); --fv-t: 62vmax; --fv-x: -26vw; --fv-y: -36vh; --fv-dx: 40vw; --fv-dy: 70vh; --fv-ox: 10vw; --fv-oy: -12vh; --fv-dur: 27s; opacity: .55; }
 @keyframes fvDeriva { from { translate: 0 0; } to { translate: 5vw -4vh; } }
-/* Móvil: sin deriva continua; solo el desplazamiento suave con el scroll. */
-@media (max-width: 960px) { .fv-luz { animation: none; } }
+/* Móvil: la deriva continua sigue, más lenta (×1.5, menos trabajo por segundo); se pausa con la capa dormida y con
+   reduced-motion (css/movimiento.css). Solo anima la propiedad translate de 3 capas ya promovidas. */
+@media (max-width: 960px) { .fv-luz { animation-duration: calc(var(--fv-dur, 34s) * 1.5); } }
 
 /* Etiqueta de instrumento: una sola clase para todas las secciones, numeradas 01–06.
    La línea vertical de 1 px encima es la "pausa" entre secciones (en lugar de un borde). */
@@ -424,6 +425,13 @@ html.con-lenis { scroll-behavior: auto; }
   will-change: transform;
 }
 .cinta-texto .neon { color: var(--c-turquesa); font-style: normal; font-weight: 400; }
+/* Móvil: misma cinta fijada, con alto en svh (la barra de URL de iOS no la hace saltar) y la frase a ~34 vw para que
+   se lea gigante cruzando una pantalla angosta. El cruce lo mide js/scroll-vivo.js (alto de la cinta − alto del tramo fijado). */
+@media (max-width: 960px) {
+  .cinta.cinta--activa { height: 240vh; height: 240svh; }
+  .cinta-pin { height: 100vh; height: 100svh; }
+  .cinta-texto { font-size: clamp(6.5rem, 34vw, 13rem); }
+}
 
 /* Foto de About: se abre desde un círculo (clip-path lo escribe js/scroll-vivo.js) con zoom lento */
 .profile-photo img { scale: var(--zoom, 1); }
@@ -435,6 +443,14 @@ html.con-lenis { scroll-behavior: auto; }
 .correo-letras .contact-correo-txt { display: inline-block; overflow: clip; overflow-clip-margin: .2em; padding: 0 .08em .14em; }
 .correo-letras .ch { display: inline-block; white-space: pre; transform: translateY(115%); transition: transform var(--dur-l) var(--ease-out) calc(var(--i) * 28ms); }
 .correo-letras.letras-vistas .ch { transform: none; }
+
+/* Táctil (sin hover): no hay botones magnéticos ni elevación al pasar el puntero; en su lugar, un hundimiento corto al tocar */
+@media (hover: none) {
+  .pill-btn:hover, .nav-cv:hover { transform: none; box-shadow: none; }
+  .pill-btn, .nav-cv, .cf-btn, .contact-correo .c-arr { transition: transform .15s var(--ease-out), opacity .3s; }
+  .pill-btn:active, .nav-cv:active, .cf-btn:active { transform: scale(.95); }
+  .contact-correo:active .c-arr { transform: rotate(45deg) scale(.9); }
+}
 
 /* Botones magnéticos (js/scroll-vivo.js escribe la propiedad translate) */
 .magnetico { transition: translate .5s var(--ease-out), transform .4s var(--ease-suave); }

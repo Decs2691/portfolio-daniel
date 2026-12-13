@@ -3,17 +3,18 @@
    Un IntersectionObserver decide qué está en pantalla: lo que no se ve no cuesta nada.
    - Fondo vivo (css/base.css): --sp (avance 0→1 de la página) y --so (vaivén) SOLO en las capas .fondo-vivo
      despiertas. Cada capa se duerme (.fv-dormido) cuando su zona no está en pantalla.
-   - Cinta (escritorio): tramo fijado con sticky; la frase cruza la pantalla de derecha a izquierda (translate3d).
+   - Cinta (escritorio y móvil): tramo fijado con sticky (100vh en escritorio, 100svh en móvil por la barra de URL de iOS);
+     la frase cruza la pantalla de derecha a izquierda (translate3d).
    - Foto de About: se abre desde un círculo pequeño (clip-path) con zoom lento de la imagen y parallax ±24 px.
    - Logos de Casos: parallax ±14 px.
    - Bio de About: las palabras pasan de tenues a plenas según avanza la lectura (una variable --lp en el bloque).
    - Botones magnéticos (puntero fino) y correo de Contacto que entra letra a letra.
    Respaldo: sin JS todo queda quieto y visible; con prefers-reduced-motion solo se duermen/despiertan las capas
-   (luces quietas) y no se divide ni se mueve nada. En móvil (< 961 px): solo fondo y palabras de la bio. */
+   (luces quietas) y no se divide ni se mueve nada. En móvil (< 961 px) todo es igual salvo los botones magnéticos
+   (solo puntero fino); el efecto de cada elemento usa solo transform / translate / clip-path. */
 (function () {
   const raiz = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mqEsc = window.matchMedia('(min-width: 961px)');
   const finoMq = window.matchMedia('(pointer: fine) and (hover: hover)');
   const global = document.getElementById('fondo-vivo');
   const trabajos = document.getElementById('trabajos');
@@ -28,6 +29,7 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let pendiente = false;
   let anchoCinta = 0;
+  let recorrido = 1;   // alto de la cinta menos el de su tramo fijado: lo que dura el cruce (en px de scroll)
 
   /* ── Bio: cada palabra en <span class="pw" style="--i:n"> sin tocar <strong> ni el texto (vale tras setLang) ── */
   function partirBio() {
@@ -56,10 +58,10 @@
     bio.classList.add('palabras-vivas');
   }
 
-  /* ── Correo de Contacto: letras que suben una a una al entrar (solo escritorio) ── */
+  /* ── Correo de Contacto: letras que suben una a una al entrar ── */
   function partirCorreo() {
     const t = document.querySelector('.contact-correo-txt');
-    if (!t || reduce || !mqEsc.matches || t.dataset.partido) return;
+    if (!t || reduce || t.dataset.partido) return;
     t.dataset.partido = '1';
     t.innerHTML = Array.from(t.textContent).map((c, i) => '<span class="ch" style="--i:' + i + '">' + c + '</span>').join('');
     const a = t.closest('.contact-correo');
@@ -82,9 +84,11 @@
 
   function medirCinta() {
     if (!cinta) return;
-    const activa = mqEsc.matches && !reduce;
+    const activa = !reduce;
     cinta.classList.toggle('cinta--activa', activa);
     anchoCinta = activa ? cintaTxt.scrollWidth : 0;
+    const pin = cinta.firstElementChild;
+    recorrido = activa && pin ? Math.max(1, cinta.offsetHeight - pin.offsetHeight) : 1;
     if (!activa) cintaTxt.style.transform = '';
   }
 
@@ -95,10 +99,9 @@
     /* lectura */
     const total = raiz.scrollHeight - H;
     const p = total > 0 ? clamp(scrollY / total, 0, 1) : 0;
-    const esc = mqEsc.matches;
-    const rc = esc && anchoCinta && visibles.has(cinta) ? cinta.getBoundingClientRect() : null;
-    const rf = esc && foto && visibles.has(foto) ? foto.getBoundingClientRect() : null;
-    const rl = esc ? logos.filter(l => visibles.has(l)).map(l => [l, l.getBoundingClientRect()]) : [];
+    const rc = anchoCinta && visibles.has(cinta) ? cinta.getBoundingClientRect() : null;
+    const rf = foto && visibles.has(foto) ? foto.getBoundingClientRect() : null;
+    const rl = logos.filter(l => visibles.has(l)).map(l => [l, l.getBoundingClientRect()]);
     const rb = bio && visibles.has(bio) && bio.classList.contains('palabras-vivas') ? bio.getBoundingClientRect() : null;
     /* escritura */
     const sp = p.toFixed(4);
@@ -109,7 +112,7 @@
       c.style.setProperty('--so', so);
     }
     if (rc) {
-      const q = clamp(-rc.top / Math.max(1, rc.height - H), 0, 1);
+      const q = clamp(-rc.top / recorrido, 0, 1);
       const x0 = W * 0.6;
       const x1 = W * 0.4 - anchoCinta;
       cintaTxt.style.transform = 'translate3d(' + (x0 + (x1 - x0) * q).toFixed(1) + 'px,0,0)';

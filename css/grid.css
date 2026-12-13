@@ -495,7 +495,8 @@
   .tarjeta-resumen { display: none; }
   .tarjeta-titulo { font-size: 0.9rem; }
 }
-@media (max-width: 399px) {
+/* 2 columnas hasta 360 px de ancho (iPhone de 390 y 440 px incluidos); solo por debajo de 360 px pasa a 1 columna */
+@media (max-width: 359px) {
   .trab-grid { grid-template-columns: minmax(0, 1fr); }
   .tarjeta-resumen { display: block; }
 }

@@ -31,8 +31,15 @@
     })(document.documentElement);
   </script>
   <script>
-    /* Seguridad: si GSAP (CDN) no llega en ~3 s, se muestra todo sin animaciones (.sin-gsap). */
-    setTimeout(function () { if (!window.gsap) document.documentElement.classList.add('sin-gsap'); }, 3000);
+    /* Seguridad: si GSAP (CDN) no llega en ~7 s, se muestra todo sin animaciones (.sin-gsap). Con red móvil lenta
+       GSAP puede llegar después: al terminar de cargar la página (los scripts defer ya corrieron) la clase se
+       quita si GSAP y ScrollTrigger sí están. Si siguen sin estar, js/scroll-anim.js deja la clase puesta. */
+    (function (d) {
+      var t = setTimeout(function () { if (!window.gsap) d.classList.add('sin-gsap'); }, 7000);
+      addEventListener('load', function () {
+        if (window.gsap && window.ScrollTrigger) { clearTimeout(t); d.classList.remove('sin-gsap'); }
+      });
+    })(document.documentElement);
   </script>
   <meta name="description" content="Daniel Cantor — Digital Marketing Strategist con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos." />
   <meta property="og:title" content="Daniel Cantor — Digital Marketing Strategist" />
@@ -95,6 +102,7 @@
   <script defer src="js/detalle.js"></script>
   <script defer src="js/videos.js"></script>
   <script defer src="js/hero-3d.js"></script>
+  <script defer src="js/hero-estrellas.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/scroll-anim.js"></script>

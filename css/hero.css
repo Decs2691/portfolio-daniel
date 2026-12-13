@@ -64,6 +64,8 @@
   transition: opacity 1.2s ease;
 }
 #hero.hero--3d .hero-3d { opacity: 1; }
+/* Estrellas 2D de móvil (js/hero-estrellas.js): el lienzo sigue a --hero-luz (se apaga con js/tipografia.js) */
+#hero.hero--estrellas .hero-3d { opacity: var(--hero-luz, 1); }
 #hero.hero--3d .hero-fondo { opacity: 0.5; }
 /* Hito 6: con la escena 3D en marcha el fondo 2D queda fijo (la escena ya aporta el movimiento);
    también se pausa cuando el Hero sale de pantalla (js/main.js pone .hero-fuera). */

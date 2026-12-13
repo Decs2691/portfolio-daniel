@@ -59,6 +59,47 @@ const i18n = {
     /* Paquete A: etiquetas numeradas 01-06 (los textos v1 "01 / About"... siguen en el HTML, ocultos) y titular de Experience */
     'about-label-n':'About','exp-label-n':'Experience','skills-label-n':'Skills','contact-label':'Contact',
     'exp-title':'Where I&rsquo;ve<br /><em>worked</em>',
+    /* Contacto, pastillas, fechas y atributos (placeholder, aria-label): sin texto suelto en el otro idioma */
+    'pill-prompt':'Prompt Engineering',
+    'pill-wf':'Workflow Automation',
+    'pill-track':'Campaign Tracking',
+    'pill-onpage':'On-Page SEO',
+    'pill-kw':'Keyword Research',
+    'pill-content':'Content Strategy',
+    'pill-leads':'Lead Generation',
+    'pill-funnel':'Funnel Optimization',
+    'pill-shop':'Shopify (end-to-end)',
+    'pill-cro':'Conversion Optimization',
+    'pill-ab':'A/B Testing',
+    'pill-cat':'Product Catalog',
+    'pill-email':'Email Marketing',
+    'pill-crm':'CRM Systems',
+    'pill-auto':'Automation Workflows',
+    'pill-seg':'List Segmentation',
+    'pill-proc':'Process Optimization',
+    'pill-team':'Team Leadership',
+    'pill-kpi':'KPI Reporting',
+    'pill-mkt':'Market Analysis',
+    'c-live':'C&amp;G Audit &mdash; Live Project',
+    'info-status-val':'EAD Holder &mdash; No Sponsorship Required',
+    'info-langs-val':'Spanish (Native) &middot; English (Professional)',
+    'info-edu-val':'B.Sc. International Trade &mdash; Univ. Cooperativa de Colombia',
+    'about-email':'EMAIL',
+    'about-linkedin':'LINKEDIN',
+    'about-cg':'CG AUDIT (LIVE)',
+    'scroll':'Scroll',
+    'exp-date2':'May 2024 &mdash;<br />Apr 2025',
+    'exp-date3':'Jun 2018 &mdash;<br />Dec 2023',
+    'exp-date4':'May 2025 &mdash;<br />Present',
+    'tag-ops':'Operations',
+    'tag-log':'Logistics',
+    'tag-ai':'AI',
+    'a-ph-name':'John Smith',
+    'a-ph-email':'john@company.com',
+    'a-ph-msg':'Tell me about your project...',
+    'a-form-aria':'Contact form',
+    'a-cerrar':'Close',
+    'a-vista':'Preview size',
     /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
     'meta-title':'Daniel Cantor — Digital Marketing Strategist',
     'meta-desc':'Daniel Cantor — Digital Marketing Strategist with 6+ years in paid media, SEO and AI automation. Based in Florida, EAD holder. Available for remote roles.',
@@ -124,6 +165,47 @@ const i18n = {
     /* Paquete A: etiquetas numeradas 01-06 (los textos v1 "01 / About"... siguen en el HTML, ocultos) y titular de Experience */
     'about-label-n':'Sobre m&iacute;','exp-label-n':'Experiencia','skills-label-n':'Habilidades','contact-label':'Contacto',
     'exp-title':'D&oacute;nde he<br /><em>trabajado</em>',
+    /* Contacto, pastillas, fechas y atributos (placeholder, aria-label): sin texto suelto en el otro idioma */
+    'pill-prompt':'Ingeniería de prompts',
+    'pill-wf':'Automatización de flujos',
+    'pill-track':'Seguimiento de campañas',
+    'pill-onpage':'SEO on-page',
+    'pill-kw':'Investigación de palabras clave',
+    'pill-content':'Estrategia de contenido',
+    'pill-leads':'Generación de leads',
+    'pill-funnel':'Optimización de embudos',
+    'pill-shop':'Shopify (de principio a fin)',
+    'pill-cro':'Optimización de conversión',
+    'pill-ab':'Pruebas A/B',
+    'pill-cat':'Catálogo de productos',
+    'pill-email':'Email marketing',
+    'pill-crm':'Sistemas CRM',
+    'pill-auto':'Flujos de automatización',
+    'pill-seg':'Segmentación de listas',
+    'pill-proc':'Optimización de procesos',
+    'pill-team':'Liderazgo de equipos',
+    'pill-kpi':'Reportes de KPIs',
+    'pill-mkt':'Análisis de mercado',
+    'c-live':'C&amp;G Audit &mdash; Proyecto en vivo',
+    'info-status-val':'EAD Holder &mdash; No requiero patrocinio',
+    'info-langs-val':'Espa&ntilde;ol (nativo) &middot; Ingl&eacute;s (profesional)',
+    'info-edu-val':'Profesional en Comercio Internacional &mdash; Univ. Cooperativa de Colombia',
+    'about-email':'CORREO',
+    'about-linkedin':'LINKEDIN',
+    'about-cg':'CG AUDIT (EN VIVO)',
+    'scroll':'Desliza',
+    'exp-date2':'May 2024 &mdash;<br />Abr 2025',
+    'exp-date3':'Jun 2018 &mdash;<br />Dic 2023',
+    'exp-date4':'May 2025 &mdash;<br />Actualidad',
+    'tag-ops':'Operaciones',
+    'tag-log':'Log&iacute;stica',
+    'tag-ai':'IA',
+    'a-ph-name':'Ana Gómez',
+    'a-ph-email':'ana@empresa.com',
+    'a-ph-msg':'Cuéntame sobre tu proyecto...',
+    'a-form-aria':'Formulario de contacto',
+    'a-cerrar':'Cerrar',
+    'a-vista':'Tamaño de la vista',
     /* Hito 6: metas de la pagina (titulo, descripcion, Open Graph y Twitter); setLang las aplica via aplicarMetas() */
     'meta-title':'Daniel Cantor — Estratega de Marketing Digital',
     'meta-desc':'Daniel Cantor — Estratega de Marketing Digital con 6+ años en paid media, SEO y automatización con IA. Basado en Florida, EAD Holder. Disponible para roles remotos.',
@@ -134,13 +216,21 @@ const i18n = {
 
 let currentLang = 'en';
 
-    function setLang(lang) {
+function setLang(lang) {
   currentLang = lang;
+  const dic = i18n[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (i18n[lang] && i18n[lang][key]) {
-      el.innerHTML = i18n[lang][key];
-    }
+    if (dic && dic[key] != null) el.innerHTML = dic[key];
+  });
+  /* Atributos traducibles: data-i18n-attr="placeholder:clave;aria-label:otra-clave" (valores en texto plano) */
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el.getAttribute('data-i18n-attr').split(';').forEach(par => {
+      const i = par.indexOf(':');
+      if (i < 1) return;
+      const attr = par.slice(0, i).trim(), key = par.slice(i + 1).trim();
+      if (dic && dic[key] != null) el.setAttribute(attr, dic[key]);
+    });
   });
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-es').classList.toggle('active', lang === 'es');

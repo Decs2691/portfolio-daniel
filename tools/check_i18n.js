@@ -56,5 +56,81 @@ ok(document.documentElement.lang === 'en', 'setLang("en") no vuelve <html lang> 
 ok(document.title === dic.en['meta-title'], 'setLang("en") no vuelve <title>');
 ok(ftEn.classList.contains('active') && !ftEs.classList.contains('active'), 'el boton EN del pie no queda activo');
 
+
+/* ── Formulario de contacto y toda la pagina: todo texto/atributo visible tiene clave en EN y ES, y al cambiar de idioma
+   no queda texto del otro idioma (DOM simulado a partir del index.html real, incluidos mensajes de exito y error) ── */
+(function () {
+  const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, '');
+  const body = html.slice(html.indexOf('<body'));
+  const els = [];
+  const re = /<([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s=>\/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*\/?>/g;
+  let m;
+  while ((m = re.exec(body))) {
+    const attrs = {}; const ra = /([^\s=>\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g; let a;
+    while ((a = ra.exec(m[2]))) attrs[a[1]] = a[2] != null ? a[2] : a[3] != null ? a[3] : a[4] != null ? a[4] : '';
+    els.push({ tag: m[1].toLowerCase(), attrs, pos: m.index });
+  }
+  const iForm = body.indexOf('<form'), iFormFin = body.indexOf('</form>');
+  const dEn = dic.en, dEs = dic.es;
+  // 1. Las claves usadas en el HTML existen en ambos idiomas y no estan vacias
+  const claves = new Set();
+  els.forEach(e => {
+    if (e.attrs['data-i18n']) claves.add(e.attrs['data-i18n']);
+    (e.attrs['data-i18n-attr'] || '').split(';').filter(Boolean).forEach(p => { const k = p.split(':')[1]; if (k) claves.add(k.trim()); });
+  });
+  claves.forEach(k => { for (const l of ['en', 'es']) ok(dic[l][k] != null && String(dic[l][k]).trim() !== '', `clave "${k}" falta o esta vacia en ${l}`); });
+  // 2. Todo placeholder / aria-label / title del HTML tiene su data-i18n-attr, salvo nombres propios
+  const propios = new Set(['Daniel Cantor', 'emprender2691@gmail.com', 'Espa&ntilde;ol', 'English']);
+  els.forEach(e => {
+    const cubiertos = (e.attrs['data-i18n-attr'] || '').split(';').map(p => p.split(':')[0].trim());
+    ['placeholder', 'aria-label', 'title'].forEach(at => {
+      if (e.attrs[at] == null || propios.has(e.attrs[at]) || cubiertos.includes(at)) return;
+      ok(false, `<${e.tag}> con ${at}="${e.attrs[at]}" sin data-i18n-attr="${at}:..." (se quedaria en un idioma)`);
+    });
+  });
+  // 3. Formulario: todo label, boton, input, textarea y mensaje tiene traduccion
+  els.filter(e => e.pos > iForm && e.pos < iFormFin).forEach(e => {
+    if (['label', 'button', 'p'].includes(e.tag)) ok(e.attrs['data-i18n'], `<${e.tag}> del formulario sin data-i18n`);
+    if (['input', 'textarea'].includes(e.tag)) ok((e.attrs['data-i18n-attr'] || '').includes('placeholder:'), `<${e.tag} id="${e.attrs.id}"> sin placeholder traducible`);
+  });
+  ['cf-name', 'cf-msg', 'cf-send', 'cf-ok', 'cf-err', 'a-ph-name', 'a-ph-msg', 'a-form-aria', 'a-cerrar', 'a-vista'].forEach(k => ok(dEn[k] && dEs[k] && dEn[k] !== dEs[k], `${k} sin traduccion distinta en ES`));
+  // 4. Los valores de atributo son texto plano (se asignan con setAttribute)
+  Object.keys(dEn).filter(k => k.startsWith('a-')).forEach(k => ok(!/&[a-z#0-9]+;/i.test(dEn[k] + dEs[k]), `la clave de atributo ${k} lleva entidades HTML`));
+  // 5. Espanol neutro: nada de voseo, Gonzalez con acento
+  const voseo = /\b(ten[eé]s|quer[eé]s|pod[eé]s|sos|vos|abr[ií]|escrib[ií]|cont[aá]me|hac[eé]s|dec[ií]s)\b/i;
+  Object.keys(dEs).forEach(k => ok(!voseo.test(String(dEs[k]).replace(/&[a-z]+;/g, '')), `voseo en es.${k}`));
+  ok(!/Gonzalez/.test(JSON.stringify(dEs)), 'Gonzalez sin acento en el diccionario ES');
+  // 6. DOM simulado: tras cada setLang todo (texto y atributos, incluidos exito y error) queda en ese idioma
+  const nodos = els.filter(e => e.attrs['data-i18n'] || e.attrs['data-i18n-attr']).map(e => ({
+    e, attrs: Object.assign({}, e.attrs), innerHTML: null,
+    getAttribute(k) { return this.attrs[k] != null ? this.attrs[k] : null; }, setAttribute(k, v) { this.attrs[k] = String(v); },
+  }));
+  const doc = {
+    title: '', documentElement: { lang: 'en' }, querySelector: () => null,
+    querySelectorAll: s => s === '[data-i18n]' ? nodos.filter(n => n.attrs['data-i18n']) : s === '[data-i18n-attr]' ? nodos.filter(n => n.attrs['data-i18n-attr']) : [],
+    getElementById: () => ({ classList: { toggle() {} } }), dispatchEvent() {},
+  };
+  const c2 = { document: doc, CustomEvent: function (t, o) { this.detail = o && o.detail; }, console };
+  vm.createContext(c2);
+  vm.runInContext(fs.readFileSync(path.join(raiz, 'js/i18n.js'), 'utf8') + '\nthis.__s = () => setLang;', c2);
+  const sl = c2.__s();
+  ['es', 'en', 'es', 'en'].forEach(lang => {
+    sl(lang);
+    const otro = lang === 'es' ? 'en' : 'es';
+    nodos.forEach(n => {
+      const k0 = n.attrs['data-i18n'];
+      if (k0) {
+        // el navegador normaliza innerHTML, aqui se guarda tal cual: debe ser igual al diccionario del idioma activo
+        ok(n.innerHTML === dic[lang][k0], `tras setLang("${lang}") <${n.e.tag} data-i18n="${k0}"> no muestra el texto de ${lang}`);
+      }
+      (n.attrs['data-i18n-attr'] || '').split(';').filter(Boolean).forEach(p => {
+        const [at, k] = p.split(':').map(x => x.trim());
+        ok(n.attrs[at] === dic[lang][k], `tras setLang("${lang}") ${at} de <${n.e.tag}> (${k}) no esta en ${lang}`);
+        if (dic[lang][k] !== dic[otro][k]) ok(n.attrs[at] !== dic[otro][k], `${at} (${k}) quedo en ${otro}`);
+      });
+    });
+  });
+})();
+
 if (fallos.length) { fallos.forEach(f => console.log('FALLO: ' + f)); process.exit(1); }
-console.log('OK: setLang cambia html lang, title, metas (description, og, twitter) y el pie ES/EN, y vuelve a EN');
+console.log('OK: setLang cambia html lang, title, metas y pie; formulario y atributos (placeholder, aria-label) quedan 100% en cada idioma; sin voseo');

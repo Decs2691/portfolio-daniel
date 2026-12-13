@@ -391,6 +391,16 @@ html.con-lenis { scroll-behavior: auto; }
   #trabajos { margin-top: -100vh; }
   html #trabajos.sec--oscura { clip-path: inset(0 round 50% 50% 0 0 / clamp(4rem, 10vw, 11rem) clamp(4rem, 10vw, 11rem) 0 0); }
 }
+/* Misma mecánica en móvil y tableta (< 961 px, pantalla con altura suficiente; en horizontal bajo 600 px de alto
+   no se fija). Se usa svh (alto con la barra de URL de iOS desplegada, no cambia al subir o bajar la barra) con
+   vh de respaldo: así el tramo fijado no salta. Mismo arco que en escritorio. */
+@media (max-width: 960px) and (min-height: 600px) {
+  .hero-marco { display: flow-root; }
+  .hero-marco::after { content: ''; display: block; height: 100vh; height: 100svh; }
+  .hero-marco #hero { position: sticky; top: 0; }
+  #trabajos { margin-top: -100vh; margin-top: -100svh; }
+  html #trabajos.sec--oscura { clip-path: inset(0 round 50% 50% 0 0 / clamp(3rem, 12vw, 5rem) clamp(3rem, 12vw, 5rem) 0 0); }
+}
 /* Las dos líneas del nombre se separan al cubrirse el Hero (js/tipografia.js anima --hero-sep 0 → 1) */
 .hero-name .row-1 { translate: calc(var(--hero-sep, 0) * -9%) 0; }
 .hero-name .row-2 { translate: calc(var(--hero-sep, 0) * 9%) 0; }

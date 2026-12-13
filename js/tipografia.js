@@ -17,16 +17,28 @@
        Mientras Trabajos sube: el peso cambia, las dos líneas del nombre se separan (--hero-sep), el bloque se
        hunde y atenúa, y la escena 3D se apaga a un 25 % (--hero-luz). */
     const marco = hero.closest('.hero-marco') || hero;
-    const tlHero = gsap.timeline({
-      scrollTrigger: { trigger: marco, start: 'top top', end: () => '+=' + hero.offsetHeight, scrub: 0.6, invalidateOnRefresh: true }
-    });
-    tlHero
-      .fromTo(fila1, { '--hero-wght-1': 800 }, { '--hero-wght-1': 300, ease: 'none' }, 0)
-      .fromTo(fila2, { '--hero-wght-2': 300 }, { '--hero-wght-2': 800, ease: 'none' }, 0)
-      .fromTo(interior, { '--hero-sep': 0 }, { '--hero-sep': 1, ease: 'power1.in' }, 0)
-      .fromTo(hero, { '--hero-luz': 1 }, { '--hero-luz': 0.25, ease: 'none' }, 0)
-      .fromTo(interior, { yPercent: 0, scale: 1, opacity: 1 },
-                        { yPercent: -8, scale: 0.9, opacity: 0.2, ease: 'none' }, 0);
+    /* iOS Safari cambia la altura de la ventana al subir o bajar la barra de URL: ScrollTrigger no debe
+       recalcular por eso (el Hero y el tramo usan svh, que no cambia). */
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const armarHero = function () {
+      const tlHero = gsap.timeline({
+        scrollTrigger: { trigger: marco, start: 'top top', end: () => '+=' + hero.offsetHeight, scrub: 0.6, invalidateOnRefresh: true }
+      });
+      tlHero
+        .fromTo(fila1, { '--hero-wght-1': 800 }, { '--hero-wght-1': 300, ease: 'none' }, 0)
+        .fromTo(fila2, { '--hero-wght-2': 300 }, { '--hero-wght-2': 800, ease: 'none' }, 0)
+        .fromTo(interior, { '--hero-sep': 0 }, { '--hero-sep': 1, ease: 'power1.in' }, 0)
+        .fromTo(hero, { '--hero-luz': 1 }, { '--hero-luz': 0.25, ease: 'none' }, 0)
+        .fromTo(interior, { yPercent: 0, scale: 1, opacity: 1 },
+                          { yPercent: -8, scale: 0.9, opacity: 0.2, ease: 'none' }, 0);
+    };
+    /* Escritorio: siempre. Móvil y tableta (< 961 px): solo cuando el Hero queda fijado (css/base.css, alto >= 600 px);
+       sin fijado el Hero no se atenúa, porque nada lo cubriría. gsap.matchMedia lo arma y desarma al girar la pantalla. */
+    if (typeof gsap.matchMedia === 'function') {
+      gsap.matchMedia().add('(min-width: 961px), (min-height: 600px)', armarHero);
+    } else {
+      armarHero();
+    }
   }
 
   // La variable se anima en el h2 (no en el <em>) porque setLang() reemplaza el innerHTML del h2.

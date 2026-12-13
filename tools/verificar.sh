@@ -101,5 +101,9 @@ for f in $(ls *.png *.jpg *.svg *.pdf 2>/dev/null); do
 done
 if [ "$mal8" -eq 1 ]; then fallos=$((fallos+1)); else echo "OK: bloque 8"; fi
 
+echo "== 9. Paquete A: numeracion, titulares, secciones planas, reduced-motion, paleta =="
+if command -v node >/dev/null 2>&1; then node tools/check_paquete_a.js || fallos=$((fallos+1)); else echo "FALLO: hace falta node"; fallos=$((fallos+1)); fi
+for f in tools/*.js; do node --check "$f" >/dev/null 2>&1 || { echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); }; done
+
 echo "== Resultado: $fallos bloque(s) con fallos =="
 exit "$fallos"

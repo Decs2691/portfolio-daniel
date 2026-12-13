@@ -134,7 +134,7 @@
   pointer-events: none;
   background: var(--c-crema-2);
   border: 1px solid var(--linea-clara);
-  border-radius: 14px;
+  border-radius: var(--radio-medio);
   padding: 1.1rem 1.4rem;
   min-width: 220px;
   max-width: 280px;
@@ -154,7 +154,7 @@
   color: var(--c-turquesa-tinta);
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(20,20,20,0.1);
+  border-bottom: 1px solid var(--linea-suave);
 }
 .pt-list {
   list-style: none;

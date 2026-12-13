@@ -62,11 +62,11 @@
   position: relative;
   padding: 0.6rem 1.25rem;
   min-height: 44px;
-  border-radius: 100px;
+  border-radius: var(--radio-pastilla);
   border: 1px solid var(--vidrio-borde);
   background: var(--vidrio-fondo);
   color: var(--c-crema);
-  font-size: 0.72rem;
+  font-size: var(--t-micro);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -118,7 +118,7 @@
 .tarjeta {
   position: relative;
   display: block;
-  border-radius: 22px;
+  border-radius: var(--radio-tarjeta);
   color: var(--c-crema);
   isolation: isolate;
   /* Solo `transform` transiciona aquí (empuje de las vecinas): una transición de opacity pisaría a la
@@ -137,12 +137,12 @@
   inset: 8% 5% -2%;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 34px 60px -22px rgba(0, 0, 0, 0.9), 0 0 46px -12px rgba(63, 208, 201, 0.4);
+  box-shadow: 0 34px 60px -22px rgba(20, 20, 20, 0.9), 0 0 46px -12px rgba(63, 208, 201, 0.4);
   opacity: 0;
   transition: opacity .45s var(--ease-suave);
   pointer-events: none;
 }
-.tarjeta--web::after { box-shadow: 0 34px 60px -22px rgba(0, 0, 0, 0.9), 0 0 46px -12px rgba(255, 179, 138, 0.4); }
+.tarjeta--web::after { box-shadow: 0 34px 60px -22px rgba(20, 20, 20, 0.9), 0 0 46px -12px rgba(255, 179, 138, 0.4); }
 .tarjeta--hover { z-index: 3; }
 .tarjeta--hover::after, .tarjeta:focus-visible::after { opacity: 1; }
 .tarjeta--hover .tarjeta-vidrio, .tarjeta:focus-visible .tarjeta-vidrio { transform: scale(1.03); }
@@ -279,7 +279,7 @@
   overflow: hidden;
   border: 1px solid var(--vidrio-borde);
   background: var(--c-negro);
-  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 16px 30px -12px rgba(20, 20, 20, 0.75);
 }
 /* Web destacada (2 columnas): marco más ancho y pantalla 16/10 (js/grid.js pone --pantalla) */
 .tarjeta[data-ancho="2"] .marco-navegador { width: 66%; }
@@ -326,7 +326,7 @@
   overflow: hidden;
   border: 2px solid var(--vidrio-borde);
   background: var(--c-negro);
-  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 18px 34px -14px rgba(20, 20, 20, 0.8);
 }
 .app-pantalla { display: block; width: 100%; height: 100%; object-fit: cover; }
 .capa-volviendo { transition: transform .6s var(--ease-suave); }
@@ -335,7 +335,7 @@
   border-radius: 12px;
   border: 1px solid var(--vidrio-borde);
   background-color: var(--vidrio-fondo-fuerte);
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 10px 22px -10px rgba(20, 20, 20, 0.8);
 }
 .capa-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 /* Capa con captura real (hito 4): sustituye al dibujo de CSS */
@@ -372,7 +372,7 @@
 .medio-app .capa-app.capa--boton {
   left: 15%; bottom: 13%;
   width: 26%; height: 8%;
-  border-radius: 100px;
+  border-radius: var(--radio-pastilla);
   background-color: var(--c-durazno);
   border-color: var(--c-durazno);
   box-shadow: var(--neon-durazno);
@@ -423,7 +423,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.2rem 0.55rem;
-  border-radius: 100px;
+  border-radius: var(--radio-pastilla);
   border: 1px solid currentColor;
 }
 .etiqueta--real { color: var(--c-turquesa); }
@@ -453,7 +453,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.04em;
   padding: 0.22rem 0.55rem;
-  border-radius: 100px;
+  border-radius: var(--radio-pastilla);
   background: rgba(237, 233, 227, 0.07);
   color: var(--c-crema-suave);
 }

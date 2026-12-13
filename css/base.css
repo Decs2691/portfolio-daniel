@@ -44,50 +44,8 @@ button { font-family: inherit; }
 body:not(.cur-activo) #cur-dot, body:not(.cur-activo) #cur-ring { opacity: 0; }
 body.on-link #cur-ring { background: rgba(237,233,227,0.12); }
 
-/* ─── Animated gradient background (secciones claras) ─── */
-#gradient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: var(--c-crema);
-  overflow: hidden;
-}
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-.blob.show { opacity: 1; }
-#b4 { width: 650px; height: 650px; background: radial-gradient(circle, rgba(63,208,201,0.22) 0%, transparent 70%); top: -100px; right: -100px; animation: b4 20s ease-in-out infinite; }
-#b5 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,179,138,0.30) 0%, transparent 70%); bottom: 0; left: -100px; animation: b5 15s ease-in-out infinite; }
-/* Hito 6: js/main.js pone .fondo-pausado en <html> cuando ninguna sección clara está en pantalla
-   (Hero, Trabajos oscuros): los blobs y el grano no se ven, así que no se animan. */
-.fondo-pausado .blob, .fondo-pausado body::after { animation-play-state: paused; }
-/* Revisión final (I2): bajo el vidrio claro (backdrop-filter) el fondo NO se mueve. Los blobs quedan quietos
-   (pausados en su primer cuadro); el Hero, único sitio con movimiento continuo, no los deja ver (es opaco). */
-.blob { animation-play-state: paused; }
-@keyframes b4 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  50%      { transform: translate(-80px, 100px) scale(1.1); }
-}
-@keyframes b5 {
-  0%,100% { transform: translate(0,0); }
-  50%      { transform: translate(60px, -80px) scale(1.15); }
-}
-
-/* grain */
-body::after {
-  content: '';
-  position: fixed; inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-  /* grano estático: antes se movía 5 veces por segundo y obligaba al vidrio claro a repintarse (I2) */
-}
+/* El fondo animado (#gradient-bg, blobs) y el grano se retiraron en el Paquete A: las secciones tienen color plano.
+   Los elementos siguen en el HTML y se ocultan más abajo (#gradient-bg, body::after). */
 
 /* ─── Nav ───
    Sobre el Hero oscuro: transparente con texto crema.
@@ -146,7 +104,7 @@ nav.nav--oscura :focus-visible { outline-color: var(--c-turquesa); }
    una línea (solo transform) y la copia ocupa su sitio. No duplica texto, así setLang() no lo toca. */
 .nav-links-row a {
   display: block;
-  font-size: 0.72rem;
+  font-size: var(--t-micro);
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.1em;
@@ -163,7 +121,7 @@ nav:not(.nav--solida) li:has(> a:focus-visible), nav.nav--oscura li:has(> a:focu
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
+  font-size: var(--t-micro);
   letter-spacing: 0.1em;
 }
 .lang-btn {
@@ -186,10 +144,10 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
   display: inline-flex;
   align-items: center;
   padding: 0.5rem 1rem;
-  border-radius: 100px;
+  border-radius: var(--radio-pastilla);
   background: var(--c-durazno);
   color: var(--c-negro);
-  font-size: 0.68rem;
+  font-size: var(--t-micro);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;

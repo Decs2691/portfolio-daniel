@@ -3,7 +3,7 @@
    en Fraunces itálica con subrayado que crece (transform: scaleX), los demás enlaces en una fila de micro-etiquetas,
    y debajo el formulario (Formspree) y la ficha de datos en dos columnas planas con líneas de 1 px.
    La barra de redes y el pie siguen en negro: el cierre es un solo bloque oscuro. */
-.contact-title {
+.sec .contact-title {
   font-size: clamp(4.25rem, 1.5rem + 11vw, 14rem);
   line-height: .86;
   text-align: center;
@@ -172,6 +172,11 @@
 
 @media (max-width: 960px) {
   .contact-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  /* Móvil: el titular de cierre crece hasta ~20vw ("Trabajemos", la palabra más larga, cabe en 390 px) */
+  .sec .contact-title { font-size: 20vw; }
+  .contact-correo { font-size: 7.2vw; }
 }
 @media (max-width: 560px) {
   .info-r { flex-direction: column; gap: .25rem; }

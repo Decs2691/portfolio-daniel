@@ -25,6 +25,7 @@
   function envolverParrafo(p) {
     if (!p.dataset.texto) p.dataset.texto = p.textContent.trim();
     const palabras = p.dataset.texto.split(/\s+/);
+    p.classList.remove('lineas-hechas'); /* sin flex mientras se mide: las palabras fluyen en líneas reales */
     p.innerHTML = palabras.map(w => '<span class="lp">' + esc(w) + '</span>').join(' ');
     const grupos = [];
     let arriba = null;

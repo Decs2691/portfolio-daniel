@@ -55,27 +55,33 @@ for (const f of fs.readdirSync(path.join(R, 'css'))) {
   ok(!m, 'css/' + f + ' tiene colores hex sueltos: ' + (m || []).join(' '));
 }
 
-// 8. Fundidos entre secciones: el color alterna sin corte duro (franjas estáticas en css/base.css)
+// 8. Solo 2 cambios de fondo: mundo oscuro (Hero, Trabajos) → capítulo claro (Casos + About) → mundo oscuro
+//    (Experience, Skills, Contact). Fundidos estáticos del lado oscuro en las 2 fronteras (css/base.css).
 const sinCom = base.replace(/\/\*[\s\S]*?\*\//g, '');
+const secs = [...html.matchAll(/<section([^>]*)>/g)].map((m) => ({ id: (m[1].match(/id="([^"]+)"/) || [])[1], oscura: m[1].includes('id="hero"') || /sec--oscura/.test(m[1]) }));
+const esperado = { hero: true, trabajos: true, projects: false, about: false, experience: true, skills: true, contact: true };
+for (const sec of secs) ok(esperado[sec.id] === sec.oscura, '#' + sec.id + ' debería ser ' + (esperado[sec.id] ? 'oscura' : 'clara'));
+let cambios = 0;
+for (let i = 1; i < secs.length; i++) if (secs[i].oscura !== secs[i - 1].oscura) cambios++;
+ok(cambios === 2, 'se esperaban 2 cambios de fondo entre secciones, hay ' + cambios);
+ok(!/crema-calida/.test(fs.readdirSync(path.join(R, 'css')).map((f) => leer('css/' + f)).join('') + leer('js/main.js')), 'queda el crema cálido separado (--c-crema-calida)');
+ok(!/#about \{[^}]*--sec-fondo/.test(sinCom), '#about no debe tener un fondo propio (un solo crema en el capítulo claro)');
 const fund = sinCom.match(/--fundido: clamp\((\d+)px, [^,]+, (\d+)px\)/);
-ok(fund && +fund[1] >= 320 && +fund[2] <= 520, '--fundido no es un clamp entre 320 y 520 px');
-const previos = { projects: 'c-negro', about: 'c-crema', experience: 'c-crema-calida', skills: 'c-negro', contact: 'c-crema' };
-for (const [id, col] of Object.entries(previos)) {
-  ok(new RegExp('#' + id + ' \\{ --sec-previo: var\\(--' + col + '\\); \\}').test(sinCom), '#' + id + ' sin --sec-previo: var(--' + col + ')');
-}
-const franja = sinCom.match(/#projects::before, #about::before, #experience::before, #skills::before, #contact::before \{([^}]*)\}/);
-ok(franja, 'faltan las franjas ::before de las 5 fronteras');
+ok(fund && +fund[1] >= 280 && +fund[2] <= 520, '--fundido no es un clamp entre 280 y 520 px');
+const franja = sinCom.match(/#trabajos::after, #experience::before \{([^}]*)\}/);
+ok(franja, 'faltan las franjas de las 2 fronteras (#trabajos::after, #experience::before)');
 if (franja) {
   const f = franja[1];
   ok(/pointer-events: none/.test(f) && /position: absolute/.test(f), 'las franjas deben ser absolute y sin eventos');
   ok((f.match(/color-mix\(in oklab/g) || []).length >= 9, 'la franja necesita >= 9 paradas color-mix (sin banding)');
-  ok(/top: calc\(var\(--fundido\) \/ -2\)/.test(f) && /height: var\(--fundido\)/.test(f), 'la franja debe ir centrada en la frontera');
+  ok(/height: var\(--fundido\)/.test(f) && /transparent 0%/.test(f), 'la franja debe medir --fundido y empezar transparente (fondo vivo debajo)');
   ok(!/transition|animation|will-change/.test(f), 'las franjas deben ser estáticas');
 }
-ok(/#trabajos, #projects, #about, #experience, #skills \{\s*padding-bottom: max\(var\(--sec-pad\), calc\(var\(--fundido\) \/ 2 \+ 2\.5rem\)\)/.test(sinCom), 'el relleno inferior no deja la franja libre de texto');
-ok(/#projects, #about, #experience, #skills, #contact \{\s*padding-top: max\(var\(--sec-pad\), calc\(var\(--fundido\) \/ 2 \+ 2\.5rem\)\)/.test(sinCom), 'el relleno superior no deja la franja libre de texto');
+ok(/#trabajos::after \{[^}]*bottom: 0/.test(sinCom) && /#experience::before \{[^}]*top: 0/.test(sinCom), 'las franjas deben ir del lado oscuro de cada frontera');
+ok(/#trabajos \{ padding-bottom: max\(var\(--sec-pad\), calc\(var\(--fundido\) \+ 2rem\)\); \}/.test(sinCom), 'el relleno inferior de Trabajos no deja la franja libre de texto');
+ok(/#experience \{ padding-top: max\(var\(--sec-pad\), calc\(var\(--fundido\) \+ 2rem\)\); \}/.test(sinCom), 'el relleno superior de Experience no deja la franja libre de texto');
 ok(/nav::before \{[^}]*transition:[^;]*background-color var\(--dur-m\)/.test(sinCom), 'el fondo de la nav debe cambiar con transición (>= 400 ms)');
 ok(/\.riel \{[^}]*transition:[^;]*color var\(--dur-m\)/.test(sinCom), 'el riel debe cambiar de color con transición');
 
 if (fallos.length) { console.log('FALLO Paquete A:\n  - ' + fallos.join('\n  - ')); process.exit(1); }
-console.log('OK: Paquete A (numeración 01–06, 6 titulares Fraunces, secciones claras sin sombra/blur, reduced-motion sin reveals, movimiento.css último, sin rastro, riel, 28 habilidades, sin hex fuera de tokens, fundidos entre secciones)');
+console.log('OK: Paquete A (numeración 01–06, 6 titulares Fraunces, secciones claras sin sombra/blur, reduced-motion sin reveals, movimiento.css último, sin rastro, riel, 28 habilidades, sin hex fuera de tokens, solo 2 cambios de fondo con fundidos)');

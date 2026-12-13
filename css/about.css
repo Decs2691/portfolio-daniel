@@ -1,5 +1,5 @@
 /* ─── ABOUT (id #about intacto) ───
-   Paquete A: fondo crema cálida plano (--c-crema-calida), titular a la derecha, foto pequeña con su anillo
+   Fondo crema plano (mismo tono que Casos: un solo capítulo claro), titular a la derecha, foto pequeña con su anillo
    de marca, bio en la columna derecha, hitos y cifras como filas editoriales con líneas de 1 px. Sin tarjetas.
    .about-grid usa display: contents para que bio, hitos y cifras entren en la rejilla de 12 columnas. */
 #about .sec-inner {

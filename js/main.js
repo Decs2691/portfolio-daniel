@@ -61,7 +61,6 @@ if (punteroFino) {
       const s = e.target;
       const oscura = !s.classList.contains('sec') || s.classList.contains('sec--oscura');
       nav.classList.toggle('nav--oscura', oscura);
-      nav.classList.toggle('nav--calida', s.id === 'about');
       nav.classList.toggle('nav--solida', s.id !== 'hero');
     });
   }, { rootMargin: '0px 0px -94% 0px', threshold: 0 });

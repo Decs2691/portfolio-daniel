@@ -45,9 +45,7 @@
   --linea-suave: rgba(20, 20, 20, 0.1);
 
   /* Paquete A (estilo editorial): color plano por sección, escala extrema y movimiento lento.
-     --c-crema-calida = crema con un 8 % de durazno (About). Sin hex nuevos: se deriva de los tokens.
      Contraste AA medido sobre los pares reales (ver .superpowers/sdd/paquete-a-report.md). */
-  --c-crema-calida: color-mix(in srgb, var(--c-crema) 92%, var(--c-durazno));
   --linea-clara: rgba(20, 20, 20, 0.16);
   --linea-oscura: rgba(237, 233, 227, 0.18);
   --dur-s: .4s; --dur-m: .8s; --dur-l: 1.2s;

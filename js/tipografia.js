@@ -12,14 +12,21 @@
     const fila1 = hero.querySelector('.row-1');
     const fila2 = hero.querySelector('.row-2');
     const interior = hero.querySelector('.hero-inner');
+    /* Con el Hero fijado (css/base.css) el tramo dura lo que tarda Trabajos en cubrirlo: se mide desde .hero-marco
+       (no sticky) para que el inicio sea siempre 0 aunque ScrollTrigger se refresque a media página.
+       Mientras Trabajos sube: el peso cambia, las dos líneas del nombre se separan (--hero-sep), el bloque se
+       hunde y atenúa, y la escena 3D se apaga a un 25 % (--hero-luz). */
+    const marco = hero.closest('.hero-marco') || hero;
     const tlHero = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 }
+      scrollTrigger: { trigger: marco, start: 'top top', end: () => '+=' + hero.offsetHeight, scrub: 0.6, invalidateOnRefresh: true }
     });
     tlHero
       .fromTo(fila1, { '--hero-wght-1': 800 }, { '--hero-wght-1': 300, ease: 'none' }, 0)
       .fromTo(fila2, { '--hero-wght-2': 300 }, { '--hero-wght-2': 800, ease: 'none' }, 0)
+      .fromTo(interior, { '--hero-sep': 0 }, { '--hero-sep': 1, ease: 'power1.in' }, 0)
+      .fromTo(hero, { '--hero-luz': 1 }, { '--hero-luz': 0.25, ease: 'none' }, 0)
       .fromTo(interior, { yPercent: 0, scale: 1, opacity: 1 },
-                        { yPercent: -12, scale: 0.94, opacity: 0.35, ease: 'none' }, 0);
+                        { yPercent: -8, scale: 0.9, opacity: 0.2, ease: 'none' }, 0);
   }
 
   // La variable se anima en el h2 (no en el <em>) porque setLang() reemplaza el innerHTML del h2.

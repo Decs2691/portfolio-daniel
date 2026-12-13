@@ -327,10 +327,12 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
 .lineas-hechas { display: flex; flex-direction: column; }
 .linea { display: block; overflow: hidden; padding: .14em .16em .22em; margin: -.14em -.16em -.22em; }
 .linea > span { display: block; }
+/* Disparo al 96 % de la pantalla, recorrido corto (112 %) y 1 s con salida expo: la línea pasa muy poco tiempo
+   cortada por la máscara (antes 130 %, 1.2 s y 90 %: en la vista previa se veía un titular a medio revelar). */
 .lineas-animables .linea > span {
-  transform: translateY(130%);
-  transition: transform var(--dur-l) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transform: translateY(112%);
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
 .lineas-animables.visto .linea > span { transform: none; }
 .sin-transicion .linea > span { transition: none; }
@@ -367,3 +369,68 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
 .riel-linea::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .22; }
 .riel-avance { position: absolute; inset: 0; background: currentColor; transform: scaleY(0); transform-origin: 50% 0; }
 .riel-palabra { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .58rem; opacity: .75; }
+
+/* ─── Scroll vivo (tanda "scroll memorable", tipo ERA) ───
+   Todo con transform / translate / opacity / clip-path en elementos pequeños. Respaldo sin JS: visible y quieto.
+   Reduced-motion: css/movimiento.css lo anula (sin fijados, sin parallax, sin letras ni palabras). */
+
+/* Lenis (js/scroll-suave.js): reglas mínimas de su hoja oficial; el scroll suave nativo se apaga para no sumarse */
+html.lenis, html.lenis body { height: auto; }
+html.con-lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Hero fijado + Trabajos sube y lo cubre con un arco (solo escritorio con altura suficiente).
+   .hero-marco reserva una pantalla extra (::after) para que el Hero quede sticky; Trabajos sube esa misma
+   pantalla con margen negativo, así la altura total de la página no cambia. El arco es el clip-path de Trabajos
+   (elipse muy ancha arriba), estático. */
+@media (min-width: 961px) and (min-height: 600px) {
+  .hero-marco { display: flow-root; }
+  .hero-marco::after { content: ''; display: block; height: 100vh; }
+  .hero-marco #hero { position: sticky; top: 0; }
+  #trabajos { margin-top: -100vh; }
+  html #trabajos.sec--oscura { clip-path: inset(0 round 50% 50% 0 0 / clamp(4rem, 10vw, 11rem) clamp(4rem, 10vw, 11rem) 0 0); }
+}
+/* Las dos líneas del nombre se separan al cubrirse el Hero (js/tipografia.js anima --hero-sep 0 → 1) */
+.hero-name .row-1 { translate: calc(var(--hero-sep, 0) * -9%) 0; }
+.hero-name .row-2 { translate: calc(var(--hero-sep, 0) * 9%) 0; }
+#hero.hero--3d .hero-3d { opacity: var(--hero-luz, 1); }
+
+/* Cinta: tramo fijado (sticky) en el que la frase cruza la pantalla. Sin .cinta--activa (sin JS, móvil): oculta. */
+.cinta { display: none; }
+.cinta.cinta--activa { display: block; height: 260vh; position: relative; }
+.cinta-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: clip; }
+.cinta-texto {
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(6rem, 15vw, 17rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  flex: none;
+  white-space: nowrap;
+  color: var(--c-crema);
+  will-change: transform;
+}
+.cinta-texto .neon { color: var(--c-turquesa); font-style: normal; font-weight: 400; }
+
+/* Foto de About: se abre desde un círculo (clip-path lo escribe js/scroll-vivo.js) con zoom lento */
+.profile-photo img { scale: var(--zoom, 1); }
+
+/* Bio: palabras de tenues a plenas según la lectura (--lp 0 → 1 en .about-bio; --i índice, --n total) */
+.palabras-vivas .pw { opacity: clamp(.26, calc(var(--lp, 1) * (var(--n) + 8) - var(--i)), 1); }
+
+/* Correo: letras que suben desde una máscara, una tras otra */
+.correo-letras .contact-correo-txt { display: inline-block; overflow: clip; overflow-clip-margin: .2em; padding: 0 .08em .14em; }
+.correo-letras .ch { display: inline-block; white-space: pre; transform: translateY(115%); transition: transform var(--dur-l) var(--ease-out) calc(var(--i) * 28ms); }
+.correo-letras.letras-vistas .ch { transform: none; }
+
+/* Botones magnéticos (js/scroll-vivo.js escribe la propiedad translate) */
+.magnetico { transition: translate .5s var(--ease-out), transform .4s var(--ease-suave); }
+
+/* Riel: el número cambia con un rodillo vertical (js/main.js) */
+.riel-num { display: inline-grid; overflow: hidden; height: 1.2em; line-height: 1.2em; }
+.riel-num > span { grid-area: 1 / 1; transition: transform var(--dur-m) var(--ease-io); }
+.riel-num > .rn-sale { transform: translateY(-110%); }
+.riel-num > .rn-entra { transform: translateY(110%); }

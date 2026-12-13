@@ -45,7 +45,7 @@
       e.target.classList.add('visto');
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
 
   titulos.forEach(h => { envolverTitulo(h); io.observe(h); });
   gUp.forEach(el => io.observe(el));

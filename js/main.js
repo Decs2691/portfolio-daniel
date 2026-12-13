@@ -39,30 +39,30 @@ if (punteroFino) {
   });
 }
 
-/* ── Nav sólida fuera del Hero ── */
-(function () {
-  const nav = document.querySelector('nav');
-  const hero = document.getElementById('hero');
-  if (!nav || !hero) return;
-  if (!('IntersectionObserver' in window)) { nav.classList.add('nav--solida'); return; }
-  const io = new IntersectionObserver(([entrada]) => {
-    nav.classList.toggle('nav--solida', !entrada.isIntersecting);
-  }, { rootMargin: `-${Math.round(nav.offsetHeight)}px 0px 0px 0px`, threshold: 0 });
-  io.observe(hero);
-})();
+/* ── Nav sin IntersectionObserver: siempre sólida ── */
+if (!('IntersectionObserver' in window)) { const n = document.querySelector('nav'); if (n) n.classList.add('nav--solida'); }
 
-/* ── Tono de la nav (Paquete A): toma el color plano de la sección que pasa por debajo (franja superior) ── */
+/* Sección "de arriba" en una banda: con el Hero fijado (sticky) varias secciones se solapan en pantalla, y la que
+   se ve es la ÚLTIMA en el orden del documento (pinta encima). Se guarda el conjunto de las que cruzan la banda. */
+function seccionArriba(conjunto) {
+  let ultima = null;
+  conjunto.forEach(el => { if (!ultima || (ultima.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) ultima = el; });
+  return ultima;
+}
+
+/* ── Tono de la nav (Paquete A): toma el color de la sección que pasa por debajo (franja superior);
+   sobre el Hero, transparente ── */
 (function () {
   const nav = document.querySelector('nav');
   if (!nav || !('IntersectionObserver' in window)) return;
+  const enBanda = new Set();
   const io = new IntersectionObserver(entradas => {
-    entradas.forEach(e => {
-      if (!e.isIntersecting) return;
-      const s = e.target;
-      const oscura = !s.classList.contains('sec') || s.classList.contains('sec--oscura');
-      nav.classList.toggle('nav--oscura', oscura);
-      nav.classList.toggle('nav--solida', s.id !== 'hero');
-    });
+    entradas.forEach(e => { if (e.isIntersecting) enBanda.add(e.target); else enBanda.delete(e.target); });
+    const s = seccionArriba(enBanda);
+    if (!s) return;
+    const oscura = !s.classList.contains('sec') || s.classList.contains('sec--oscura');
+    nav.classList.toggle('nav--oscura', oscura);
+    nav.classList.toggle('nav--solida', s.id !== 'hero');
   }, { rootMargin: '0px 0px -94% 0px', threshold: 0 });
   document.querySelectorAll('#hero, .sec, .social-bar, footer').forEach(s => io.observe(s));
 })();
@@ -98,15 +98,29 @@ if (punteroFino) {
   if (!riel || !('IntersectionObserver' in window) || !window.matchMedia('(min-width: 1024px)').matches) return;
   const num = riel.querySelector('.riel-num');
   const avance = riel.querySelector('.riel-avance');
+  const enCentro = new Set();
+  let actual = num.textContent;
+  const rodar = n => {
+    if (n === actual) return;
+    actual = n;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { num.textContent = n; return; }
+    num.querySelectorAll('.rn-sale').forEach(v => v.remove());
+    const viejo = num.firstElementChild || Object.assign(document.createElement('span'), { textContent: num.textContent });
+    if (!viejo.parentNode) { num.textContent = ''; num.appendChild(viejo); }
+    const nuevo = document.createElement('span');
+    nuevo.textContent = n;
+    nuevo.className = 'rn-entra';
+    num.appendChild(nuevo);
+    requestAnimationFrame(() => requestAnimationFrame(() => { viejo.className = 'rn-sale'; nuevo.className = ''; }));
+    setTimeout(() => { if (viejo.parentNode && viejo.className === 'rn-sale') viejo.remove(); }, 900);
+  };
   const io = new IntersectionObserver(entradas => {
-    entradas.forEach(e => {
-      if (!e.isIntersecting) return;
-      const s = e.target;
-      const enHero = s.id === 'hero';
-      riel.classList.toggle('riel--activo', !enHero);
-      riel.classList.toggle('riel--oscuro', !s.classList.contains('sec') || s.classList.contains('sec--oscura'));
-      if (s.dataset && s.dataset.num) num.textContent = s.dataset.num;
-    });
+    entradas.forEach(e => { if (e.isIntersecting) enCentro.add(e.target); else enCentro.delete(e.target); });
+    const s = seccionArriba(enCentro);
+    if (!s) return;
+    riel.classList.toggle('riel--activo', s.id !== 'hero');
+    riel.classList.toggle('riel--oscuro', !s.classList.contains('sec') || s.classList.contains('sec--oscura'));
+    if (s.dataset && s.dataset.num) rodar(s.dataset.num);
   }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
   document.querySelectorAll('#hero, .sec[data-num], .social-bar, footer').forEach(s => io.observe(s));
   let pendiente = false;

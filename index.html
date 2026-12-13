@@ -99,6 +99,8 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/scroll-anim.js"></script>
   <script defer src="js/tipografia.js"></script>
+  <script defer src="js/vendor/lenis-1.1.20.min.js"></script>
+  <script defer src="js/scroll-suave.js"></script>
 </head>
 <body>
 
@@ -158,7 +160,9 @@
     <span class="riel-palabra">Scroll</span>
   </div>
 
-  <!-- ───────── HERO ───────── -->
+  <!-- ───────── HERO ─────────
+       .hero-marco: en escritorio el Hero queda fijado (sticky) mientras Trabajos sube y lo cubre con su arco -->
+  <div class="hero-marco">
   <section id="hero">
     <div class="hero-fondo" aria-hidden="true">
       <span class="hero-glow hero-glow--t"></span>
@@ -187,6 +191,7 @@
       <div class="scroll-bar"></div>
     </div>
   </section>
+  </div>
 
   <!-- ───────── TRABAJOS (hito 2) ─────────
        Las 12 tarjetas las pinta js/grid.js con los datos de js/trabajos-datos.js. -->
@@ -507,6 +512,10 @@
     </div>
   </section>
 
+  <!-- Cinta: la frase del Hero en Fraunces itálica cruza la pantalla con el scroll, en un tramo fijado (sticky) en escritorio
+       (js/scroll-vivo.js). Decorativa: en móvil se oculta. -->
+  <div class="cinta" aria-hidden="true"><div class="cinta-pin"><p class="cinta-texto" data-i18n="hero-ai"><span class="neon">AI</span> &amp; automation for marketing that scales.</p></div></div>
+
     <!-- ───────── SKILLS ───────── -->
   <section class="sec sec--oscura" id="skills" data-num="05">
     <div class="sec-inner">
@@ -581,7 +590,7 @@
       <div class="sec-label g-up"><span class="sec-num">06</span><span data-i18n="contact-label">Contact</span></div>
       <h2 class="contact-title" data-i18n="contact-title">Let's<br /><em>work</em><br />together</h2>
       <p class="contact-desc" data-i18n="contact-desc">Open to remote digital marketing, growth, or operations roles. No sponsorship required &mdash; EAD holder based in Florida.</p>
-      <a href="mailto:emprender2691@gmail.com" class="contact-correo g-up">
+      <a href="mailto:emprender2691@gmail.com" class="contact-correo g-up" aria-label="emprender2691@gmail.com">
         <span class="contact-correo-txt">emprender2691@gmail.com</span>
         <span class="c-arr" aria-hidden="true">&#x2197;</span>
       </a>

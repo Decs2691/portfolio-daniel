@@ -53,3 +53,18 @@
   .tarjeta--vecina .tarjeta-vidrio { opacity: 1 !important; }
   .trab-grid.entrada-activa .tarjeta[data-entrada] { opacity: 1 !important; }
 }
+
+/* Scroll vivo con movimiento reducido: sin Hero fijado ni arco que se desplace (queda el flujo normal), sin cinta,
+   sin zoom ni máscara de la foto, sin parallax, palabras y letras plenas, sin botones magnéticos. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-marco::after { display: none !important; }
+  .hero-marco #hero { position: relative !important; }
+  #trabajos { margin-top: 0 !important; }
+  .cinta { display: none !important; }
+  .profile-photo { clip-path: none !important; translate: none !important; }
+  .profile-photo img { scale: none !important; }
+  .caso-logo, .magnetico { translate: none !important; }
+  .palabras-vivas .pw { opacity: 1 !important; }
+  .correo-letras .ch { transform: none !important; }
+  .hero-name .row-1, .hero-name .row-2 { translate: none !important; }
+}

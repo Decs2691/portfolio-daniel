@@ -50,5 +50,23 @@ const hexTokens = [...new Set((sinCom(leer('css/tokens.css')).match(/#[0-9a-fA-F
 ok(hexTokens.join() === ['#0B6E69', '#141414', '#1F1F1F', '#3FD0C9', '#4A4641', '#5E5A55', '#BDB8B0', '#EDE9E3', '#F5F2ED', '#FFB38A', '#FFC9A8'].sort().join(),
   'tokens.css tiene hex distintos de los de marca: ' + hexTokens.join(' '));
 
+// 6. Scroll vivo: Lenis autoalojado con licencia y sin red; guardas de accesibilidad; fijados con respaldo
+const lenis = leer('js/vendor/lenis-1.1.20.min.js');
+ok(fs.existsSync(path.join(R, 'js/vendor/LICENSE-lenis.txt')) && /MIT License/.test(leer('js/vendor/LICENSE-lenis.txt')), 'falta la licencia MIT de Lenis en js/vendor/');
+ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(lenis), 'Lenis no debe hacer llamadas de red');
+ok(!/cdn|unpkg|jsdelivr/.test((html.match(/<script[^>]*lenis[^>]*>/) || [''])[0]), 'Lenis debe cargarse desde js/vendor (sin CDN)');
+const suave = leer('js/scroll-suave.js');
+ok(/prefers-reduced-motion: reduce/.test(suave) && /pointer: fine/.test(suave), 'scroll-suave.js: sin Lenis con reduced-motion ni en táctil');
+ok(/lenis\.scrollTo\(destino/.test(suave) && /focus\(\{ preventScroll: true \}\)/.test(suave) && /#trabajo-/.test(suave), 'scroll-suave.js: anclas con Lenis, foco al destino y #trabajo-<id> intacto');
+ok(/detalle-abierto/.test(suave), 'Lenis debe detenerse con el detalle abierto');
+ok(/@media \(min-width: 961px\) and \(min-height: 600px\) \{[\s\S]*?position: sticky/.test(base), 'el Hero fijado debe ser solo escritorio (sticky en media query)');
+ok(/prefers-reduced-motion[\s\S]*\.hero-marco #hero \{ position: relative !important; \}[\s\S]*\.cinta \{ display: none !important; \}[\s\S]*\.palabras-vivas \.pw \{ opacity: 1 !important; \}/.test(mov), 'reduced-motion: sin Hero fijado, sin cinta, palabras plenas');
+ok(/<div class="cinta" aria-hidden="true">/.test(html), 'la cinta debe ser decorativa (aria-hidden)');
+ok(/\.cinta \{ display: none; \}/.test(base), 'sin JS la cinta no se muestra (no queda texto recortado)');
+const zlib = require('zlib');
+const nuevos = ['js/scroll-vivo.js', 'js/scroll-suave.js', 'js/vendor/lenis-1.1.20.min.js'];
+const gz = nuevos.reduce((t, f) => t + zlib.gzipSync(leer(f), { level: 9 }).length, 0);
+ok(gz <= 25 * 1024, 'JS nuevo supera 25 KB gzip: ' + gz);
+
 if (fallos.length) { console.log('FALLO fondo vivo / movimiento:\n  - ' + fallos.join('\n  - ')); process.exit(1); }
-console.log('OK: fondo vivo (capa fija + copia en Trabajos, <= 3 luces, solo transform, will-change al despertar, grano estático, reduced-motion congelado, 1 listener pasivo + rAF, sin hex nuevos)');
+console.log('OK: fondo vivo (capa fija + copia en Trabajos, <= 3 luces, solo transform, will-change al despertar, grano estático, reduced-motion congelado, 1 listener pasivo + rAF, sin hex nuevos; Lenis MIT sin red, anclas y foco, Hero fijado solo escritorio, reduced-motion estático, JS nuevo ' + (gz / 1024).toFixed(1) + ' KB gzip)');

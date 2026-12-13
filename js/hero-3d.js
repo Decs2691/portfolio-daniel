@@ -88,7 +88,9 @@
     }));
     escena.add(puntos);
 
+    let alto = hero.offsetHeight;
     function ajustar() {
+      alto = hero.offsetHeight;
       const w = hero.clientWidth;
       const h = hero.clientHeight;
       renderer.setSize(w, h, false);
@@ -109,7 +111,7 @@
     const t0 = performance.now();
 
     function cuadro(ahora) {
-      if (!visible || document.hidden) { corriendo = false; return; }
+      if (!visible || document.hidden || cubierto()) { corriendo = false; return; }
       const t = (ahora - t0) / 1000;
       for (const b of bloques) {
         b.rotation.x += 0.015 * b.userData.vel;
@@ -123,8 +125,10 @@
       renderer.render(escena, camara);
       requestAnimationFrame(cuadro);
     }
+    // Con el Hero fijado, Trabajos lo tapa del todo al pasar su altura: ahí la escena deja de dibujar.
+    function cubierto() { return window.scrollY >= alto; }
     function reanudar() {
-      if (!corriendo && visible && !document.hidden) {
+      if (!corriendo && visible && !document.hidden && !cubierto()) {
         corriendo = true;
         requestAnimationFrame(cuadro);
       }
@@ -135,6 +139,7 @@
       reanudar();
     }, { threshold: 0 }).observe(hero);
     document.addEventListener('visibilitychange', reanudar);
+    window.addEventListener('scroll', reanudar, { passive: true });
 
     hero.classList.add('hero--3d');
     reanudar();

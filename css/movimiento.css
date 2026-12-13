@@ -1,5 +1,5 @@
 /* ─── prefers-reduced-motion ───
-   Desactiva flotación, animación tipográfica, rastro del cursor y 3D.
+   Desactiva flotación, animación tipográfica, aro del cursor, rodillo de la nav y 3D.
    Deja solo transiciones cortas. Este archivo va SIEMPRE de último en index.html. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -12,7 +12,10 @@
   .g-up, .g-fade { opacity: 1 !important; transform: none !important; }
   .linea > span { transform: none !important; transition: none !important; }
   .hero-glow, body::after, .scroll-bar::after { animation: none !important; }
-  .m-trail, #cur-ring, .hero-3d { display: none !important; }
+  #cur-ring, .hero-3d { display: none !important; }
+  /* nav: sin rodillo; subrayado simple */
+  .nav-links-row a { text-shadow: none; transform: none !important; }
+  .nav-links-row a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* ─── Respaldo si GSAP no carga desde el CDN ───

@@ -15,29 +15,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 60000);
 
-/* ── Mouse trail (solo puntero fino y sin reduced-motion) ── */
-const trailColors = [
-  'radial-gradient(circle, rgba(63,208,201,0.32) 0%, transparent 70%)',
-  'radial-gradient(circle, rgba(255,179,138,0.38) 0%, transparent 70%)',
-  'radial-gradient(circle, rgba(63,208,201,0.22) 0%, transparent 70%)',
-];
-let tColorIdx = 0;
-let lastTrailTime = 0;
-if (punteroFino && !prefiereMenosMovimiento) {
-  document.addEventListener('mousemove', e => {
-    const now = Date.now();
-    if (now - lastTrailTime < 40) return; // throttle
-    lastTrailTime = now;
-    const t = document.createElement('div');
-    t.className = 'm-trail';
-    t.style.left = e.clientX + 'px';
-    t.style.top  = e.clientY + 'px';
-    t.style.background = trailColors[tColorIdx % trailColors.length];
-    tColorIdx++;
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 900);
-  }, { passive: true });
-}
+/* Paquete A: sin rastro del ratón (ruido y trabajo extra por mousemove); se conserva el punto/aro. */
 
 /* ── Custom cursor (solo puntero fino; se mueve con transform, no con left/top) ── */
 const dot  = document.getElementById('cur-dot');
@@ -45,6 +23,8 @@ const ring = document.getElementById('cur-ring');
 let mx = 0, my = 0, rx = 0, ry = 0, ringScale = 1, ringScaleObj = 1;
 if (punteroFino) {
   document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  /* El punto y el aro no se ven hasta el primer movimiento (antes quedaban en la esquina 0,0) */
+  document.addEventListener('mousemove', () => document.body.classList.add('cur-activo'), { passive: true, once: true });
   (function animCur() {
     rx += (mx - rx) * 0.1;
     ry += (my - ry) * 0.1;
@@ -69,6 +49,22 @@ if (punteroFino) {
     nav.classList.toggle('nav--solida', !entrada.isIntersecting);
   }, { rootMargin: `-${Math.round(nav.offsetHeight)}px 0px 0px 0px`, threshold: 0 });
   io.observe(hero);
+})();
+
+/* ── Tono de la nav (Paquete A): toma el color plano de la sección que pasa por debajo (franja superior) ── */
+(function () {
+  const nav = document.querySelector('nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      const s = e.target;
+      const oscura = !s.classList.contains('sec') || s.classList.contains('sec--oscura');
+      nav.classList.toggle('nav--oscura', oscura);
+      nav.classList.toggle('nav--calida', s.id === 'about');
+    });
+  }, { rootMargin: '0px 0px -94% 0px', threshold: 0 });
+  document.querySelectorAll('#hero, .sec, .social-bar, footer').forEach(s => io.observe(s));
 })();
 
 /* ── Rendimiento (hito 6): sin trabajo gráfico de más fuera de pantalla ──

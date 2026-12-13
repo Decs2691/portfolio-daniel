@@ -42,7 +42,7 @@ if(bh){bd=mk('mx-badge','<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="5
 
 /* 5 · pinned hero + rising arch */
 var hero=$('main>.hero'),nx=hero&&hero.nextElementSibling,hdr=$(C.hdr),dome=null,pin=false,hh=0,r0=1,tk=0,rt;
-var mq=matchMedia('(min-width:861px) and (min-height:560px)');
+var mq=matchMedia('(min-height:400px)');
 if(nx&&C.dome!=null){dome=mk('mx-dome','<mx-cap></mx-cap>'+(C.dome?'<mx-lbl>'+C.dome+'</mx-lbl>':''));nx.parentNode.insertBefore(dome,nx)}
 var ref=dome||nx;
 function measure(){pin=!!(ref&&mq.matches);de.classList.toggle('mx-pin',pin);

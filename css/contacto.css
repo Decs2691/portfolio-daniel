@@ -176,7 +176,8 @@
 @media (max-width: 600px) {
   /* Móvil: el titular de cierre crece hasta ~20vw ("Trabajemos", la palabra más larga, cabe en 390 px) */
   .sec .contact-title { font-size: 20vw; }
-  .contact-correo { font-size: 7.2vw; }
+  .contact-correo { font-size: 6.2vw; }
+  .contact-correo-txt { white-space: nowrap; }   /* el correo no parte en dos líneas (tampoco con las letras sueltas de js/scroll-vivo.js) */
 }
 @media (max-width: 560px) {
   .info-r { flex-direction: column; gap: .25rem; }

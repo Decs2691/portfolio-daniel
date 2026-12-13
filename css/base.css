@@ -3,7 +3,7 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--f-texto);
-  background: var(--c-crema);
+  background: var(--c-negro); /* el mundo oscuro; las secciones claras pintan su propio crema */
   color: var(--c-negro);
   overflow-x: hidden;
 }
@@ -192,7 +192,7 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
   background: var(--sec-fondo);
   color: var(--c-negro);
 }
-.sec--oscura { --sec-fondo: var(--c-negro); background: var(--sec-fondo); color: var(--c-crema); }
+.sec--oscura { --sec-fondo: var(--c-negro); background: transparent; color: var(--c-crema); } /* deja ver el fondo vivo */
 .sec--oscura :focus-visible { outline-color: var(--c-turquesa); }
 .sec-inner { max-width: 1280px; margin: 0 auto; }
 
@@ -233,6 +233,43 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
 }
 #trabajos::after { --fundido-dir: to bottom; bottom: 0; }
 #experience::before { --fundido-dir: to top; top: 0; }
+
+/* ─── Fondo vivo del mundo oscuro (tipo ERA) ───
+   Capa fija (position: fixed; inset: 0; z-index: -1) detrás de las secciones oscuras transparentes, más una copia
+   recortada dentro de Trabajos (clip-path, css/grid.css). 3 luces radiales grandes y suaves (sin filter: blur)
+   que js/scroll-vivo.js desplaza con el scroll: escribe --sp (avance 0→1 de la página) y --so (vaivén) solo en
+   estas capas, en un único listener pasivo + rAF. Solo transform. will-change solo despierta; .fv-dormido (capa
+   fuera de pantalla) la oculta y pausa la deriva. Grano fino estático encima (SVG, se rasteriza una vez).
+   Sin JS: luces quietas y visibles. Reduced-motion: css/movimiento.css las congela. */
+.fondo-vivo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.fondo-vivo.fv-dormido { visibility: hidden; }
+.fondo-vivo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: .07;
+}
+.fv-luz {
+  --fv-t: 100vmax;
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--fv-t); height: var(--fv-t);
+  margin: calc(var(--fv-t) / -2) 0 0 calc(var(--fv-t) / -2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--fv-c), color-mix(in srgb, var(--fv-c) 45%, transparent) 50%, transparent);
+  transform: translate3d(calc(var(--fv-x) + var(--sp, 0) * var(--fv-dx) + var(--so, 0) * var(--fv-ox)),
+                         calc(var(--fv-y) + var(--sp, 0) * var(--fv-dy) + var(--so, 0) * var(--fv-oy)), 0);
+  animation: fvDeriva var(--fv-dur, 34s) ease-in-out infinite alternate;
+}
+.fondo-vivo:not(.fv-dormido) .fv-luz { will-change: transform; }
+.fv-dormido .fv-luz { animation-play-state: paused; }
+.fv-luz--t  { --fv-c: var(--luz-t); --fv-x: 30vw;  --fv-y: -32vh; --fv-dx: -70vw; --fv-dy: 55vh;  --fv-ox: 12vw;  --fv-oy: 10vh; }
+.fv-luz--d  { --fv-c: var(--luz-d); --fv-x: -34vw; --fv-y: 30vh;  --fv-dx: 72vw;  --fv-dy: -40vh; --fv-ox: -14vw; --fv-oy: 8vh; --fv-dur: 41s; }
+.fv-luz--t2 { --fv-c: var(--luz-t); --fv-t: 62vmax; --fv-x: -26vw; --fv-y: -36vh; --fv-dx: 40vw; --fv-dy: 70vh; --fv-ox: 10vw; --fv-oy: -12vh; --fv-dur: 27s; opacity: .55; }
+@keyframes fvDeriva { from { translate: 0 0; } to { translate: 5vw -4vh; } }
+/* Móvil: sin deriva continua; solo el desplazamiento suave con el scroll. */
+@media (max-width: 960px) { .fv-luz { animation: none; } }
 
 /* Etiqueta de instrumento: una sola clase para todas las secciones, numeradas 01–06.
    La línea vertical de 1 px encima es la "pausa" entre secciones (en lugar de un borde). */

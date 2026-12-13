@@ -12,6 +12,8 @@
   .g-up, .g-fade { opacity: 1 !important; transform: none !important; }
   .linea > span { transform: none !important; transition: none !important; }
   .hero-glow, body::after, .scroll-bar::after { animation: none !important; }
+  /* Fondo vivo congelado: luces quietas en su posición base, sin deriva ni scroll (js/scroll-vivo.js no escribe --sp) */
+  .fv-luz { animation: none !important; translate: none !important; transform: translate3d(var(--fv-x), var(--fv-y), 0) !important; will-change: auto !important; }
   #cur-ring, .hero-3d { display: none !important; }
   /* nav: sin rodillo; subrayado simple */
   .nav-links-row a { text-shadow: none; transform: none !important; }

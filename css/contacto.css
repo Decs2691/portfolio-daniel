@@ -116,7 +116,7 @@
   transition: border-color .25s;
   width: 100%;
 }
-.cf-input::placeholder, .cf-textarea::placeholder { color: rgba(237, 233, 227, .5); }
+.cf-input::placeholder, .cf-textarea::placeholder { color: rgba(237, 233, 227, .66); } /* más legible sobre la luz del fondo vivo (4.2:1 en el pico teórico de las 3 luces) */
 .cf-input:focus, .cf-textarea:focus { border-color: var(--c-turquesa); }
 .cf-input:focus-visible, .cf-textarea:focus-visible { outline: 2px solid var(--c-turquesa); outline-offset: 4px; }
 .cf-textarea { resize: vertical; min-height: 110px; }
@@ -184,7 +184,7 @@
 
 /* ─── Barra de redes y pie: a sangre en negro (continúan el cierre) ─── */
 .social-bar, footer {
-  background: var(--c-negro);
+  background: transparent; /* el fondo vivo sigue hasta el final de la página (body es negro) */
   color: var(--c-crema);
   padding-left: max(clamp(1.25rem, 5vw, 5rem), calc((100% - 1280px) / 2));
   padding-right: max(clamp(1.25rem, 5vw, 5rem), calc((100% - 1280px) / 2));

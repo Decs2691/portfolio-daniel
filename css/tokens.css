@@ -54,6 +54,9 @@
   --t-micro: clamp(.62rem, .55rem + .2vw, .72rem);
   --t-titulo: clamp(3.75rem, 1rem + 9vw, 11rem);
   --track-micro: .16em;
+  /* Fondo vivo: luces de marca con muy poca opacidad (mismos colores, sin hex nuevos) */
+  --luz-t: rgba(63, 208, 201, 0.15);
+  --luz-d: rgba(255, 179, 138, 0.11);
   /* Radios únicos: tarjetas y paneles, medios internos (video, demo, avisos) y botones/pastillas */
   --radio-tarjeta: 22px; --radio-medio: 14px; --radio-pastilla: 100px;
 }

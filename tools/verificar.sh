@@ -105,5 +105,8 @@ echo "== 9. Paquete A: numeracion, titulares, secciones planas, reduced-motion, 
 if command -v node >/dev/null 2>&1; then node tools/check_paquete_a.js || fallos=$((fallos+1)); else echo "FALLO: hace falta node"; fallos=$((fallos+1)); fi
 for f in tools/*.js; do node --check "$f" >/dev/null 2>&1 || { echo "FALLO: error de sintaxis en $f"; fallos=$((fallos+1)); }; done
 
+echo "== 10. Fondo vivo y movimiento al scroll: capa fija, solo transform, reduced-motion, sin hex nuevos =="
+if command -v node >/dev/null 2>&1; then node tools/check_fondo_vivo.js || fallos=$((fallos+1)); else echo "FALLO: hace falta node"; fallos=$((fallos+1)); fi
+
 echo "== Resultado: $fallos bloque(s) con fallos =="
 exit "$fallos"

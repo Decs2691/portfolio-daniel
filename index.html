@@ -86,6 +86,7 @@
   <script defer src="js/i18n.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/lineas.js"></script>
+  <script defer src="js/scroll-vivo.js"></script>
   <script defer src="js/trabajos-datos.js"></script>
   <script defer src="js/mosaico.js"></script>
   <script defer src="js/grid.js"></script>
@@ -124,6 +125,10 @@
     <div class="blob show" id="b4"></div>
     <div class="blob show" id="b5"></div>
   </div>
+
+  <!-- Fondo vivo (css/base.css + js/scroll-vivo.js): luces turquesa y durazno fijas detrás del mundo oscuro
+       (Experience, Skills, Contact, redes y pie); las secciones claras lo tapan con su crema. Decorativo. -->
+  <div class="fondo-vivo" id="fondo-vivo" aria-hidden="true"><span class="fv-luz fv-luz--t"></span><span class="fv-luz fv-luz--d"></span><span class="fv-luz fv-luz--t2"></span></div>
 
   <!-- Nav -->
   <nav>
@@ -186,7 +191,7 @@
   <!-- ───────── TRABAJOS (hito 2) ─────────
        Las 12 tarjetas las pinta js/grid.js con los datos de js/trabajos-datos.js. -->
   <section class="sec sec--oscura" id="trabajos" aria-labelledby="trab-titulo" data-num="01">
-    <div class="trab-luces" aria-hidden="true"></div>
+    <div class="fondo-vivo fondo-vivo--trab" aria-hidden="true"><span class="fv-luz fv-luz--t"></span><span class="fv-luz fv-luz--d"></span><span class="fv-luz fv-luz--t2"></span></div>
     <div class="sec-inner">
       <div class="trab-header">
         <div>

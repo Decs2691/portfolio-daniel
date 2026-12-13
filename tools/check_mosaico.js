@@ -2,7 +2,7 @@
 /* Comprueba por código el mosaico dinámico del grid de trabajos. NO levanta servidores.
    Uso: node tools/check_mosaico.js
    - Datos: cada ítem tiene una forma válida para su tipo; a lo sumo una web destacada.
-   - Layout (js/mosaico.js, función pura): para las 12 tarjetas y para los filtros Video (6), Web (3) y Apps (3),
+   - Layout (js/mosaico.js, función pura): para las 13 tarjetas y para los filtros Video (6), Web (4) y Apps (3),
      en anchos de 480 a 1400 px: sin solapes ni huecos (cada celda del grid cubierta exactamente una vez),
      todas las columnas terminan en la misma fila (diferencia 0 <= 1) y ninguna tarjeta se estira/encoge más del 35 %.
    - CSS: el mosaico (filas pequeñas + grid-row/column puestos por JS), el escalón y el parallax por `translate`,
@@ -35,9 +35,9 @@ if (datos.filter((d) => d.destacada).length !== 1) err('debe haber exactamente u
 // 2. Layout sin huecos ni solapes y columnas equilibradas
 const f = (d) => ({ forma: d.forma, destacada: !!d.destacada });
 const conjuntos = {
-  'todas (12)': datos.map(f),
+  'todas (13)': datos.map(f),
   'video (6)': datos.filter((d) => d.tipo === 'video').map(f),
-  'web (3)': datos.filter((d) => d.tipo === 'web').map(f),
+  'web (4)': datos.filter((d) => d.tipo === 'web').map(f),
   'apps (3)': datos.filter((d) => d.tipo === 'app').map(f)
 };
 let comprobados = 0, peorEstirar = 0, hayAncha = false;
@@ -109,5 +109,5 @@ if (!(orden.indexOf('js/mosaico.js') >= 0 && orden.indexOf('js/mosaico.js') < or
 if (fs.existsSync(path.join(R, 'js/tilt.js')) || /tilt\.js/.test(html)) err('js/tilt.js debía eliminarse (el spotlight y la elevación lo reemplazan)');
 
 if (errores.length) { console.log('FALLO: ' + errores.length + ' problema(s) en el mosaico:'); errores.forEach((e) => console.log('  - ' + e)); process.exit(1); }
-console.log(`OK: mosaico sin huecos ni solapes y con columnas equilibradas (${comprobados} casos: 12 / 6 / 3 / 3 tarjetas en 480–1400 px; estiramiento máximo ${(peorEstirar * 100).toFixed(0)} %), web destacada de 2 columnas, ` +
+console.log(`OK: mosaico sin huecos ni solapes y con columnas equilibradas (${comprobados} casos: 13 / 6 / 4 / 3 tarjetas en 480–1400 px; estiramiento máximo ${(peorEstirar * 100).toFixed(0)} %), web destacada de 2 columnas, ` +
   'CSS de escalón/entrada/hover y reduced-motion, un solo rAF, scroll pasivo solo a la vista, sin backdrop-filter');

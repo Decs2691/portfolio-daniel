@@ -6,7 +6,7 @@
    - El grid usa filas muy pequeñas (--fila = ancho de columna / 8) y cada tarjeta recibe grid-column y
      grid-row explícitos: sin huecos (no hace falta `grid-auto-flow: dense`, así el orden del DOM y el de
      tabulación coinciden con el de lectura). El orden de colocación es el del DOM; solo se elige la columna.
-   - Búsqueda en haz (beam search) sobre 12 tarjetas como máximo: elige columna (y 1 o 2 columnas de ancho
+   - Búsqueda en haz (beam search) sobre 13 tarjetas como máximo: elige columna (y 1 o 2 columnas de ancho
      en las destacadas) minimizando cuánto hay que estirar/encoger tarjetas para que TODAS las columnas
      terminen en la misma fila (diferencia 0). El medio de la tarjeta es flexible (object-fit: cover), así
      que estirar o encoger un 10–25 % no se nota.
@@ -30,7 +30,8 @@
     if (n <= 1) return 1;
     let c = ancho >= 1100 ? 4 : ancho >= 780 ? 3 : ancho >= 480 ? 2 : 1;
     // Con pocas tarjetas visibles (filtros) no se usan más columnas que las que equilibran el mosaico.
-    if (c === 4 && n < 10) c = 3;
+    if (c === 4 && n < 10) c = n === 4 ? 4 : 3;
+    if (c === 3 && n === 4) c = 2; // 4 tarjetas no se reparten en 3 columnas sin estirar: 2 + 2
     if (c === 3 && n <= 3) c = n;
     if (c === 2 && n < 2) c = 1;
     return Math.min(c, COLS_MAX, n);
@@ -156,7 +157,7 @@
       // Una tarjeta ancha en la última fila exige que sus columnas coincidan (siempre es así: tops iguales tras colocarla).
       if (valido && (!mejor || costo < mejor.costo)) mejor = { e: e, costo: costo, filas: filas, T: T };
     });
-    if (!mejor) return resultado; // no ocurre con 1..12 tarjetas y 1..4 columnas
+    if (!mejor) return resultado; // no ocurre con 1..13 tarjetas y 1..4 columnas
 
     const altos = new Array(cols).fill(0);
     mejor.e.col.forEach(function (c, i) {

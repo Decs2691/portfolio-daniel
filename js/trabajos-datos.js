@@ -1,5 +1,5 @@
 /* ─── Datos del grid de trabajos (hito 2) ───
-   ÚNICA fuente del contenido de las 12 tarjetas y de su vista de detalle. Para cambiar un texto,
+   ÚNICA fuente del contenido de las 13 tarjetas y de su vista de detalle. Para cambiar un texto,
    una imagen, una etiqueta o un enlace se edita SOLO este archivo (js/grid.js y js/detalle.js no
    cambian). El orden del arreglo es el del DOM y el de tabulación y alterna tipos para que el mosaico
    (js/mosaico.js) salga equilibrado sin huecos; los filtros Video / Web / Apps agrupan por tipo.
@@ -55,6 +55,33 @@ window.TRABAJOS = [
         resumen: 'Same task, five AI tools, one honest comparison.',
         que: 'A video for my personal brand @soydandandan: I gave five AI tools the same task and showed their results side by side.',
         hizo: 'Concept, script, filming and editing.'
+      }
+    }
+  },
+  {
+    id: 'paisajismo',
+    tipo: 'web',
+    forma: 'ancho',
+    etiqueta: 'demo',
+    portada: { src: 'media/capturas/paisajismo-larga.webp', ancho: 720, alto: 3404 },
+    herramientas: { ia: ['Claude Code', 'Gemini'], otras: ['HTML', 'CSS', 'JavaScript'] },
+    enlace: null,
+    caso: null,
+    demo: { url: 'trabajos/paisajismo/', listo: true },
+    texto: {
+      es: {
+        titulo: 'Fernline: paisajismo',
+        resumen: 'Sitio web bilingüe para un negocio ficticio de jardines y árboles.',
+        que: 'Sitio de demostración para una empresa ficticia de paisajismo y cuidado de árboles en el centro de Florida, con cotizador de precios y botón EN/ES. El negocio no existe: es una muestra de lo que puedo construir.',
+        hizo: 'Diseño y desarrollo de un sitio estático, rápido, bilingüe y adaptado a celular.',
+        etiqueta: 'Demo, negocio ficticio'
+      },
+      en: {
+        titulo: 'Fernline: Landscaping',
+        resumen: 'Bilingual website for a fictional lawn and tree business.',
+        que: 'A demo website for a fictional landscaping and tree care company in Central Florida, with a price estimator and an EN/ES toggle. The business does not exist: it shows what I can build.',
+        hizo: 'Design and development of a fast, bilingual, mobile-friendly static site.',
+        etiqueta: 'Demo, fictional business'
       }
     }
   },

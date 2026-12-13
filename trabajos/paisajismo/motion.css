@@ -1,0 +1,57 @@
+/* Fernline Lawn & Tree · motion layer. Everything lives inside no-preference: reduced motion = static page. */
+mx-pre,mx-dome{display:none}
+@media (prefers-reduced-motion:no-preference){
+/* leaf-window preloader that opens into the full-bleed hero (pure CSS, auto-hides even if JS fails) */
+.js mx-pre{display:block;position:fixed;inset:0;z-index:2147483000;background:var(--g);color:var(--cr);pointer-events:none;animation:mx-out .6s 2.1s ease forwards}
+mx-win{position:absolute;inset:0;display:block;clip-path:ellipse(0% 0% at 50% 45%);animation:mx-win 2.1s .1s both}
+mx-win img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.3);animation:mx-zoom 2.2s .1s cubic-bezier(.4,0,.2,1) forwards}
+mx-t,mx-l,mx-r{position:absolute;display:block;animation:mx-txt 1.3s .05s both}
+mx-t{left:0;right:0;top:80%;text-align:center;font:400 clamp(2.2rem,4.4vw,3.6rem)/1 "Young Serif",Georgia,serif}
+mx-l,mx-r{top:45%;margin-top:-.4em;font:800 .74rem/1 Figtree,system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--sun)}
+mx-l{right:calc(61% + 3vw)}mx-r{left:calc(61% + 3vw)}
+@keyframes mx-win{0%{clip-path:ellipse(0% 0% at 50% 45%);animation-timing-function:cubic-bezier(.5,0,.2,1)}
+45%,52%{clip-path:ellipse(10.5% 25% at 50% 45%);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+100%{clip-path:ellipse(95% 95% at 50% 45%)}}
+@keyframes mx-zoom{to{transform:scale(1.04)}}
+@keyframes mx-txt{0%{opacity:0;transform:translateY(14px)}35%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes mx-out{to{opacity:0;visibility:hidden}}
+.js .hero .reveal{transition-delay:calc(var(--d,0s) + 2s)}
+.js .hero{--mx-d:2.05s}
+
+/* letter-stretch titles */
+.mx mx-w{display:inline-block;white-space:nowrap}
+.mx mx-c{display:inline-block;transform-origin:50% 88%;transform:translateY(.3em) scaleY(.06);opacity:0;transition:transform 1.15s cubic-bezier(.19,1,.22,1),opacity .5s ease;transition-delay:calc(var(--mx-d,0s) + var(--i)*16ms)}
+.mx .mx-in mx-c{transform:none;opacity:1}
+
+/* pinned hero; a forest-green arch rises and settles into the trust band */
+.mx-pin main>.hero{position:sticky;top:var(--mx-top,0px);z-index:0}
+:where(.mx-pin main>.hero~*){position:relative;z-index:1}
+:where(.mx-pin main>.hero~section){background-color:var(--cr)}
+.mx-pin main>.hero.mx-gone{visibility:hidden}
+.mx-pin .hero>.wrap{transform:translate3d(0,calc(var(--mx-p,0)*-8vh),0);opacity:calc(1 - var(--mx-p,0)*.8)}
+.mx-pin .hero>img{transform:scale(calc(1.04 + var(--mx-p,0)*.1))}
+.mx-pin mx-dome{display:block;position:relative;z-index:2;height:0;overflow-x:clip;pointer-events:none}
+mx-cap{position:absolute;left:-6%;right:-6%;bottom:-2px;height:44vh;display:block;background:var(--g);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scale(calc(.4 + var(--mx-p,0)*1.3),var(--mx-a,0))}
+mx-lbl{position:absolute;left:0;right:0;bottom:calc(var(--mx-a,0)*17vh);display:block;text-align:center;opacity:var(--mx-a,0);font:800 .74rem/1 Figtree,system-ui,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--sun)}
+
+/* photo parallax (cards + crew) */
+.mx .about>div:first-child{overflow:hidden;border-radius:var(--r)}
+.mx img.mx-par{transform:translate3d(0,var(--mx-y,0%),0) scale(1.16)}
+.mx .card:hover img.mx-par{transform:translate3d(0,var(--mx-y,0%),0) scale(1.22)}
+
+/* rotating sun badge on the hero */
+mx-badge{position:absolute;right:max(2rem,calc((100% - 1180px)/2));bottom:3.2rem;width:136px;height:136px;display:block;z-index:3;pointer-events:none;transform:rotate(var(--mx-r,0deg))}
+mx-badge svg{width:100%;height:100%;overflow:visible;animation:mx-spin 30s linear infinite}
+mx-badge circle{fill:var(--sun)}
+mx-badge text{font:800 9.4px/1 Figtree,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;fill:var(--g)}
+@keyframes mx-spin{to{transform:rotate(360deg)}}
+
+@media (max-width:860px){
+  mx-win{animation-name:mx-winm}
+  @keyframes mx-winm{0%{clip-path:ellipse(0% 0% at 50% 45%);animation-timing-function:cubic-bezier(.5,0,.2,1)}
+  45%,52%{clip-path:ellipse(26% 22% at 50% 45%);animation-timing-function:cubic-bezier(.8,0,.18,1)}
+  100%{clip-path:ellipse(150% 95% at 50% 45%)}}
+  mx-l,mx-r{display:none}
+  mx-badge{right:1rem;top:1.2rem;bottom:auto;width:92px;height:92px}
+}
+}

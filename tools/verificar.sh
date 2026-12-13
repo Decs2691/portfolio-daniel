@@ -46,7 +46,7 @@ for f in index.html css/*.css js/*.js fonts/*.woff2; do
 done
 if [ "$peso_mal" -eq 1 ]; then echo "FALLO: hay archivos demasiado pesados"; fallos=$((fallos+1)); else echo "OK: pesos dentro del limite"; fi
 
-echo "== 6. Grid de trabajos: 12 items, ids unicos, textos ES/EN, claves i18n, imagenes de ejemplo =="
+echo "== 6. Grid de trabajos: 13 items, ids unicos, textos ES/EN, claves i18n, imagenes de ejemplo =="
 if command -v node >/dev/null 2>&1; then
   node tools/check_trabajos.js || fallos=$((fallos+1))
 else

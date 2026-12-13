@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Comprueba los datos del grid de trabajos (hito 2) y las claves i18n. NO levanta servidores.
    Uso (desde cualquier carpeta): node tools/check_trabajos.js
-   - js/trabajos-datos.js: exactamente 12 ítems, ids únicos y válidos para el hash #trabajo-<id>,
-     6 videos / 3 web / 3 apps en el orden alternado del mosaico, forma de cada tarjeta (alto|medio|ancho|cuadrada), etiquetas válidas, textos ES y EN completos, herramientas,
+   - js/trabajos-datos.js: exactamente 13 ítems, ids únicos y válidos para el hash #trabajo-<id>,
+     6 videos / 4 web / 3 apps en el orden alternado del mosaico, forma de cada tarjeta (alto|medio|ancho|cuadrada), etiquetas válidas, textos ES y EN completos, herramientas,
      portada existente (WebP < 20 KB, con ancho/alto) y sin ítems excluidos (rifa, clínicas).
    - js/i18n.js: toda clave data-i18n de index.html y toda clave t('...') de grid.js/detalle.js
      existe en EN y en ES.
@@ -24,14 +24,14 @@ vm.runInContext(leer('js/trabajos-datos.js'), ctx);
 const datos = ctx.window.TRABAJOS;
 if (!Array.isArray(datos)) err('window.TRABAJOS no es una lista');
 else {
-  if (datos.length !== 12) err(`hay ${datos.length} ítems (deben ser 12)`);
+  if (datos.length !== 13) err(`hay ${datos.length} ítems (deben ser 13)`);
   const ids = new Set();
   const conteo = { video: 0, web: 0, app: 0 };
   datos.forEach((d) => { if (d && d.tipo in conteo) conteo[d.tipo]++; });
-  if (conteo.video !== 6 || conteo.web !== 3 || conteo.app !== 3) err(`se esperaban 6 videos, 3 web y 3 apps (hay ${conteo.video}/${conteo.web}/${conteo.app})`);
+  if (conteo.video !== 6 || conteo.web !== 4 || conteo.app !== 3) err(`se esperaban 6 videos, 4 web y 3 apps (hay ${conteo.video}/${conteo.web}/${conteo.app})`);
   if (datos.filter((d) => d && d.destacada).length > 1) err('solo una tarjeta puede ser destacada (2 columnas)');
   // Orden del mosaico (js/mosaico.js): tipos alternados para equilibrar columnas sin huecos.
-  const esperado = ['video', 'video', 'app', 'video', 'web', 'video', 'app', 'video', 'web', 'video', 'web', 'app'];
+  const esperado = ['video', 'web', 'video', 'app', 'video', 'web', 'video', 'app', 'video', 'web', 'video', 'web', 'app'];
   const formasPorTipo = { video: ['alto', 'medio'], web: ['ancho'], app: ['cuadrada'] };
   datos.forEach((d, i) => {
     const n = `ítem ${i + 1} (${d && d.id})`;

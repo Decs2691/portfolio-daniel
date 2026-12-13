@@ -1,5 +1,5 @@
 /* ─── Grid de trabajos (hito 2) ───
-   Pinta las 12 tarjetas a partir de window.TRABAJOS (js/trabajos-datos.js) y maneja los filtros
+   Pinta las 13 tarjetas a partir de window.TRABAJOS (js/trabajos-datos.js) y maneja los filtros
    Todo / Video / Web / Apps con transición FLIP (solo transform y opacity, Web Animations API).
    - Cada tarjeta es un enlace real <a href="#trabajo-<id>">: funciona con mouse, táctil y teclado
      (Enter). js/detalle.js intercepta el clic y abre la vista de detalle.

@@ -1,0 +1,3 @@
+Fuentes autoalojadas (Fontsource/jsDelivr, subset latin), licencia SIL Open Font License 1.1:
+- Young Serif - Bastien Sozeau. - Figtree (variable) - Erik Kennedy.
+Fotos: generadas con IA (Gemini) por el autor para esta demo. Sin imagenes de terceros. Datos ficticios.

@@ -29,6 +29,9 @@
   background:
     radial-gradient(ellipse 45% 35% at 12% 18%, rgba(63, 208, 201, 0.16), transparent 70%),
     radial-gradient(ellipse 40% 35% at 88% 78%, rgba(255, 179, 138, 0.14), transparent 70%);
+  /* Las luces se apagan antes del fundido hacia Casos (css/base.css): sin esto su borde se veía como una línea */
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - var(--fundido)), transparent calc(100% - var(--fundido) / 2));
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--fundido)), transparent calc(100% - var(--fundido) / 2));
 }
 #trabajos :focus-visible { outline-color: var(--c-turquesa); }
 

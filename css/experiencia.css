@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr);
   gap: 1rem clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(2rem, 5vh, 3rem) 0;
+  padding: clamp(2.75rem, 7vh, 4.5rem) 0;
   border-bottom: 1px solid var(--linea-oscura);
   align-items: start;
 }
@@ -37,7 +37,7 @@
   color: var(--c-turquesa);
   margin-bottom: 1.25rem;
 }
-.exp-pts { list-style: none; display: flex; flex-direction: column; gap: .55rem; max-width: 62ch; }
+.exp-pts { list-style: none; display: flex; flex-direction: column; gap: .7rem; max-width: 68ch; }
 .exp-pts li {
   font-size: .95rem; color: var(--c-crema-suave); line-height: 1.65;
   padding-left: 1.2rem; position: relative;
@@ -56,6 +56,12 @@
 .etag { white-space: nowrap; }
 .etag:not(:last-child)::after { content: '\00A0\00B7'; content: '\00A0\00B7' / ''; color: var(--c-durazno); }
 
+/* Pantallas grandes: más aire entre bloques y columna de texto algo más ancha (las etiquetas ceden espacio) */
+@media (min-width: 1280px) {
+  .exp-row { grid-template-columns: minmax(0, 2fr) minmax(0, 7.5fr) minmax(0, 2.5fr); column-gap: clamp(2.5rem, 3.5vw, 4rem); }
+  .exp-role { margin-bottom: .8rem; }
+  .exp-company { margin-bottom: 1.6rem; }
+}
 @media (max-width: 960px) {
   .exp-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .exp-date, .exp-tags { padding-top: 0; }

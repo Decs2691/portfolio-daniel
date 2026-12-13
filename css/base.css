@@ -186,15 +186,59 @@ nav.nav--solida.nav--oscura .lang-btn.active { color: var(--c-turquesa); }
    El fondo animado (#gradient-bg) y el grano ya no se ven detrás del color plano: se apagan (menos capas). */
 #gradient-bg, body::after { display: none; }
 .sec {
-  padding: clamp(7rem, 14vh, 12rem) clamp(1.25rem, 5vw, 5rem);
+  --sec-fondo: var(--c-crema);
+  --sec-pad: clamp(7rem, 14vh, 12rem);
+  padding: var(--sec-pad) clamp(1.25rem, 5vw, 5rem);
   position: relative;
-  background: var(--c-crema);
+  background: var(--sec-fondo);
   color: var(--c-negro);
 }
-.sec--oscura { background: var(--c-negro); color: var(--c-crema); }
+.sec--oscura { --sec-fondo: var(--c-negro); background: var(--sec-fondo); color: var(--c-crema); }
 .sec--oscura :focus-visible { outline-color: var(--c-turquesa); }
-#about { background: var(--c-crema-calida); }
+#about { --sec-fondo: var(--c-crema-calida); }
 .sec-inner { max-width: 1280px; margin: 0 auto; }
+
+/* ─── Fundidos entre secciones (pulido tras la vista previa) ───
+   El color sigue alternando por sección, pero ya no hay corte duro: en cada frontera, el ::before de la sección
+   siguiente pinta una franja de --fundido de alto centrada en el borde (mitad sobre el relleno inferior de la
+   anterior, mitad sobre su propio relleno superior) que va del color anterior (--sec-previo) al suyo (--sec-fondo).
+   - 11 paradas con curva smoothstep en oklab: sin bandas visibles y sin "gris sucio" a mitad de camino.
+   - Estático: ni JS ni animación (vale igual con reduced-motion); pointer-events: none; no ocupa layout.
+   - Nunca queda detrás de texto: el relleno de las fronteras con franja crece a la mitad de la franja + 2.5rem,
+     así todo el texto de cada sección se lee sobre el color base de SU sección (contraste AA intacto).
+   - Hero → Trabajos son ambos negros: sin franja. Contact → barra de redes también: sin franja. */
+:root { --fundido: clamp(320px, 18vw + 120px, 440px); }
+#projects { --sec-previo: var(--c-negro); }
+#about { --sec-previo: var(--c-crema); }
+#experience { --sec-previo: var(--c-crema-calida); }
+#skills { --sec-previo: var(--c-negro); }
+#contact { --sec-previo: var(--c-crema); }
+#trabajos, #projects, #about, #experience, #skills {
+  padding-bottom: max(var(--sec-pad), calc(var(--fundido) / 2 + 2.5rem));
+}
+#projects, #about, #experience, #skills, #contact {
+  padding-top: max(var(--sec-pad), calc(var(--fundido) / 2 + 2.5rem));
+}
+#projects::before, #about::before, #experience::before, #skills::before, #contact::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--fundido) / -2);
+  height: var(--fundido);
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    var(--sec-previo) 0%,
+    color-mix(in oklab, var(--sec-fondo) 3%, var(--sec-previo)) 10%,
+    color-mix(in oklab, var(--sec-fondo) 10%, var(--sec-previo)) 20%,
+    color-mix(in oklab, var(--sec-fondo) 22%, var(--sec-previo)) 30%,
+    color-mix(in oklab, var(--sec-fondo) 35%, var(--sec-previo)) 40%,
+    color-mix(in oklab, var(--sec-fondo) 50%, var(--sec-previo)) 50%,
+    color-mix(in oklab, var(--sec-fondo) 65%, var(--sec-previo)) 60%,
+    color-mix(in oklab, var(--sec-fondo) 78%, var(--sec-previo)) 70%,
+    color-mix(in oklab, var(--sec-fondo) 90%, var(--sec-previo)) 80%,
+    color-mix(in oklab, var(--sec-fondo) 97%, var(--sec-previo)) 90%,
+    var(--sec-fondo) 100%);
+}
 
 /* Etiqueta de instrumento: una sola clase para todas las secciones, numeradas 01–06.
    La línea vertical de 1 px encima es la "pausa" entre secciones (en lugar de un borde). */

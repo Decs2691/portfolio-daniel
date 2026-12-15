@@ -83,7 +83,7 @@ const i18n = {
     'c-live':'C&amp;G Audit &mdash; Live Project',
     'info-status-val':'EAD Holder &mdash; No Sponsorship Required',
     'info-langs-val':'Spanish (Native) &middot; English (Professional)',
-    'info-edu-val':'B.Sc. International Trade &mdash; Univ. Cooperativa de Colombia',
+    'info-edu-val':'Bachelor\'s Degree in International Trade &mdash; Univ. Cooperativa de Colombia',
     'about-email':'EMAIL',
     'about-linkedin':'LINKEDIN',
     'about-cg':'CG AUDIT (LIVE)',

@@ -293,12 +293,12 @@
   height: auto;
   transform: translateY(0);
 }
-/* Bucle autónomo: baja 2.6 s hasta el final de la captura y sube 2.6 s (alternate), con easing
+/* Bucle autónomo: baja 7 s hasta el final de la captura y sube 7 s (alternate), con easing
    suave en ambos sentidos (sin saltos ni reinicios). --desplazar lo calcula js/grid.js según la
    proporción de la captura (recorre todo sin mostrar bordes vacíos); --retardo (0 / 300 / 600 ms)
    desfasa una tarjeta de otra. Solo transform: translateY (composición, sin layout). */
 .tarjeta--web .captura-larga {
-  animation: capturaBucle 2.6s cubic-bezier(.45, .05, .55, .95) var(--retardo, 0ms) infinite alternate both;
+  animation: capturaBucle 7s cubic-bezier(.45, .05, .55, .95) var(--retardo, 0ms) infinite alternate both;
   animation-play-state: paused;
 }
 .tarjeta--web.en-vista .captura-larga { animation-play-state: running; will-change: transform; }

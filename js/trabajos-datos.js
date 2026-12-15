@@ -29,32 +29,32 @@
    herramientas deben confirmarse con Daniel. Sin cifras no respaldadas (la de ~5M sí tiene respaldo). */
 window.TRABAJOS = [
   {
-    id: 'crispetas',
+    id: 'lotg-gata-persa',
     tipo: 'video',
     forma: 'medio',
     etiqueta: 'real',
-    portada: { src: 'media/poster/crispetas.webp', ancho: 360, alto: 640 },
-    herramientas: { ia: ['ChatGPT', 'Gemini', 'Claude', 'Claude Code'], otras: ['ffmpeg'] },
-    enlace: 'https://www.instagram.com/soydandandan/',
-    caso: null,
+    portada: { src: 'media/poster/lotg-gata-persa.webp', ancho: 360, alto: 640 },
+    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
+    enlace: 'https://www.instagram.com/thelordofthegroom/',
+    caso: '#caso-lotg',
     video: {
       listo: true,
-      poster: 'media/poster/crispetas.webp',
-      clip: { mp4: 'media/video/crispetas-clip.mp4', webm: 'media/video/crispetas-clip.webm' },
-      completo: 'media/video/crispetas-completo.mp4'
+      poster: 'media/poster/lotg-gata-persa.webp',
+      clip: { mp4: 'media/video/lotg-gata-persa-clip.mp4', webm: 'media/video/lotg-gata-persa-clip.webm' },
+      completo: 'media/video/lotg-gata-persa-completo.mp4'
     },
     texto: {
       es: {
-        titulo: 'Crispetas vs 5 IAs',
-        resumen: 'La misma tarea, cinco inteligencias artificiales, una comparación honesta.',
-        que: 'Video de mi marca personal @soydandandan: le pedí lo mismo a cinco IAs y mostré lado a lado lo que entregó cada una.',
-        hizo: 'Idea, guion, grabación y edición del video.'
+        titulo: 'The Lord of the Groom: la gata persa',
+        resumen: 'Reel de cliente que llegó a cerca de 5 millones de vistas.',
+        que: 'Reel para The Lord of the Groom, servicio de grooming a domicilio en Orlando, protagonizado por una gata persa. Llegó a cerca de 5 millones de vistas en Instagram.',
+        hizo: 'Edición y publicación, como parte de la gestión de redes de la marca.'
       },
       en: {
-        titulo: 'Popcorn vs 5 AIs',
-        resumen: 'Same task, five AI tools, one honest comparison.',
-        que: 'A video for my personal brand @soydandandan: I gave five AI tools the same task and showed their results side by side.',
-        hizo: 'Concept, script, filming and editing.'
+        titulo: 'The Lord of the Groom: the Persian cat',
+        resumen: 'Client reel that reached about 5 million views.',
+        que: 'A reel for The Lord of the Groom, a mobile pet grooming service in Orlando, starring a Persian cat. It reached about 5 million views on Instagram.',
+        hizo: 'Editing and publishing, as part of the brand’s social media management.'
       }
     }
   },
@@ -201,32 +201,32 @@ window.TRABAJOS = [
     }
   },
   {
-    id: 'lotg-gata-persa',
+    id: 'crispetas',
     tipo: 'video',
     forma: 'medio',
     etiqueta: 'real',
-    portada: { src: 'media/poster/lotg-gata-persa.webp', ancho: 360, alto: 640 },
-    herramientas: { ia: ['Claude Code'], otras: ['ffmpeg', 'Instagram'] },
-    enlace: 'https://www.instagram.com/thelordofthegroom/',
-    caso: '#caso-lotg',
+    portada: { src: 'media/poster/crispetas.webp', ancho: 360, alto: 640 },
+    herramientas: { ia: ['ChatGPT', 'Gemini', 'Claude', 'Claude Code'], otras: ['ffmpeg'] },
+    enlace: 'https://www.instagram.com/soydandandan/',
+    caso: null,
     video: {
       listo: true,
-      poster: 'media/poster/lotg-gata-persa.webp',
-      clip: { mp4: 'media/video/lotg-gata-persa-clip.mp4', webm: 'media/video/lotg-gata-persa-clip.webm' },
-      completo: 'media/video/lotg-gata-persa-completo.mp4'
+      poster: 'media/poster/crispetas.webp',
+      clip: { mp4: 'media/video/crispetas-clip.mp4', webm: 'media/video/crispetas-clip.webm' },
+      completo: 'media/video/crispetas-completo.mp4'
     },
     texto: {
       es: {
-        titulo: 'The Lord of the Groom: la gata persa',
-        resumen: 'Reel de cliente que llegó a cerca de 5 millones de vistas.',
-        que: 'Reel para The Lord of the Groom, servicio de grooming a domicilio en Orlando, protagonizado por una gata persa. Llegó a cerca de 5 millones de vistas en Instagram.',
-        hizo: 'Edición y publicación, como parte de la gestión de redes de la marca.'
+        titulo: 'Crispetas vs 5 IAs',
+        resumen: 'La misma tarea, cinco inteligencias artificiales, una comparación honesta.',
+        que: 'Video de mi marca personal @soydandandan: le pedí lo mismo a cinco IAs y mostré lado a lado lo que entregó cada una.',
+        hizo: 'Idea, guion, grabación y edición del video.'
       },
       en: {
-        titulo: 'The Lord of the Groom: the Persian cat',
-        resumen: 'Client reel that reached about 5 million views.',
-        que: 'A reel for The Lord of the Groom, a mobile pet grooming service in Orlando, starring a Persian cat. It reached about 5 million views on Instagram.',
-        hizo: 'Editing and publishing, as part of the brand’s social media management.'
+        titulo: 'Popcorn vs 5 AIs',
+        resumen: 'Same task, five AI tools, one honest comparison.',
+        que: 'A video for my personal brand @soydandandan: I gave five AI tools the same task and showed their results side by side.',
+        hizo: 'Concept, script, filming and editing.'
       }
     }
   },

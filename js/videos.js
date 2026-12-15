@@ -107,12 +107,26 @@
     reconciliar();
   }, { threshold: [0, UMBRAL, 1] });
 
+  // Precalentado: unos 700 px antes de entrar en pantalla se crea el <video> y se baja el clip (sin reproducir),
+  // para que al llegar solo haga play() y el scroll no se trabe al iniciar el decodificador.
+  const cerca = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      const tarjeta = e.target, est = estados.get(tarjeta);
+      if (!e.isIntersecting || !est || tarjeta.hidden || !permitido() || detalleAbierto) return;
+      if (!est.video) est.video = crearVideo(est.item, tarjeta.querySelector('.medio-video'));
+      est.video.setAttribute('preload', 'auto');
+      ponerFuentes(est.video, est.item.video.clip);
+      cerca.unobserve(tarjeta);
+    });
+  }, { rootMargin: '700px 0px' });
+
   G.tarjetas().forEach(function (tarjeta) {
     const item = G.item(tarjeta.getAttribute('data-id'));
     if (!item || item.tipo !== 'video' || !item.video || !item.video.listo || !item.video.clip) return;
     if (!item.video.clip.mp4 && !item.video.clip.webm) return;
     estados.set(tarjeta, { item: item, video: null });
     io.observe(tarjeta);
+    cerca.observe(tarjeta);
   });
 
   // Filtros: las tarjetas ocultas dejan la cola y sus clips se descargan.
